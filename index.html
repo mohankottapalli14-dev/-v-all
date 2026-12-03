@@ -4,8 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#17245c">
-<title>V WORLD</title>
+<meta name="theme-color" content="#315BCE">
+<link rel="manifest" href="/manifest.json">
+<title>V ALL</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -80,8 +81,6 @@ h3{margin-bottom:13px}
 .person-info .muted{margin-top:4px}
 .person-card button{padding:9px 13px;font-size:12px;white-space:nowrap}
 .people-list-title{display:flex;align-items:center;gap:10px;margin:8px 0 18px}
-
-/* REELS */
 .reel-upload{background:white;padding:16px;border-radius:17px;margin-bottom:16px;box-shadow:0 4px 15px #2221}
 .reel-upload textarea{width:100%;min-height:55px;border:1px solid #ddd;border-radius:10px;padding:12px;font:14px Arial;resize:vertical}
 .reel-upload-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -110,8 +109,6 @@ h3{margin-bottom:13px}
 .reel-comment-form input{min-width:0;flex:1;border:1px solid #ddd;border-radius:20px;padding:10px}
 .reel-comment-form button{padding:9px 13px}
 .reel-hint{text-align:center;color:#888;font-size:12px;margin:10px 0 18px}
-
-/* HELP CIRCLE */
 .help-box input,.help-box textarea,.help-box select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:7px 0 12px;font-size:14px;font-family:Arial}
 .help-box textarea{min-height:85px;resize:vertical}
 .help-tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#eeeaff;color:#5541a8;font-size:12px;margin:3px 4px 8px 0}
@@ -127,7 +124,7 @@ h3{margin-bottom:13px}
 </head>
 <body>
 <header>
-  <div class="logo">V WORLD 🌍</div>
+  <div class="logo">V ALL 🌍</div>
   <div class="tag">A NEW WAY TO CONNECT</div>
   <div class="search">⌕ <input id="searchInput" placeholder="Explore posts and people..."></div>
   <div class="status" id="connectionStatus">Connecting...</div>
@@ -135,7 +132,7 @@ h3{margin-bottom:13px}
 
 <main>
 <section id="homeView">
-  <div class="welcome">Welcome to V WORLD!</div>
+  <div class="welcome">Welcome to V ALL!</div>
   <div class="sub">Your world. Your people. Your space.</div>
   <div class="create">
     <textarea id="postText" placeholder="Share something with your world..."></textarea>
@@ -171,7 +168,7 @@ h3{margin-bottom:13px}
 </section>
 
 <section id="reelsView" class="hidden">
-  <div class="welcome">V WORLD Reels 🎬</div>
+  <div class="welcome">V ALL Reels 🎬</div>
   <div class="sub">Watch, create and share short videos.</div>
   <div class="reel-upload">
     <h3>＋ Create a Reel</h3>
@@ -189,7 +186,6 @@ h3{margin-bottom:13px}
   <div id="reelsFeed" class="reels-feed"><div class="message">Loading Reels...</div></div>
 </section>
 
-<!-- HELP CIRCLE -->
 <section id="helpView" class="hidden">
   <div class="welcome">Help Circle 🤝</div>
   <div class="sub">Ask for help. Offer help. Connect with people.</div>
@@ -237,7 +233,7 @@ h3{margin-bottom:13px}
   <div class="panel">
     <div class="profile-top">
       <div class="avatar" id="profileAvatar">V</div>
-      <div class="name" id="profileTitle">V WORLD User</div>
+      <div class="name" id="profileTitle">V ALL User</div>
       <div class="muted" id="profileUsername"></div>
       <div class="social-stats">
         <button class="stat-button" onclick="showPeopleList('followers',currentUser.id)">
@@ -301,7 +297,7 @@ function avatarHTML(profile){
 }
 
 async function ensureAccount(){
- $("connectionStatus").textContent="Connecting to V WORLD...";
+ $("connectionStatus").textContent="Connecting to V ALL...";
  let {data:{session},error}=await db.auth.getSession();
  if(error)throw error;
  if(session?.user)currentUser=session.user;
@@ -311,14 +307,14 @@ async function ensureAccount(){
   currentUser=result.data.user;
  }
  await ensureProfile();
- $("connectionStatus").textContent="● Connected to V WORLD";
+ $("connectionStatus").textContent="● Connected to V ALL";
 }
 async function ensureProfile(){
  let {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
  if(error)throw error;
  if(!data){
   const username="user_"+currentUser.id.slice(0,8);
-  const result=await db.from("profiles").insert({id:currentUser.id,username,display_name:"V WORLD User",bio:""}).select().single();
+  const result=await db.from("profiles").insert({id:currentUser.id,username,display_name:"V ALL User",bio:""}).select().single();
   if(result.error)throw result.error;
   data=result.data;
  }
@@ -348,7 +344,7 @@ function followButtonHTML(userId){
 function personCardHTML(profile){
  if(!profile)return "";
  return `<div class="person-card">${avatarHTML(profile)}
- <div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div>
+ <div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V ALL User")}</div>
  <div class="muted">@${escapeHTML(profile.username||"user")}</div>
  <div class="muted">${getFollowerCount(profile.id)} followers</div></div>${followButtonHTML(profile.id)}</div>`;
 }
@@ -418,7 +414,7 @@ async function loadPosts(){
  renderAll();await loadNotifications();
 }
 function postHTML(post){
- const profile=post.profile,name=profile?.display_name||"V WORLD User",liked=post.likes.some(l=>l.user_id===currentUser?.id);
+ const profile=post.profile,name=profile?.display_name||"V ALL User",liked=post.likes.some(l=>l.user_id===currentUser?.id);
  const mediaURL=post.media_path?db.storage.from(BUCKET).getPublicUrl(post.media_path).data.publicUrl:"";
  let media="";
  if(mediaURL&&post.media_type==="image")media=`<img class="post-media" src="${escapeHTML(mediaURL)}" alt="Post image" loading="lazy">`;
@@ -447,7 +443,7 @@ function renderAll(){
  $("myPosts").innerHTML=mine.map(postHTML).join("")||'<div class="message">You have not shared any posts yet.</div>';
  $("activityPosts").innerHTML=mine.map(postHTML).join("")||'<div class="message">Your posts will appear here.</div>';
  if(myProfile){
-  $("profileTitle").textContent=myProfile.display_name||"V WORLD User";
+  $("profileTitle").textContent=myProfile.display_name||"V ALL User";
   $("profileUsername").textContent="@"+myProfile.username;
   $("displayName").value=myProfile.display_name||"";
   $("bio").value=myProfile.bio||"";
@@ -478,7 +474,7 @@ function renderNotifications(){
  const unread=allNotifications.filter(n=>!n.is_read).length;
  $("unreadCount").innerHTML=unread?`<span class="count-badge">${unread} new</span>`:"";
  $("notificationsList").innerHTML=allNotifications.length?allNotifications.map(n=>{
-  const actor=n.actorProfile?.display_name||"V WORLD User",icon=n.type==="like"?"❤️":"💬";
+  const actor=n.actorProfile?.display_name||"V ALL User",icon=n.type==="like"?"❤️":"💬";
   return `<div class="notification ${n.is_read?"":"unread"}" data-notification-id="${escapeHTML(n.id)}">
   <div class="notification-icon">${icon}</div><div class="notification-text"><strong>${escapeHTML(actor)}</strong>
   ${escapeHTML(n.message||(n.type==="like"?"liked your post":"commented on your post"))}
@@ -585,7 +581,7 @@ async function loadReels(){
  renderReels();oldFeed.scrollTop=oldScroll;
 }
 function reelHTML(reel){
- const profile=reel.profile,name=profile?.display_name||"V WORLD User",liked=reel.likes.some(l=>l.user_id===currentUser.id);
+ const profile=reel.profile,name=profile?.display_name||"V ALL User",liked=reel.likes.some(l=>l.user_id===currentUser.id);
  const videoURL=db.storage.from(BUCKET).getPublicUrl(reel.video_path).data.publicUrl;
  const comments=reel.comments.slice(-3).map(c=>{
   const cp=allReels.find(r=>r.user_id===c.user_id)?.profile;
@@ -677,7 +673,7 @@ async function shareReel(reelId){
  const reel=allReels.find(r=>r.id===reelId);if(!reel)return;
  const url=db.storage.from(BUCKET).getPublicUrl(reel.video_path).data.publicUrl;
  try{
-  if(navigator.share)await navigator.share({title:"V WORLD Reel",text:reel.caption||"Watch this Reel on V WORLD",url});
+  if(navigator.share)await navigator.share({title:"V ALL Reel",text:reel.caption||"Watch this Reel on V ALL",url});
   else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);alert("Reel link copied!")}
   else prompt("Copy this Reel link:",url);
  }catch(error){if(error.name!=="AbortError")alert("Could not share Reel: "+error.message)}
@@ -712,7 +708,7 @@ function renderHelpPosts(){
  $("helpFeed").innerHTML=allHelpPosts.map(p=>{
   const responses=p.responses.map(r=>`<div class="comment"><strong>${escapeHTML(r.profile?.display_name||"User")}:</strong> ${escapeHTML(r.message)}<div class="time">${timeAgo(r.created_at)}</div></div>`).join("");
   return `<article class="help-card" data-help-card="${escapeHTML(p.id)}">
-  <div class="post-head">${avatarHTML(p.profile)}<div><div class="name">${escapeHTML(p.profile?.display_name||"V WORLD User")}</div><div class="time">${timeAgo(p.created_at)}</div></div></div>
+  <div class="post-head">${avatarHTML(p.profile)}<div><div class="name">${escapeHTML(p.profile?.display_name||"V ALL User")}</div><div class="time">${timeAgo(p.created_at)}</div></div></div>
   <span class="help-tag">${p.post_type==="need"?"🆘 Need Help":"💜 Offering Help"}</span>
   <span class="help-tag">${escapeHTML(p.category)}</span>
   <h3>${escapeHTML(p.title)}</h3>
@@ -890,7 +886,7 @@ async function startApp(){
    .subscribe();
  }catch(error){
   $("connectionStatus").textContent="Connection problem";
-  $("feed").innerHTML=`<div class="message">Could not connect to V WORLD.<br><br>${escapeHTML(error.message)}<br><br>Please check your internet and Supabase settings.</div>`;
+  $("feed").innerHTML=`<div class="message">Could not connect to V ALL.<br><br>${escapeHTML(error.message)}<br><br>Please check your internet and Supabase settings.</div>`;
   console.error(error);
  }
 }
