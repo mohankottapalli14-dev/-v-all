@@ -1,27 +1,14 @@
 {
-  "background_color": "#111c3d",
-  "dir": "ltr",
-  "display": "standalone",
-  "name": "your-app.netlify",
-  "orientation": "any",
-  "scope": "/",
+  "id": "./",
+  "name": "V ALL - A Social Platform for Everyone",
   "short_name": "V ALL",
-  "start_url": "/",
-  "theme_color": "#ffffff",
-  "icons": [
-    {
-      "src": "https://your-app.netlify.app/favicon.ico",
-      "type": "image/x-icon",
-      "isSquare": false,
-      "isPng": false,
-      "isWebp": false,
-      "isJpg": false,
-      "width": 0,
-      "is512x512": false,
-      "is256x256": false,
-      "is192x192": false
-    }
-  ],
-  "id": "v-all",
-  "description": "V ALL – A Social Platform for Everyone. Connect, Share Photos, Videos, Reels and Help Each Other."
+  "description": "V ALL - Share Photos, Videos, Reels and Help Each Other.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111c3d",
+  "theme_color": "#17245c"
 }
