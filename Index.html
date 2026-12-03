@@ -131,6 +131,21 @@ h3{margin-bottom:13px}
 .auth-gate button{width:100%;margin:5px 0}.auth-switch{background:none;color:#5541a8;padding:8px}
 .auth-message{font-size:13px;color:#b3261e;min-height:20px;margin:8px 0}
 .app-locked{display:none!important}
+.password-wrap{display:flex;gap:7px;align-items:center;margin:7px 0 12px}
+.password-wrap input{flex:1;min-width:0;margin:0!important}
+.eye-btn{width:48px;flex:0 0 48px;padding:12px 5px;background:#eeeaff;color:#5541a8;border-radius:10px}
+.forgot-panel{display:none;background:#f5f3ff;border-radius:12px;padding:12px;margin:8px 0;color:#5541a8;font-size:13px;line-height:1.5}
+.online-section{background:#fff;padding:15px;border-radius:17px;margin:12px 0 17px;box-shadow:0 4px 15px #2221}
+.online-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.online-heading h3{margin:0;font-size:16px}.online-heading span{font-size:12px;color:#16834a;font-weight:bold}
+.online-users{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 8px;min-height:85px}
+.online-user{width:66px;flex:0 0 66px;text-align:center}
+.online-avatar-wrap{position:relative;width:52px;margin:0 auto 6px}
+.online-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(120deg,#3154c9,#a34bdc);display:grid;place-items:center;color:white;font-weight:bold;overflow:hidden;border:2px solid #d9f7e5}
+.online-avatar img{width:100%;height:100%;object-fit:cover}
+.online-dot{position:absolute;right:0;bottom:0;width:13px;height:13px;background:#18b765;border:2px solid white;border-radius:50%}
+.online-user-name{font-size:11px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.online-empty{font-size:12px;color:#888;padding:15px 4px}
 </style>
 </head>
 <body>
@@ -146,14 +161,19 @@ h3{margin-bottom:13px}
   <p>Mobile number and numeric passwordతో మీ accountలోకి ప్రవేశించండి.</p>
   <div id="loginFields">
     <label>Mobile Number</label><input id="authPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel">
-    <label>Password</label><input id="authPassword" type="password" inputmode="numeric" maxlength="32" placeholder="Numeric password" autocomplete="current-password">
+    <label>Password</label>
+    <div class="password-wrap"><input id="authPassword" type="password" inputmode="numeric" maxlength="32" placeholder="Numeric password" autocomplete="current-password"><button type="button" class="eye-btn" onclick="togglePasswordVisibility('authPassword',this)" aria-label="Show password">👁</button></div>
     <button onclick="loginWithPhone()">Login</button>
+    <button class="auth-switch" onclick="toggleForgotPassword()">Forgot Password?</button>
+    <div id="forgotPasswordPanel" class="forgot-panel">Password recovery is not connected yet. Since V ALL login uses a private mobile-number alias and SMS OTP is disabled, a secure self-service reset is not currently available. Please contact V ALL support. Do not share your password with anyone.</div>
     <button class="auth-switch" onclick="showAuthMode('register')">New user? Create account</button>
   </div>
   <div id="registerFields" class="hidden">
     <label>Mobile Number</label><input id="regPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel">
-    <label>Create Numeric Password (6–32 digits)</label><input id="regPassword" type="password" inputmode="numeric" maxlength="32" placeholder="Create password" autocomplete="new-password">
-    <label>Confirm Password</label><input id="regConfirm" type="password" inputmode="numeric" maxlength="32" placeholder="Confirm password" autocomplete="new-password">
+    <label>Create Numeric Password (6–32 digits)</label>
+    <div class="password-wrap"><input id="regPassword" type="password" inputmode="numeric" maxlength="32" placeholder="Create password" autocomplete="new-password"><button type="button" class="eye-btn" onclick="togglePasswordVisibility('regPassword',this)" aria-label="Show password">👁</button></div>
+    <label>Confirm Password</label>
+    <div class="password-wrap"><input id="regConfirm" type="password" inputmode="numeric" maxlength="32" placeholder="Confirm password" autocomplete="new-password"><button type="button" class="eye-btn" onclick="togglePasswordVisibility('regConfirm',this)" aria-label="Show password">👁</button></div>
     <button onclick="registerWithPhone()">Create Account</button>
     <button class="auth-switch" onclick="showAuthMode('login')">Already registered? Login</button>
   </div>
@@ -165,6 +185,10 @@ h3{margin-bottom:13px}
 <section id="homeView">
   <div class="welcome">Welcome to V ALL!</div>
   <div class="sub">Your world. Your people. Your space.</div>
+  <section class="online-section" aria-label="Online users">
+    <div class="online-heading"><h3>🟢 Online Now</h3><span id="onlineCount">0 online</span></div>
+    <div id="onlineUsers" class="online-users"><div class="online-empty">Connecting to online people...</div></div>
+  </section>
   <div class="create">
     <textarea id="postText" placeholder="Share something with your world..."></textarea>
     <div class="actions">
@@ -329,6 +353,16 @@ function avatarHTML(profile){
  return `<div class="avatar">${escapeHTML(letter.toUpperCase())}</div>`;
 }
 
+function togglePasswordVisibility(inputId,button){
+ const input=$(inputId);if(!input)return;
+ const showing=input.type==="text";
+ input.type=showing?"password":"text";
+ if(button){button.textContent=showing?"👁":"🙈";button.setAttribute("aria-label",showing?"Show password":"Hide password");}
+}
+function toggleForgotPassword(){
+ const panel=$("forgotPasswordPanel");
+ if(panel)panel.style.display=panel.style.display==="block"?"none":"block";
+}
 function phoneForAuth(value){
  const digits=String(value||"").replace(/\D/g,"");
  if(!/^\d{10}$/.test(digits)||digits[0]==="0")throw new Error("Enter a valid 10-digit Indian mobile number.");
@@ -942,11 +976,45 @@ document.addEventListener("ended",e=>{
  if(nextCard)nextCard.scrollIntoView({behavior:"smooth",block:"start"});
 },true);
 
+/* REALTIME ONLINE USERS */
+let onlinePresenceChannel=null;
+function renderOnlineUsers(){
+ const container=$("onlineUsers"),count=$("onlineCount");
+ if(!container||!onlinePresenceChannel)return;
+ const states=onlinePresenceChannel.presenceState();
+ const users=new Map();
+ Object.values(states).flat().forEach(entry=>{if(entry&&entry.user_id)users.set(entry.user_id,entry)});
+ const list=[...users.values()].sort((a,b)=>{
+  if(a.user_id===currentUser?.id)return -1;
+  if(b.user_id===currentUser?.id)return 1;
+  return (a.display_name||"").localeCompare(b.display_name||"");
+ });
+ count.textContent=list.length+" online";
+ container.innerHTML=list.length?list.map(user=>{
+  const name=user.display_name||"V ALL User";
+  const avatar=user.avatar_path?`<img src="${escapeHTML(user.avatar_path)}" alt="${escapeHTML(name)}">`:escapeHTML(name.trim().charAt(0).toUpperCase()||"V");
+  return `<div class="online-user" title="${escapeHTML(name)}"><div class="online-avatar-wrap"><div class="online-avatar">${avatar}</div><span class="online-dot"></span></div><div class="online-user-name">${escapeHTML(name)}</div></div>`;
+ }).join(""):'<div class="online-empty">No one is online right now. Invite friends to join V ALL!</div>';
+}
+function startOnlinePresence(){
+ if(onlinePresenceChannel||!currentUser)return;
+ onlinePresenceChannel=db.channel("v-all-online-users",{config:{presence:{key:currentUser.id}}});
+ onlinePresenceChannel.on("presence",{event:"sync"},renderOnlineUsers).subscribe(async status=>{
+  if(status==="SUBSCRIBED"){
+   const payload={user_id:currentUser.id,display_name:myProfile?.display_name||"V ALL User",username:myProfile?.username||"",avatar_path:myProfile?.avatar_path||null,online_at:new Date().toISOString()};
+   const result=await onlinePresenceChannel.track(payload);
+   if(result!=="ok")console.warn("Online presence could not be tracked:",result);
+   renderOnlineUsers();
+  }
+ });
+}
+
 /* START */
 async function startApp(){
  try{
   if(!window.supabase)throw new Error("Supabase library did not load.");
   await ensureAccount();
+  startOnlinePresence();
   await loadSocialData();
   await loadPosts();
   await loadReels();
