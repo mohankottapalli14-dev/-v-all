@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="description" content="V ALL - A Social Platform for Everyone. Share photos, videos, reels and help each other.">
+<link rel="manifest" href="./manifest.json">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17245c">
@@ -895,6 +897,13 @@ async function startApp(){
  }
 }
 startApp();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("V ALL Service Worker Registered"))
+      .catch(error => console.error("Service Worker Error:", error));
+  });
+}
 </script>
 </body>
 </html>
