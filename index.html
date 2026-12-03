@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#315BCE">
-<link rel="manifest" href="/manifest.json">
+<meta name="description" content="V ALL - A Social Platform for Everyone. Share posts, photos, videos, Reels and help each other.">
 <title>V ALL</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -20,6 +20,18 @@ header{background:linear-gradient(120deg,#17245c,#7045cf);color:white;padding:22
 main{padding:18px;max-width:650px;margin:auto}
 .welcome{font-size:21px;font-weight:bold;margin:8px 0}
 .sub{font-size:13px;color:#777;margin-bottom:20px}
+.online-section{background:#fff;padding:15px 14px;border-radius:17px;margin:0 0 16px;box-shadow:0 4px 15px #2221}
+.online-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.online-heading h3{margin:0;font-size:15px;color:#26346c}
+#onlineCount{font-size:11px;color:#16834b;background:#e9f9ef;padding:5px 9px;border-radius:20px;white-space:nowrap}
+.online-users{display:flex;gap:15px;overflow-x:auto;padding:3px 2px 7px;min-height:82px}
+.online-user{width:61px;flex:0 0 61px;text-align:center;cursor:default}
+.online-avatar-wrap{width:58px;height:58px;border-radius:50%;padding:3px;margin:0 auto 6px;background:conic-gradient(#20c66b,#8be7ad,#20c66b);position:relative}
+.online-avatar{width:52px;height:52px;border-radius:50%;overflow:hidden;background:linear-gradient(120deg,#3154c9,#a34bdc);display:grid;place-items:center;color:#fff;font-weight:bold;border:2px solid white}
+.online-avatar img{width:100%;height:100%;object-fit:cover}
+.online-dot{position:absolute;right:0;bottom:1px;width:14px;height:14px;border:2px solid white;border-radius:50%;background:#20c66b}
+.online-user-name{font-size:11px;color:#444;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.online-empty{font-size:12px;color:#999;padding:16px 3px}
 .create,.post,.panel,.person-card,.help-box,.help-card{background:white;padding:17px;border-radius:17px;margin-bottom:16px;box-shadow:0 4px 15px #2221}
 .create textarea{width:100%;border:0;outline:0;resize:none;font-size:15px;min-height:65px;font-family:Arial}
 .actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
@@ -81,6 +93,8 @@ h3{margin-bottom:13px}
 .person-info .muted{margin-top:4px}
 .person-card button{padding:9px 13px;font-size:12px;white-space:nowrap}
 .people-list-title{display:flex;align-items:center;gap:10px;margin:8px 0 18px}
+
+/* REELS */
 .reel-upload{background:white;padding:16px;border-radius:17px;margin-bottom:16px;box-shadow:0 4px 15px #2221}
 .reel-upload textarea{width:100%;min-height:55px;border:1px solid #ddd;border-radius:10px;padding:12px;font:14px Arial;resize:vertical}
 .reel-upload-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -109,6 +123,8 @@ h3{margin-bottom:13px}
 .reel-comment-form input{min-width:0;flex:1;border:1px solid #ddd;border-radius:20px;padding:10px}
 .reel-comment-form button{padding:9px 13px}
 .reel-hint{text-align:center;color:#888;font-size:12px;margin:10px 0 18px}
+
+/* HELP CIRCLE */
 .help-box input,.help-box textarea,.help-box select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:7px 0 12px;font-size:14px;font-family:Arial}
 .help-box textarea{min-height:85px;resize:vertical}
 .help-tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#eeeaff;color:#5541a8;font-size:12px;margin:3px 4px 8px 0}
@@ -134,6 +150,10 @@ h3{margin-bottom:13px}
 <section id="homeView">
   <div class="welcome">Welcome to V ALL!</div>
   <div class="sub">Your world. Your people. Your space.</div>
+  <section class="online-section" aria-label="Online users">
+    <div class="online-heading"><h3>🟢 Online Now</h3><span id="onlineCount">0 online</span></div>
+    <div id="onlineUsers" class="online-users"><div class="online-empty">Connecting to online people...</div></div>
+  </section>
   <div class="create">
     <textarea id="postText" placeholder="Share something with your world..."></textarea>
     <div class="actions">
@@ -186,6 +206,7 @@ h3{margin-bottom:13px}
   <div id="reelsFeed" class="reels-feed"><div class="message">Loading Reels...</div></div>
 </section>
 
+<!-- HELP CIRCLE -->
 <section id="helpView" class="hidden">
   <div class="welcome">Help Circle 🤝</div>
   <div class="sub">Ask for help. Offer help. Connect with people.</div>
@@ -357,6 +378,44 @@ function renderSocial(){
   $("followingCount").textContent=getFollowingCount(currentUser.id);
  }
  if(peopleListMode)renderPeopleList();
+}
+
+/* REALTIME ONLINE USERS */
+let onlinePresenceChannel=null;
+function renderOnlineUsers(){
+ const container=$("onlineUsers"),count=$("onlineCount");
+ if(!container||!onlinePresenceChannel)return;
+ const states=onlinePresenceChannel.presenceState();
+ const users=new Map();
+ Object.values(states).flat().forEach(entry=>{
+  const user=entry&&entry.user_id?entry:null;
+  if(user)users.set(user.user_id,user);
+ });
+ const list=[...users.values()].sort((a,b)=>{
+  if(a.user_id===currentUser?.id)return -1;
+  if(b.user_id===currentUser?.id)return 1;
+  return (a.display_name||"").localeCompare(b.display_name||"");
+ });
+ count.textContent=list.length+" online";
+ container.innerHTML=list.length?list.map(user=>{
+  const name=user.display_name||"V ALL User";
+  const avatar=user.avatar_path?`<img src="${escapeHTML(user.avatar_path)}" alt="${escapeHTML(name)}">`:escapeHTML(name.trim().charAt(0).toUpperCase()||"V");
+  return `<div class="online-user" title="${escapeHTML(name)}"><div class="online-avatar-wrap"><div class="online-avatar">${avatar}</div><span class="online-dot"></span></div><div class="online-user-name">${escapeHTML(name)}</div></div>`;
+ }).join(""):'<div class="online-empty">No one is online right now. Invite friends to join V ALL!</div>';
+}
+function startOnlinePresence(){
+ if(onlinePresenceChannel||!currentUser)return;
+ onlinePresenceChannel=db.channel("v-all-online-users",{config:{presence:{key:currentUser.id}}});
+ onlinePresenceChannel
+  .on("presence",{event:"sync"},renderOnlineUsers)
+  .subscribe(async status=>{
+   if(status==="SUBSCRIBED"){
+    const payload={user_id:currentUser.id,display_name:myProfile?.display_name||"V ALL User",username:myProfile?.username||"",avatar_path:myProfile?.avatar_path||null,online_at:new Date().toISOString()};
+    const result=await onlinePresenceChannel.track(payload);
+    if(result!=="ok")console.warn("Online presence could not be tracked:",result);
+    renderOnlineUsers();
+   }
+  });
 }
 async function toggleFollow(userId){
  if(!userId||userId===currentUser.id)return;
@@ -582,7 +641,7 @@ async function loadReels(){
 }
 function reelHTML(reel){
  const profile=reel.profile,name=profile?.display_name||"V ALL User",liked=reel.likes.some(l=>l.user_id===currentUser.id);
- const videoURL=db.storage.from(BUCKET).getPublicUrl(reel.video_path).data.publicUrl;
+ const videoURL=db.storage.from(BUCKET).getPublicUrl(reel.media_path).data.publicUrl;
  const comments=reel.comments.slice(-3).map(c=>{
   const cp=allReels.find(r=>r.user_id===c.user_id)?.profile;
   const cn=cp?.display_name||(c.user_id===currentUser.id?myProfile?.display_name:"User");
@@ -592,7 +651,7 @@ function reelHTML(reel){
  <article class="reel-card" data-reel="${escapeHTML(reel.id)}">
  <video class="reel-video" data-reel-video="${escapeHTML(reel.id)}" src="${escapeHTML(videoURL)}" playsinline muted preload="metadata"></video>
  <div class="reel-shade"></div><div class="reel-top">${avatarHTML(profile)}<div><div class="name">${escapeHTML(name)}</div><div class="time">${timeAgo(reel.created_at)}</div></div>
- ${followButtonHTML(reel.user_id).replace('<button','<button class="reel-follow"')}</div>
+ ${followButtonHTML(reel.user_id).replace('<button class="', '<button class="reel-follow ')}</div>
  <button class="reel-sound" data-reel-sound="${escapeHTML(reel.id)}">🔇</button>
  <div class="reel-bottom"><div class="reel-caption">${escapeHTML(reel.caption||"")}</div></div>
  <div class="reel-side">
@@ -637,7 +696,7 @@ async function uploadReel(){
   videoPath=`${currentUser.id}/reels/${Date.now()}_${safeName}`;
   const upload=await db.storage.from(BUCKET).upload(videoPath,file,{contentType:file.type,upsert:false});
   if(upload.error)throw upload.error;
-  const result=await db.from("reels").insert({user_id:currentUser.id,video_path:videoPath,caption});
+  const result=await db.from("reels").insert({user_id:currentUser.id,media_path:videoPath,caption});
   if(result.error){await db.storage.from(BUCKET).remove([videoPath]);throw result.error}
   $("reelInput").value="";$("reelCaption").value="";$("reelFileName").textContent="";
   alert("Your Reel was uploaded successfully! 🎉");
@@ -667,11 +726,11 @@ async function deleteReel(reelId){
  if(!confirm("Delete this Reel?"))return;
  const {error}=await db.from("reels").delete().eq("id",reelId);
  if(error)throw error;
- await db.storage.from(BUCKET).remove([reel.video_path]);await loadReels();
+ await db.storage.from(BUCKET).remove([reel.media_path]);await loadReels();
 }
 async function shareReel(reelId){
  const reel=allReels.find(r=>r.id===reelId);if(!reel)return;
- const url=db.storage.from(BUCKET).getPublicUrl(reel.video_path).data.publicUrl;
+ const url=db.storage.from(BUCKET).getPublicUrl(reel.media_path).data.publicUrl;
  try{
   if(navigator.share)await navigator.share({title:"V ALL Reel",text:reel.caption||"Watch this Reel on V ALL",url});
   else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);alert("Reel link copied!")}
@@ -706,7 +765,7 @@ async function loadHelpPosts(){
 }
 function renderHelpPosts(){
  $("helpFeed").innerHTML=allHelpPosts.map(p=>{
-  const responses=p.responses.map(r=>`<div class="comment"><strong>${escapeHTML(r.profile?.display_name||"User")}:</strong> ${escapeHTML(r.message)}<div class="time">${timeAgo(r.created_at)}</div></div>`).join("");
+  const responses=p.responses.map(r=>`<div class="comment"><strong>${escapeHTML(r.profile?.display_name||"User")}:</strong> ${escapeHTML(r.response)}<div class="time">${timeAgo(r.created_at)}</div></div>`).join("");
   return `<article class="help-card" data-help-card="${escapeHTML(p.id)}">
   <div class="post-head">${avatarHTML(p.profile)}<div><div class="name">${escapeHTML(p.profile?.display_name||"V ALL User")}</div><div class="time">${timeAgo(p.created_at)}</div></div></div>
   <span class="help-tag">${p.post_type==="need"?"🆘 Need Help":"💜 Offering Help"}</span>
@@ -735,7 +794,7 @@ async function createHelpPost(){
  finally{btn.disabled=false;btn.textContent="Share with Help Circle"}
 }
 async function sendHelpResponse(postId,message){
- const {error}=await db.from("help_responses").insert({help_post_id:postId,user_id:currentUser.id,message});
+ const {error}=await db.from("help_responses").insert({help_post_id:postId,user_id:currentUser.id,response:message});
  if(error)throw error;await loadHelpPosts();
 }
 async function closeHelpPost(postId){
@@ -868,6 +927,7 @@ async function startApp(){
   if(!window.supabase)throw new Error("Supabase library did not load.");
   await ensureAccount();
   await loadSocialData();
+  startOnlinePresence();
   await loadPosts();
   await loadReels();
   await loadHelpPosts();
