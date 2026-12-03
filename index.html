@@ -20,18 +20,6 @@ header{background:linear-gradient(120deg,#17245c,#7045cf);color:white;padding:22
 main{padding:18px;max-width:650px;margin:auto}
 .welcome{font-size:21px;font-weight:bold;margin:8px 0}
 .sub{font-size:13px;color:#777;margin-bottom:20px}
-.online-section{background:#fff;padding:15px 14px;border-radius:17px;margin:0 0 16px;box-shadow:0 4px 15px #2221}
-.online-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
-.online-heading h3{margin:0;font-size:15px;color:#26346c}
-#onlineCount{font-size:11px;color:#16834b;background:#e9f9ef;padding:5px 9px;border-radius:20px;white-space:nowrap}
-.online-users{display:flex;gap:15px;overflow-x:auto;padding:3px 2px 7px;min-height:82px}
-.online-user{width:61px;flex:0 0 61px;text-align:center;cursor:default}
-.online-avatar-wrap{width:58px;height:58px;border-radius:50%;padding:3px;margin:0 auto 6px;background:conic-gradient(#20c66b,#8be7ad,#20c66b);position:relative}
-.online-avatar{width:52px;height:52px;border-radius:50%;overflow:hidden;background:linear-gradient(120deg,#3154c9,#a34bdc);display:grid;place-items:center;color:#fff;font-weight:bold;border:2px solid white}
-.online-avatar img{width:100%;height:100%;object-fit:cover}
-.online-dot{position:absolute;right:0;bottom:1px;width:14px;height:14px;border:2px solid white;border-radius:50%;background:#20c66b}
-.online-user-name{font-size:11px;color:#444;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.online-empty{font-size:12px;color:#999;padding:16px 3px}
 .create,.post,.panel,.person-card,.help-box,.help-card{background:white;padding:17px;border-radius:17px;margin-bottom:16px;box-shadow:0 4px 15px #2221}
 .create textarea{width:100%;border:0;outline:0;resize:none;font-size:15px;min-height:65px;font-family:Arial}
 .actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
@@ -135,66 +123,17 @@ h3{margin-bottom:13px}
 .help-response-form input{min-width:0;flex:1;padding:10px;border:1px solid #ddd;border-radius:20px}
 .help-response-form button{padding:9px 12px}
 .help-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-
-.auth-locked header,.auth-locked main,.auth-locked nav{display:none!important}
-.auth-screen{position:fixed;inset:0;z-index:1000;overflow:auto;background:linear-gradient(145deg,#17245c,#7045cf);display:flex;align-items:center;justify-content:center;padding:22px}
-.auth-card{width:100%;max-width:390px;background:#fff;border-radius:22px;padding:25px 22px;box-shadow:0 18px 55px #090d3155}
-.auth-logo{text-align:center;font-size:30px;font-weight:900;letter-spacing:2px;color:#392b91}
-.auth-tag{text-align:center;color:#777;font-size:11px;margin:5px 0 24px}
-.auth-card h2{text-align:center;color:#27275d;margin:0 0 18px}
-.auth-card label{display:block;margin-top:5px}
-.auth-card .field{margin:7px 0 13px}
-.auth-main-btn{width:100%;border-radius:12px;padding:13px;margin-top:5px}
-.auth-link{display:block;width:100%;background:transparent;color:#5140a5;padding:11px;margin-top:5px}
-.auth-message{text-align:center;font-size:13px;color:#a12c43;line-height:1.5;margin-top:12px;overflow-wrap:anywhere}
-.auth-note{font-size:12px;color:#777;line-height:1.5;margin-bottom:12px}
-
 @media(max-width:380px){nav button{font-size:9px;min-width:39px;padding:4px 2px}.reel-card{height:65vh;min-height:380px}}
+
+.auth-gate{max-width:480px;margin:28px auto;padding:22px;background:#fff;border-radius:20px;box-shadow:0 5px 20px #2222}
+.auth-gate h2{color:#302d62;margin-bottom:8px}.auth-gate p{font-size:13px;color:#777;line-height:1.5;margin-bottom:14px}
+.auth-gate input{width:100%;padding:13px;border:1px solid #ddd;border-radius:11px;margin:7px 0 12px;font-size:16px}
+.auth-gate button{width:100%;margin:5px 0}.auth-switch{background:none;color:#5541a8;padding:8px}
+.auth-message{font-size:13px;color:#b3261e;min-height:20px;margin:8px 0}
+.app-locked{display:none!important}
 </style>
 </head>
-<body class="auth-locked">
-<section id="authScreen" class="auth-screen">
-  <div class="auth-card">
-    <div class="auth-logo">V ALL 🌍</div>
-    <div class="auth-tag">A NEW WAY TO CONNECT</div>
-    <h2 id="authHeading">Login</h2>
-    <div id="authLoginFields">
-      <label for="authPhone">Mobile Number</label>
-      <input class="field" id="authPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number">
-      <label for="authPassword">Password</label>
-      <input class="field" id="authPassword" type="password" inputmode="numeric" maxlength="32" placeholder="Numeric password">
-      <button class="auth-main-btn" onclick="loginWithPhone()">Login</button>
-      <button class="auth-link" onclick="showAuthMode('register')">New Registration</button>
-      <button class="auth-link" onclick="showAuthMode('reset')">Forgot Password?</button>
-    </div>
-    <div id="authRegisterFields" class="hidden">
-      <label for="regPhone">Mobile Number</label>
-      <input class="field" id="regPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number">
-      <label for="regPassword">Create Numeric Password</label>
-      <input class="field" id="regPassword" type="password" inputmode="numeric" maxlength="32" placeholder="At least 6 digits">
-      <label for="regConfirm">Confirm Password</label>
-      <input class="field" id="regConfirm" type="password" inputmode="numeric" maxlength="32" placeholder="Re-enter password">
-      <button class="auth-main-btn" onclick="registerWithPhone()">Create Account</button>
-      <button class="auth-link" onclick="showAuthMode('login')">← Back to Login</button>
-    </div>
-    <div id="authResetFields" class="hidden">
-      <p class="auth-note">Password reset uses an SMS OTP. OTP is not needed for normal Login.</p>
-      <label for="resetPhone">Mobile Number</label>
-      <input class="field" id="resetPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number">
-      <button id="sendResetOtpBtn" class="auth-main-btn" onclick="sendPasswordResetOtp()">Send OTP</button>
-      <div id="resetVerifyFields" class="hidden">
-        <label for="resetOtp">SMS OTP</label>
-        <input class="field" id="resetOtp" inputmode="numeric" maxlength="8" placeholder="Enter OTP">
-        <label for="resetNewPassword">New Numeric Password</label>
-        <input class="field" id="resetNewPassword" type="password" inputmode="numeric" maxlength="32" placeholder="At least 6 digits">
-        <button class="auth-main-btn" onclick="verifyResetOtpAndSave()">Verify OTP & Save Password</button>
-      </div>
-      <button class="auth-link" onclick="showAuthMode('login')">← Back to Login</button>
-    </div>
-    <div id="authMessage" class="auth-message" role="status"></div>
-  </div>
-</section>
-
+<body>
 <header>
   <div class="logo">V ALL 🌍</div>
   <div class="tag">A NEW WAY TO CONNECT</div>
@@ -202,14 +141,30 @@ h3{margin-bottom:13px}
   <div class="status" id="connectionStatus">Connecting...</div>
 </header>
 
-<main>
+<section id="authGate" class="auth-gate">
+  <h2 id="authTitle">V ALL Login</h2>
+  <p>Mobile number and numeric passwordతో మీ accountలోకి ప్రవేశించండి.</p>
+  <div id="loginFields">
+    <label>Mobile Number</label><input id="authPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel">
+    <label>Password</label><input id="authPassword" type="password" inputmode="numeric" maxlength="32" placeholder="Numeric password" autocomplete="current-password">
+    <button onclick="loginWithPhone()">Login</button>
+    <button class="auth-switch" onclick="showAuthMode('register')">New user? Create account</button>
+  </div>
+  <div id="registerFields" class="hidden">
+    <label>Mobile Number</label><input id="regPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel">
+    <label>Create Numeric Password (6–32 digits)</label><input id="regPassword" type="password" inputmode="numeric" maxlength="32" placeholder="Create password" autocomplete="new-password">
+    <label>Confirm Password</label><input id="regConfirm" type="password" inputmode="numeric" maxlength="32" placeholder="Confirm password" autocomplete="new-password">
+    <button onclick="registerWithPhone()">Create Account</button>
+    <button class="auth-switch" onclick="showAuthMode('login')">Already registered? Login</button>
+  </div>
+  <div id="authMessage" class="auth-message"></div>
+  <p>గమనిక: OTP అవసరం లేదు. Mobile numberను Supabaseలో internal login IDగా మార్చి ఉపయోగిస్తాం. ఇది mobile ownership verification కాదు.</p>
+</section>
+
+<main id="appMain" class="app-locked">
 <section id="homeView">
   <div class="welcome">Welcome to V ALL!</div>
   <div class="sub">Your world. Your people. Your space.</div>
-  <section class="online-section" aria-label="Online users">
-    <div class="online-heading"><h3>🟢 Online Now</h3><span id="onlineCount">0 online</span></div>
-    <div id="onlineUsers" class="online-users"><div class="online-empty">Connecting to online people...</div></div>
-  </section>
   <div class="create">
     <textarea id="postText" placeholder="Share something with your world..."></textarea>
     <div class="actions">
@@ -256,7 +211,7 @@ h3{margin-bottom:13px}
       <button id="uploadReelBtn" onclick="uploadReel()">Upload Reel</button>
     </div>
     <div id="reelFileName"></div>
-    <div class="muted" style="margin-top:8px">Video limit: 50 MB.</div>
+    <div class="muted" style="margin-top:8px">Video limit: 200 MB.</div>
   </div>
   <div class="reel-hint">⬆️ Swipe up for the next Reel • Videos play automatically</div>
   <div id="reelsFeed" class="reels-feed"><div class="message">Loading Reels...</div></div>
@@ -328,6 +283,7 @@ h3{margin-bottom:13px}
     <label>Profile Photo</label>
     <input class="field" type="file" id="avatarInput" accept="image/*">
     <button onclick="saveProfile()">Save Profile</button>
+    <button class="secondary" onclick="logoutVAll()">Logout</button>
     <div id="profileMessage" class="muted"></div>
   </div>
   <h3>My Posts</h3>
@@ -336,7 +292,7 @@ h3{margin-bottom:13px}
 <footer></footer>
 </main>
 
-<nav>
+<nav id="appNav" class="app-locked">
   <button class="active" data-view="home"><span>🏠</span>Home</button>
   <button data-view="explore"><span>🌎</span>Explore</button>
   <button data-view="reels"><span>🎬</span>Reels</button>
@@ -373,91 +329,65 @@ function avatarHTML(profile){
  return `<div class="avatar">${escapeHTML(letter.toUpperCase())}</div>`;
 }
 
+function phoneForAuth(value){
+ const digits=String(value||"").replace(/\D/g,"");
+ if(!/^\d{10}$/.test(digits)||digits[0]==="0")throw new Error("Enter a valid 10-digit Indian mobile number.");
+ return "+91"+digits;
+}
+function emailForMobile(value){return "phone-"+phoneForAuth(value).replace("+","")+"@users.vall.app";}
+function validNumericPassword(value){return /^\d{6,32}$/.test(String(value||""));}
+function showAuthMode(mode){
+ const register=mode==="register";
+ $("loginFields").classList.toggle("hidden",register);
+ $("registerFields").classList.toggle("hidden",!register);
+ $("authTitle").textContent=register?"Create V ALL Account":"V ALL Login";
+ $("authMessage").textContent="";
+}
+function revealApp(){
+ $("authGate").classList.add("hidden");
+ $("appMain").classList.remove("app-locked");
+ $("appNav").classList.remove("app-locked");
+}
+async function loginWithPhone(){
+ const btn=$("loginFields").querySelector("button");btn.disabled=true;
+ $("authMessage").textContent="Signing in...";
+ try{
+  const email=emailForMobile($("authPhone").value),password=$("authPassword").value;
+  if(!validNumericPassword(password))throw new Error("Password must contain 6 to 32 digits.");
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  currentUser=data.user;revealApp();await startApp();
+ }catch(e){$("authMessage").textContent=e.message;}
+ finally{btn.disabled=false;}
+}
+async function registerWithPhone(){
+ const btn=$("registerFields").querySelector("button");btn.disabled=true;
+ $("authMessage").textContent="Creating account...";
+ try{
+  const phone=phoneForAuth($("regPhone").value),email=emailForMobile($("regPhone").value);
+  const password=$("regPassword").value,confirmPassword=$("regConfirm").value;
+  if(!validNumericPassword(password))throw new Error("Choose a numeric password with at least 6 digits.");
+  if(password!==confirmPassword)throw new Error("Passwords do not match.");
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:"V ALL User",mobile_number:phone}}});
+  if(error)throw error;
+  if(!data.user)throw new Error("Account was not created. Please try again.");
+  if(!data.session)throw new Error("Supabase Email Confirm must be OFF. Turn it OFF and save, then register again.");
+  currentUser=data.user;revealApp();await startApp();
+ }catch(e){$("authMessage").textContent=e.message;}
+ finally{btn.disabled=false;}
+}
+async function logoutVAll(){
+ if(!confirm("Logout from V ALL?"))return;
+ await db.auth.signOut();location.reload();
+}
 async function ensureAccount(){
  $("connectionStatus").textContent="Connecting to V ALL...";
  const {data:{session},error}=await db.auth.getSession();
  if(error)throw error;
- if(!session?.user||session.user.is_anonymous)return false;
+ if(!session?.user)throw new Error("Please login to continue.");
  currentUser=session.user;
  await ensureProfile();
  $("connectionStatus").textContent="● Connected to V ALL";
- return true;
-}
-function showAuthMode(mode){
- $("authHeading").textContent=mode==="register"?"New Registration":mode==="reset"?"Reset Password":"Login";
- $("authLoginFields").classList.toggle("hidden",mode!=="login");
- $("authRegisterFields").classList.toggle("hidden",mode!=="register");
- $("authResetFields").classList.toggle("hidden",mode!=="reset");
- $("authMessage").textContent="";
-}
-function phoneForAuth(value){
- let digits=String(value||"").replace(/\D/g,"");
- if(digits.startsWith("91")&&digits.length===12)digits=digits.slice(2);
- if(digits.length!==10||digits[0]==="0")throw new Error("Enter a valid 10-digit Indian mobile number.");
- return "+91"+digits;
-}
-function validNumericPassword(value){return /^\d{6,32}$/.test(String(value||""));}
-async function loginWithPhone(){
- const btn=$("authLoginFields").querySelector("button");btn.disabled=true;$("authMessage").textContent="Signing in...";
- try{
-  const phone=phoneForAuth($("authPhone").value),password=$("authPassword").value;
-  if(!validNumericPassword(password))throw new Error("Password must contain at least 6 digits.");
-  const {data,error}=await db.auth.signInWithPassword({phone,password});
-  if(error)throw error;
-  currentUser=data.user;await enterApp();
- }catch(e){$("authMessage").textContent=e.message}
- finally{btn.disabled=false}
-}
-async function registerWithPhone(){
- const btn=$("authRegisterFields").querySelector("button");btn.disabled=true;$("authMessage").textContent="Creating account...";
- try{
-  const phone=phoneForAuth($("regPhone").value),password=$("regPassword").value,confirmPassword=$("regConfirm").value;
-  if(!validNumericPassword(password))throw new Error("Choose a numeric password with at least 6 digits.");
-  if(password!==confirmPassword)throw new Error("Passwords do not match.");
-  const {data:{session}}=await db.auth.getSession();
-  let data,error;
-  if(session?.user?.is_anonymous){
-   // Upgrade the current guest account so existing posts, follows and profile keep the same user ID.
-   const result=await db.auth.updateUser({phone,password,data:{display_name:"V ALL User"}});
-   data=result.data;error=result.error;
-  }else{
-   const result=await db.auth.signUp({phone,password,options:{data:{display_name:"V ALL User"}}});
-   data=result.data;error=result.error;
-  }
-  if(error)throw error;
-  if(!data?.user||(!data.session&&!session?.user?.is_anonymous))throw new Error("Supabase Phone Auth must be enabled and phone confirmation must be OFF for registration without OTP. Please contact the app administrator.");
-  currentUser=data.user;await enterApp();
- }catch(e){$("authMessage").textContent=e.message}
- finally{btn.disabled=false}
-}
-async function sendPasswordResetOtp(){
- const btn=$("sendResetOtpBtn");btn.disabled=true;$("authMessage").textContent="Sending SMS OTP...";
- try{
-  const phone=phoneForAuth($("resetPhone").value);
-  const {error}=await db.auth.signInWithOtp({phone,options:{shouldCreateUser:false}});
-  if(error)throw error;
-  $("resetVerifyFields").classList.remove("hidden");$("authMessage").textContent="OTP sent. Enter it below to set a new password.";
- }catch(e){$("authMessage").textContent=e.message}
- finally{btn.disabled=false}
-}
-async function verifyResetOtpAndSave(){
- const btn=$("resetVerifyFields").querySelector("button");btn.disabled=true;$("authMessage").textContent="Verifying OTP...";
- try{
-  const phone=phoneForAuth($("resetPhone").value),token=$("resetOtp").value.trim(),password=$("resetNewPassword").value;
-  if(!token)throw new Error("Enter the SMS OTP.");
-  if(!validNumericPassword(password))throw new Error("New password must contain at least 6 digits.");
-  const {data,error}=await db.auth.verifyOtp({phone,token,type:"sms"});
-  if(error)throw error;
-  const update=await db.auth.updateUser({password});if(update.error)throw update.error;
-  currentUser=data.user;await enterApp();
- }catch(e){$("authMessage").textContent=e.message}
- finally{btn.disabled=false}
-}
-async function enterApp(){
- document.body.classList.remove("auth-locked");
- $("authScreen").classList.add("hidden");
- await ensureProfile();
- await initializeAppData();
 }
 async function ensureProfile(){
  let {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
@@ -507,44 +437,6 @@ function renderSocial(){
   $("followingCount").textContent=getFollowingCount(currentUser.id);
  }
  if(peopleListMode)renderPeopleList();
-}
-
-/* REALTIME ONLINE USERS */
-let onlinePresenceChannel=null;
-function renderOnlineUsers(){
- const container=$("onlineUsers"),count=$("onlineCount");
- if(!container||!onlinePresenceChannel)return;
- const states=onlinePresenceChannel.presenceState();
- const users=new Map();
- Object.values(states).flat().forEach(entry=>{
-  const user=entry&&entry.user_id?entry:null;
-  if(user)users.set(user.user_id,user);
- });
- const list=[...users.values()].sort((a,b)=>{
-  if(a.user_id===currentUser?.id)return -1;
-  if(b.user_id===currentUser?.id)return 1;
-  return (a.display_name||"").localeCompare(b.display_name||"");
- });
- count.textContent=list.length+" online";
- container.innerHTML=list.length?list.map(user=>{
-  const name=user.display_name||"V ALL User";
-  const avatar=user.avatar_path?`<img src="${escapeHTML(user.avatar_path)}" alt="${escapeHTML(name)}">`:escapeHTML(name.trim().charAt(0).toUpperCase()||"V");
-  return `<div class="online-user" title="${escapeHTML(name)}"><div class="online-avatar-wrap"><div class="online-avatar">${avatar}</div><span class="online-dot"></span></div><div class="online-user-name">${escapeHTML(name)}</div></div>`;
- }).join(""):'<div class="online-empty">No one is online right now. Invite friends to join V ALL!</div>';
-}
-function startOnlinePresence(){
- if(onlinePresenceChannel||!currentUser)return;
- onlinePresenceChannel=db.channel("v-all-online-users",{config:{presence:{key:currentUser.id}}});
- onlinePresenceChannel
-  .on("presence",{event:"sync"},renderOnlineUsers)
-  .subscribe(async status=>{
-   if(status==="SUBSCRIBED"){
-    const payload={user_id:currentUser.id,display_name:myProfile?.display_name||"V ALL User",username:myProfile?.username||"",avatar_path:myProfile?.avatar_path||null,online_at:new Date().toISOString()};
-    const result=await onlinePresenceChannel.track(payload);
-    if(result!=="ok")console.warn("Online presence could not be tracked:",result);
-    renderOnlineUsers();
-   }
-  });
 }
 async function toggleFollow(userId){
  if(!userId||userId===currentUser.id)return;
@@ -685,7 +577,7 @@ $("markAllBtn").addEventListener("click",markAllNotificationsRead);
 async function addPost(){
  const content=$("postText").value.trim(),file=$("mediaInput").files[0];
  if(!content&&!file){alert("Write something or select a photo/video first.");return}
- if(file&&file.size>50*1024*1024){alert("File is too large. Please select a file under 50 MB.");return}
+ if(file&&file.size>200*1024*1024){alert("File is too large. Please select a file under 200 MB.");return}
  $("shareBtn").disabled=true;$("shareBtn").textContent="Sharing...";
  try{
   let mediaPath=null,mediaType=null;
@@ -817,7 +709,7 @@ async function uploadReel(){
  const file=$("reelInput").files[0],caption=$("reelCaption").value.trim();
  if(!file){alert("Please choose a video first.");return}
  if(!file.type.startsWith("video/")){alert("Please select a video file.");return}
- if(file.size>50*1024*1024){alert("Video is too large. Please select a video under 50 MB.");return}
+ if(file.size>200*1024*1024){alert("Video is too large. Please select a video under 200 MB.");return}
  const btn=$("uploadReelBtn");btn.disabled=true;btn.textContent="Uploading...";
  let videoPath=null;
  try{
@@ -1051,15 +943,15 @@ document.addEventListener("ended",e=>{
 },true);
 
 /* START */
-let appDataStarted=false;
-async function initializeAppData(){
- if(appDataStarted)return;appDataStarted=true;
+async function startApp(){
  try{
+  if(!window.supabase)throw new Error("Supabase library did not load.");
+  await ensureAccount();
   await loadSocialData();
-  startOnlinePresence();
   await loadPosts();
   await loadReels();
   await loadHelpPosts();
+
   db.channel("v-world-live-feed")
    .on("postgres_changes",{event:"*",schema:"public",table:"posts"},()=>loadPosts())
    .on("postgres_changes",{event:"*",schema:"public",table:"likes"},()=>loadPosts())
@@ -1078,19 +970,16 @@ async function initializeAppData(){
   console.error(error);
  }
 }
-async function startApp(){
+(async function bootVAll(){
  try{
   if(!window.supabase)throw new Error("Supabase library did not load.");
-  const hasSession=await ensureAccount();
-  if(hasSession){document.body.classList.remove("auth-locked");$("authScreen").classList.add("hidden");await initializeAppData();}
-  else showAuthMode("login");
- }catch(error){
-  $("connectionStatus").textContent="Connection problem";
-  $("authMessage").textContent=error.message;
-  console.error(error);
- }
-}
-startApp();
+  const {data:{session},error}=await db.auth.getSession();
+  if(error)throw error;
+  if(session?.user?.is_anonymous){await db.auth.signOut();showAuthMode("login");$("connectionStatus").textContent="Please login to V ALL";}
+  else if(session?.user){revealApp();await startApp();}
+  else{showAuthMode("login");$("connectionStatus").textContent="Please login to V ALL";}
+ }catch(error){$("authMessage").textContent=error.message;}
+})();
 </script>
 </body>
 </html>
