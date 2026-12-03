@@ -1049,5 +1049,14 @@ async function startApp(){
  }catch(error){$("authMessage").textContent=error.message;}
 })();
 </script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("V ALL App Ready"))
+      .catch(error => console.error(error));
+  });
+}
+</script>
 </body>
 </html>
