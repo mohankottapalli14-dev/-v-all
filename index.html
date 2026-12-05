@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -123,7 +122,50 @@ h3{margin-bottom:13px}
 .help-response-form input{min-width:0;flex:1;padding:10px;border:1px solid #ddd;border-radius:20px}
 .help-response-form button{padding:9px 12px}
 .help-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-@media(max-width:380px){nav button{font-size:9px;min-width:39px;padding:4px 2px}.reel-card{height:65vh;min-height:380px}}
+
+/* FULL SCREEN CAMERA */
+#cameraView{
+ position:fixed!important;
+ inset:0!important;
+ z-index:9999!important;
+ width:100%!important;
+ height:100dvh!important;
+ background:#080812!important;
+ color:white!important;
+ padding:0!important;
+ margin:0!important;
+ overflow:hidden!important;
+ display:flex;
+ flex-direction:column;
+}
+#cameraView.hidden{display:none!important}
+.camera-top{
+ height:55px;flex-shrink:0;display:flex;align-items:center;
+ justify-content:space-between;padding:0 17px;background:#080812;
+}
+.camera-top button{background:#ffffff20;color:white;padding:9px 13px;border-radius:50%;font-size:18px}
+.camera-screen{flex:1;min-height:0;position:relative;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#cameraPreview{width:100%;height:100%;object-fit:cover;background:#000}
+.camera-filter-title{color:#ddd;font-size:11px;text-align:center;padding:9px 0 5px;background:#080812}
+.camera-filters{display:flex;gap:10px;overflow-x:auto;padding:9px 13px 13px;background:#080812;flex-shrink:0;scrollbar-width:none}
+.camera-filters::-webkit-scrollbar{display:none}
+.camera-filter{min-width:62px;padding:7px 5px!important;border:1px solid #555!important;border-radius:12px!important;background:#242436!important;color:white!important;font-size:11px!important;display:flex;flex-direction:column;align-items:center;gap:5px}
+.camera-filter.active{border:2px solid #a98aff!important;background:#49318c!important}
+.filter-preview{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#e6b99c,#684bba);border:2px solid #ffffff70}
+.camera-controls{display:flex;align-items:center;justify-content:space-around;padding:13px 12px 22px;background:#080812;flex-shrink:0}
+.camera-controls button{background:#ffffff20;color:white;width:48px;height:48px;border-radius:50%;padding:0;font-size:21px}
+.camera-capture{width:68px!important;height:68px!important;border:5px solid white!important;background:white!important;border-radius:50%!important}
+.camera-record{background:#e52c52!important}
+.camera-message{color:#ddd;font-size:12px;text-align:center;padding:5px 10px 10px;background:#080812}
+body.camera-open{padding-bottom:0!important;overflow:hidden!important}
+body.camera-open>header,body.camera-open>main,body.camera-open>nav{visibility:hidden!important}
+body.camera-open #cameraView{visibility:visible!important}
+
+@media(max-width:430px){
+ nav button{font-size:9px;min-width:36px;padding:4px 2px}
+ nav span{font-size:17px}
+ .reel-card{height:65vh;min-height:380px}
+}
 </style>
 </head>
 <body>
@@ -190,7 +232,6 @@ h3{margin-bottom:13px}
   <div id="reelsFeed" class="reels-feed"><div class="message">Loading Reels...</div></div>
 </section>
 
-<!-- HELP CIRCLE -->
 <section id="helpView" class="hidden">
   <div class="welcome">Help Circle 🤝</div>
   <div class="sub">Ask for help. Offer help. Connect with people.</div>
@@ -203,11 +244,8 @@ h3{margin-bottom:13px}
     </select>
     <label>Category</label>
     <select id="helpCategory">
-      <option>Jobs</option>
-      <option>Education</option>
-      <option>Skills</option>
-      <option>Local Help</option>
-      <option>Other</option>
+      <option>Jobs</option><option>Education</option><option>Skills</option>
+      <option>Local Help</option><option>Other</option>
     </select>
     <label>Title</label>
     <input id="helpTitle" maxlength="100" placeholder="What help do you need or offer?">
@@ -267,6 +305,7 @@ h3{margin-bottom:13px}
 <nav>
   <button class="active" data-view="home"><span>🏠</span>Home</button>
   <button data-view="explore"><span>🌎</span>Explore</button>
+  <button data-view="camera"><span>📷</span>Camera</button>
   <button data-view="reels"><span>🎬</span>Reels</button>
   <button data-view="help"><span>🤝</span>Help</button>
   <button data-view="create"><span>＋</span>Create</button>
@@ -391,12 +430,6 @@ function renderPeopleList(){
  $("peopleListHeading").textContent=type==="followers"?"Followers":"Following";
  $("peopleListResults").innerHTML=people.length?people.map(personCardHTML).join(""):`<div class="message">No ${type} yet.</div>`;
 }
-function closePeopleList(){
- peopleListMode=null;
- $("peopleListPanel").classList.add("hidden");
- $("exploreMain").classList.remove("hidden");
- renderSocial();
-}
 
 /* POSTS */
 async function loadPosts(){
@@ -518,7 +551,7 @@ async function addPost(){
   const result=await db.from("posts").insert({user_id:currentUser.id,content:content||null,media_path:mediaPath,media_type:mediaType});
   if(result.error){if(mediaPath)await db.storage.from(BUCKET).remove([mediaPath]);throw result.error}
   $("postText").value="";$("mediaInput").value="";$("fileName").textContent="";
-  alert("Your post was shared successfully! 🎉");await loadPosts();
+  alert("Your post was shared successfully!");await loadPosts();
  }catch(error){alert("Could not share post: "+error.message)}
  finally{$("shareBtn").disabled=false;$("shareBtn").textContent="Share Post"}
 }
@@ -548,26 +581,15 @@ async function sharePost(postId){
  const post=allPosts.find(p=>p.id===postId);
  if(!post)return;
  let url=window.location.href.split("#")[0]+"#post-"+encodeURIComponent(postId);
- if(post.media_path){
-  url=db.storage.from(BUCKET).getPublicUrl(post.media_path).data.publicUrl;
- }
+ if(post.media_path)url=db.storage.from(BUCKET).getPublicUrl(post.media_path).data.publicUrl;
  const shareText=post.content||"Check out this post on V WORLD";
  try{
-  if(navigator.share){
-   await navigator.share({title:"V WORLD Post",text:shareText,url});
-  }else if(navigator.clipboard?.writeText){
-   await navigator.clipboard.writeText(url);
-   alert("Post link copied!");
-  }else{
-   prompt("Copy this post link:",url);
-  }
- }catch(error){
-  if(error.name!=="AbortError")alert("Could not share post: "+error.message);
- }
+  if(navigator.share)await navigator.share({title:"V WORLD Post",text:shareText,url});
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);alert("Post link copied!")}
+  else prompt("Copy this post link:",url);
+ }catch(error){if(error.name!=="AbortError")alert("Could not share post: "+error.message)}
 }
-</script>
 
-<script>
 /* PROFILE */
 async function saveProfile(){
  const displayName=$("displayName").value.trim(),bio=$("bio").value.trim(),file=$("avatarInput").files[0];
@@ -589,8 +611,7 @@ async function saveProfile(){
   renderAll();await loadSocialData();
  }catch(error){$("profileMessage").textContent="Error: "+error.message}
 }
-
-/* REELS */
+  /* REELS */
 async function loadReels(){
  const oldFeed=$("reelsFeed"),oldScroll=oldFeed.scrollTop;
  const {data,error}=await db.from("reels").select("*").order("created_at",{ascending:false}).limit(50);
@@ -671,7 +692,7 @@ async function uploadReel(){
   const result=await db.from("reels").insert({user_id:currentUser.id,video_path:videoPath,caption});
   if(result.error){await db.storage.from(BUCKET).remove([videoPath]);throw result.error}
   $("reelInput").value="";$("reelCaption").value="";$("reelFileName").textContent="";
-  alert("Your Reel was uploaded successfully! 🎉");
+  alert("Your Reel was uploaded successfully!");
   await loadReels();showView("reels");window.scrollTo({top:0,behavior:"smooth"});
  }catch(error){alert("Could not upload Reel: "+error.message)}
  finally{btn.disabled=false;btn.textContent="Upload Reel"}
@@ -923,6 +944,320 @@ async function startApp(){
  }
 }
 startApp();
+
+/* V WORLD FULL SCREEN CAMERA */
+(function(){
+ const main=document.querySelector("main");
+ if(!main)return;
+
+ const cameraSection=document.createElement("section");
+ cameraSection.id="cameraView";
+ cameraSection.className="hidden";
+ cameraSection.innerHTML=`
+  <div class="camera-top">
+   <button id="closeCameraBtn" title="Close">✕</button>
+   <strong>V WORLD CAMERA</strong>
+   <button id="switchCameraBtn" title="Switch camera">🔄</button>
+  </div>
+
+  <div class="camera-screen">
+   <video id="cameraPreview" autoplay muted playsinline></video>
+  </div>
+
+  <div class="camera-filter-title">CHOOSE YOUR FILTER</div>
+
+  <div class="camera-filters">
+   <button class="camera-filter active" data-filter="none">
+    <span class="filter-preview"></span>Natural
+   </button>
+   <button class="camera-filter" data-filter="warm">
+    <span class="filter-preview" style="filter:sepia(.35) saturate(1.4)"></span>Warm
+   </button>
+   <button class="camera-filter" data-filter="vintage">
+    <span class="filter-preview" style="filter:sepia(.7) contrast(.85)"></span>Vintage
+   </button>
+   <button class="camera-filter" data-filter="bw">
+    <span class="filter-preview" style="filter:grayscale(1)"></span>B&W
+   </button>
+   <button class="camera-filter" data-filter="soft">
+    <span class="filter-preview" style="filter:brightness(1.15) saturate(.75)"></span>Soft
+   </button>
+  </div>
+
+  <div class="camera-message" id="cameraMessage">
+   Starting camera...
+  </div>
+
+  <div class="camera-controls">
+   <button id="cameraGalleryBtn" title="Gallery">▧</button>
+   <button id="capturePhotoBtn" class="camera-capture" title="Take photo"></button>
+   <button id="recordVideoBtn" class="camera-record" title="Record video">●</button>
+  </div>
+
+  <canvas id="cameraCanvas" class="hidden"></canvas>
+ `;
+ main.appendChild(cameraSection);
+
+ let cameraStream=null;
+ let cameraFacing="user";
+ let mediaRecorder=null;
+ let recordedChunks=[];
+ let isRecording=false;
+ let selectedFilter="none";
+
+ const $c=id=>document.getElementById(id);
+ const video=$c("cameraPreview");
+ const message=$c("cameraMessage");
+ const photoBtn=$c("capturePhotoBtn");
+ const recordBtn=$c("recordVideoBtn");
+ const switchBtn=$c("switchCameraBtn");
+
+ const filters={
+  none:"none",
+  warm:"sepia(.35) saturate(1.4)",
+  vintage:"sepia(.65) contrast(.9) brightness(.95)",
+  bw:"grayscale(1)",
+  soft:"brightness(1.15) saturate(.75)"
+ };
+
+ function applyFilter(){
+  video.style.filter=filters[selectedFilter]||"none";
+  document.querySelectorAll(".camera-filter").forEach(btn=>{
+   btn.classList.toggle("active",btn.dataset.filter===selectedFilter);
+  });
+ }
+
+ document.querySelectorAll(".camera-filter").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   selectedFilter=btn.dataset.filter;
+   applyFilter();
+  });
+ });
+
+ function stopCamera(){
+  if(cameraStream){
+   cameraStream.getTracks().forEach(track=>track.stop());
+   cameraStream=null;
+  }
+  video.pause();
+  video.srcObject=null;
+  photoBtn.disabled=true;
+  switchBtn.disabled=true;
+ }
+
+ async function startCamera(){
+  if(!navigator.mediaDevices?.getUserMedia){
+   message.textContent="Camera requires HTTPS. Open V WORLD in Chrome.";
+   return;
+  }
+
+  try{
+   stopCamera();
+
+   cameraStream=await navigator.mediaDevices.getUserMedia({
+    audio:true,
+    video:{
+     facingMode:{ideal:cameraFacing},
+     width:{ideal:1280},
+     height:{ideal:720}
+    }
+   });
+
+   video.srcObject=cameraStream;
+   await video.play();
+
+   photoBtn.disabled=false;
+   switchBtn.disabled=false;
+   applyFilter();
+
+   message.textContent=cameraFacing==="user"?
+    "Front camera active":"Back camera active";
+
+  }catch(error){
+   message.textContent="Camera error: "+error.message;
+   stopCamera();
+  }
+ }
+
+ async function switchCamera(){
+  cameraFacing=cameraFacing==="user"?"environment":"user";
+  await startCamera();
+ }
+
+ function capturePhoto(){
+  if(!cameraStream||!video.videoWidth){
+   message.textContent="Please start camera first.";
+   return;
+  }
+
+  const canvas=$c("cameraCanvas");
+  canvas.width=video.videoWidth;
+  canvas.height=video.videoHeight;
+
+  const ctx=canvas.getContext("2d");
+  ctx.filter=filters[selectedFilter]||"none";
+
+  if(cameraFacing==="user"){
+   ctx.translate(canvas.width,0);
+   ctx.scale(-1,1);
+  }
+
+  ctx.drawImage(video,0,0,canvas.width,canvas.height);
+  ctx.filter="none";
+
+  canvas.toBlob(blob=>{
+   if(!blob){
+    message.textContent="Photo capture failed.";
+    return;
+   }
+
+   const file=new File(
+    [blob],
+    "v-world-camera-"+Date.now()+".jpg",
+    {type:"image/jpeg"}
+   );
+
+   const transfer=new DataTransfer();
+   transfer.items.add(file);
+   $("mediaInput").files=transfer.files;
+   $("fileName").textContent="Camera photo selected: "+file.name;
+
+   stopCamera();
+   showView("home");
+   $("postText").focus();
+
+  },"image/jpeg",0.92);
+ }
+
+ function startRecording(){
+  if(!cameraStream){
+   message.textContent="Please start camera first.";
+   return;
+  }
+
+  if(!window.MediaRecorder){
+   message.textContent="Video recording is not supported.";
+   return;
+  }
+
+  try{
+   recordedChunks=[];
+
+   const types=[
+    "video/webm;codecs=vp9",
+    "video/webm;codecs=vp8",
+    "video/webm"
+   ];
+
+   const mimeType=types.find(t=>MediaRecorder.isTypeSupported(t));
+
+   mediaRecorder=new MediaRecorder(
+    cameraStream,
+    mimeType?{mimeType}:{}
+   );
+
+   mediaRecorder.ondataavailable=e=>{
+    if(e.data&&e.data.size>0)recordedChunks.push(e.data);
+   };
+
+   mediaRecorder.onstop=()=>{
+    isRecording=false;
+    recordBtn.textContent="●";
+    recordBtn.classList.add("camera-record");
+
+    if(!recordedChunks.length){
+     message.textContent="No video recorded.";
+     return;
+    }
+
+    const type=mediaRecorder.mimeType||"video/webm";
+    const extension=type.includes("mp4")?"mp4":"webm";
+
+    const file=new File(
+     recordedChunks,
+     "v-world-camera-"+Date.now()+"."+extension,
+     {type}
+    );
+
+    const transfer=new DataTransfer();
+    transfer.items.add(file);
+    $("reelInput").files=transfer.files;
+    $("reelFileName").textContent="Camera video selected: "+file.name;
+
+    stopCamera();
+    showView("reels");
+    $("reelCaption").focus();
+   };
+
+   mediaRecorder.start();
+   isRecording=true;
+   recordBtn.textContent="■";
+   recordBtn.classList.remove("camera-record");
+   message.textContent="Recording video... Tap the red button to stop.";
+
+  }catch(error){
+   message.textContent="Recording error: "+error.message;
+  }
+ }
+
+ function stopRecording(){
+  if(mediaRecorder&&mediaRecorder.state!=="inactive"){
+   mediaRecorder.stop();
+  }
+ }
+
+ const originalShowView=showView;
+
+ showView=function(view){
+  if(view==="camera"){
+   document.body.classList.add("camera-open");
+   cameraSection.classList.remove("hidden");
+
+   document.querySelectorAll("nav button").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.view==="camera");
+   });
+
+   window.scrollTo(0,0);
+
+   if(!cameraStream)startCamera();
+   return;
+  }
+
+  document.body.classList.remove("camera-open");
+  cameraSection.classList.add("hidden");
+
+  if(isRecording)stopRecording();
+  stopCamera();
+
+  originalShowView(view);
+ };
+
+ $c("closeCameraBtn").addEventListener("click",()=>{
+  showView("home");
+ });
+
+ switchBtn.addEventListener("click",switchCamera);
+ photoBtn.addEventListener("click",capturePhoto);
+
+ recordBtn.addEventListener("click",()=>{
+  if(isRecording)stopRecording();
+  else startRecording();
+ });
+
+ $c("cameraGalleryBtn").addEventListener("click",()=>{
+  stopCamera();
+  showView("home");
+  $("mediaInput").click();
+ });
+
+ window.addEventListener("pagehide",()=>{
+  stopCamera();
+ });
+
+ photoBtn.disabled=true;
+ switchBtn.disabled=true;
+
+})();
 </script>
 </body>
 </html>
