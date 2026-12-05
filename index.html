@@ -79,6 +79,16 @@ h3{margin-bottom:13px}
 .person-info .name{overflow-wrap:anywhere}
 .person-info .muted{margin-top:4px}
 .person-card button{padding:9px 13px;font-size:12px;white-space:nowrap}
+
+/* ONLINE NOW */
+.person-avatar-wrap{position:relative;flex-shrink:0}
+.person-avatar-wrap .avatar{margin:0}
+.online-dot{
+ position:absolute;width:13px;height:13px;
+ background:#20c767;border:2px solid white;
+ border-radius:50%;right:0;bottom:1px;
+}
+.person-online-status{font-size:11px;color:#20a45b;margin-top:4px}
 .people-list-title{display:flex;align-items:center;gap:10px;margin:8px 0 18px}
 
 /* REELS */
@@ -121,28 +131,16 @@ h3{margin-bottom:13px}
 .help-response-form{display:flex;gap:7px;margin-top:10px}
 .help-response-form input{min-width:0;flex:1;padding:10px;border:1px solid #ddd;border-radius:20px}
 .help-response-form button{padding:9px 12px}
-.help-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
 /* FULL SCREEN CAMERA */
 #cameraView{
- position:fixed!important;
- inset:0!important;
- z-index:9999!important;
- width:100%!important;
- height:100dvh!important;
- background:#080812!important;
- color:white!important;
- padding:0!important;
- margin:0!important;
- overflow:hidden!important;
- display:flex;
- flex-direction:column;
+ position:fixed!important;inset:0!important;z-index:9999!important;
+ width:100%!important;height:100dvh!important;background:#080812!important;
+ color:white!important;padding:0!important;margin:0!important;
+ overflow:hidden!important;display:flex;flex-direction:column;
 }
 #cameraView.hidden{display:none!important}
-.camera-top{
- height:55px;flex-shrink:0;display:flex;align-items:center;
- justify-content:space-between;padding:0 17px;background:#080812;
-}
+.camera-top{height:55px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 17px;background:#080812}
 .camera-top button{background:#ffffff20;color:white;padding:9px 13px;border-radius:50%;font-size:18px}
 .camera-screen{flex:1;min-height:0;position:relative;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #cameraPreview{width:100%;height:100%;object-fit:cover;background:#000}
@@ -160,7 +158,6 @@ h3{margin-bottom:13px}
 body.camera-open{padding-bottom:0!important;overflow:hidden!important}
 body.camera-open>header,body.camera-open>main,body.camera-open>nav{visibility:hidden!important}
 body.camera-open #cameraView{visibility:visible!important}
-
 @media(max-width:430px){
  nav button{font-size:9px;min-width:36px;padding:4px 2px}
  nav span{font-size:17px}
@@ -365,6 +362,54 @@ async function ensureProfile(){
  myProfile=data;
 }
 
+/* ONLINE NOW */
+let onlineRefreshTimer=null;
+let presenceVisibilityHandler=null;
+let presencePageHideHandler=null;
+
+async function updateMyPresence(){
+ if(!currentUser)return;
+ const {data,error}=await db.from("profiles")
+  .update({last_seen:new Date().toISOString()})
+  .eq("id",currentUser.id)
+  .select("id,last_seen")
+  .maybeSingle();
+ if(error)console.error("Online status update:",error.message);
+ else if(data&&myProfile)myProfile.last_seen=data.last_seen;
+}
+
+async function startOnlinePresence(){
+ await updateMyPresence();
+
+ if(onlineRefreshTimer)clearInterval(onlineRefreshTimer);
+
+ onlineRefreshTimer=setInterval(async()=>{
+  if(document.hidden)return;
+  await updateMyPresence();
+  await loadSocialData();
+ },25000);
+
+ if(!presenceVisibilityHandler){
+  presenceVisibilityHandler=()=>{
+   if(!document.hidden){
+    updateMyPresence();
+    loadSocialData();
+   }
+  };
+  document.addEventListener("visibilitychange",presenceVisibilityHandler);
+ }
+
+ if(!presencePageHideHandler){
+  presencePageHideHandler=()=>{
+   if(onlineRefreshTimer)clearInterval(onlineRefreshTimer);
+   db.from("profiles")
+    .update({last_seen:new Date(Date.now()-120000).toISOString()})
+    .eq("id",currentUser.id);
+  };
+  window.addEventListener("pagehide",presencePageHideHandler);
+ }
+}
+
 /* FOLLOW */
 async function loadSocialData(){
  const [profileResult,followResult]=await Promise.all([
@@ -377,6 +422,11 @@ async function loadSocialData(){
  allFollows=followResult.data||[];
  renderSocial();
 }
+function isUserOnline(profile){
+ if(!profile?.last_seen)return false;
+ const seconds=(Date.now()-new Date(profile.last_seen).getTime())/1000;
+ return Number.isFinite(seconds)&&seconds>=0&&seconds<=75;
+}
 function isFollowing(userId){return allFollows.some(f=>f.follower_id===currentUser.id&&f.following_id===userId)}
 function getFollowerCount(userId){return allFollows.filter(f=>f.following_id===userId).length}
 function getFollowingCount(userId){return allFollows.filter(f=>f.follower_id===userId).length}
@@ -387,10 +437,15 @@ function followButtonHTML(userId){
 }
 function personCardHTML(profile){
  if(!profile)return "";
- return `<div class="person-card">${avatarHTML(profile)}
- <div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div>
+ const online=isUserOnline(profile);
+ return `<div class="person-card">
+ <div class="person-avatar-wrap">${avatarHTML(profile)}${online?'<span class="online-dot"></span>':""}</div>
+ <div class="person-info">
+ <div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div>
  <div class="muted">@${escapeHTML(profile.username||"user")}</div>
- <div class="muted">${getFollowerCount(profile.id)} followers</div></div>${followButtonHTML(profile.id)}</div>`;
+ <div class="muted">${getFollowerCount(profile.id)} followers</div>
+ <div class="person-online-status">${online?"🟢 Online":"Offline"}</div>
+ </div>${followButtonHTML(profile.id)}</div>`;
 }
 function renderSocial(){
  const term=$("searchInput").value.trim().toLowerCase();
@@ -429,6 +484,11 @@ function renderPeopleList(){
  const people=ids.map(id=>id===currentUser.id?myProfile:socialProfiles.find(p=>p.id===id)).filter(Boolean);
  $("peopleListHeading").textContent=type==="followers"?"Followers":"Following";
  $("peopleListResults").innerHTML=people.length?people.map(personCardHTML).join(""):`<div class="message">No ${type} yet.</div>`;
+}
+function closePeopleList(){
+ peopleListMode=null;
+ $("peopleListPanel").classList.add("hidden");
+ $("exploreMain").classList.remove("hidden");
 }
 
 /* POSTS */
@@ -921,6 +981,7 @@ async function startApp(){
  try{
   if(!window.supabase)throw new Error("Supabase library did not load.");
   await ensureAccount();
+  await startOnlinePresence();
   await loadSocialData();
   await loadPosts();
   await loadReels();
@@ -950,7 +1011,6 @@ startApp();
 (function(){
  const main=document.querySelector("main");
  if(!main)return;
-
  const cameraSection=document.createElement("section");
  cameraSection.id="cameraView";
  cameraSection.className="hidden";
@@ -960,9 +1020,7 @@ startApp();
    <strong>V WORLD CAMERA</strong>
    <button id="switchCameraBtn" title="Switch camera">🔄</button>
   </div>
-  <div class="camera-screen">
-   <video id="cameraPreview" autoplay muted playsinline></video>
-  </div>
+  <div class="camera-screen"><video id="cameraPreview" autoplay muted playsinline></video></div>
   <div class="camera-filter-title">CHOOSE YOUR FILTER</div>
   <div class="camera-filters">
    <button class="camera-filter active" data-filter="none"><span class="filter-preview"></span>Natural</button>
@@ -977,355 +1035,129 @@ startApp();
    <button id="capturePhotoBtn" class="camera-capture" title="Take photo"></button>
    <button id="recordVideoBtn" class="camera-record" title="Record video">●</button>
   </div>
-  <canvas id="cameraCanvas" class="hidden"></canvas>
- `;
+  <canvas id="cameraCanvas" class="hidden"></canvas>`;
  main.appendChild(cameraSection);
 
- let cameraStream=null;
- let cameraFacing="user";
- let mediaRecorder=null;
- let recordedChunks=[];
- let isRecording=false;
- let selectedFilter="none";
- let recordingStream=null;
- let recordingCanvas=null;
- let recordingContext=null;
- let recordingFrame=0;
- let recordingFailed=false;
-
+ let cameraStream=null,cameraFacing="user",mediaRecorder=null,recordedChunks=[],isRecording=false,selectedFilter="none",recordingStream=null,recordingCanvas=null,recordingContext=null,recordingFrame=0,recordingFailed=false;
  const $c=id=>document.getElementById(id);
- const video=$c("cameraPreview");
- const message=$c("cameraMessage");
- const photoBtn=$c("capturePhotoBtn");
- const recordBtn=$c("recordVideoBtn");
- const switchBtn=$c("switchCameraBtn");
-
- const filters={
-  none:"none",
-  warm:"sepia(.35) saturate(1.4)",
-  vintage:"sepia(.65) contrast(.9) brightness(.95)",
-  bw:"grayscale(1)",
-  soft:"brightness(1.15) saturate(.75)"
- };
+ const video=$c("cameraPreview"),message=$c("cameraMessage"),photoBtn=$c("capturePhotoBtn"),recordBtn=$c("recordVideoBtn"),switchBtn=$c("switchCameraBtn");
+ const filters={none:"none",warm:"sepia(.35) saturate(1.4)",vintage:"sepia(.65) contrast(.9) brightness(.95)",bw:"grayscale(1)",soft:"brightness(1.15) saturate(.75)"};
 
  function applyFilter(){
   video.style.filter=filters[selectedFilter]||"none";
-  document.querySelectorAll(".camera-filter").forEach(btn=>{
-   btn.classList.toggle("active",btn.dataset.filter===selectedFilter);
-  });
+  document.querySelectorAll(".camera-filter").forEach(btn=>btn.classList.toggle("active",btn.dataset.filter===selectedFilter));
  }
-
- document.querySelectorAll(".camera-filter").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-   selectedFilter=btn.dataset.filter;
-   applyFilter();
-   if(isRecording)message.textContent="Recording with "+btn.textContent.trim()+" filter...";
-  });
- });
-
- function stopRecordingAnimation(){
-  if(recordingFrame){
-   cancelAnimationFrame(recordingFrame);
-   recordingFrame=0;
-  }
- }
-
+ document.querySelectorAll(".camera-filter").forEach(btn=>btn.addEventListener("click",()=>{
+  selectedFilter=btn.dataset.filter;applyFilter();
+  if(isRecording)message.textContent="Recording with "+btn.textContent.trim()+" filter...";
+ }));
+ function stopRecordingAnimation(){if(recordingFrame){cancelAnimationFrame(recordingFrame);recordingFrame=0}}
  function stopRecordingStream(){
   stopRecordingAnimation();
-  if(recordingStream){
-   recordingStream.getTracks().forEach(track=>{
-    try{track.stop()}catch(e){}
-   });
-   recordingStream=null;
-  }
-  recordingCanvas=null;
-  recordingContext=null;
+  if(recordingStream){recordingStream.getTracks().forEach(track=>{try{track.stop()}catch(e){}});recordingStream=null}
+  recordingCanvas=null;recordingContext=null;
  }
-
  function stopCamera(){
-  if(cameraStream){
-   cameraStream.getTracks().forEach(track=>{
-    try{track.stop()}catch(e){}
-   });
-   cameraStream=null;
-  }
-  video.pause();
-  video.srcObject=null;
-  photoBtn.disabled=true;
-  switchBtn.disabled=true;
+  if(cameraStream){cameraStream.getTracks().forEach(track=>{try{track.stop()}catch(e){}});cameraStream=null}
+  video.pause();video.srcObject=null;photoBtn.disabled=true;switchBtn.disabled=true;
  }
-
  async function startCamera(){
-  if(!navigator.mediaDevices?.getUserMedia){
-   message.textContent="Camera requires HTTPS. Open V WORLD in Chrome.";
-   return;
-  }
-
+  if(!navigator.mediaDevices?.getUserMedia){message.textContent="Camera requires HTTPS. Open V WORLD in Chrome.";return}
   try{
    stopCamera();
-   cameraStream=await navigator.mediaDevices.getUserMedia({
-    audio:true,
-    video:{
-     facingMode:{ideal:cameraFacing},
-     width:{ideal:1280},
-     height:{ideal:720}
-    }
-   });
-
-   video.srcObject=cameraStream;
-   await video.play();
-   photoBtn.disabled=false;
-   switchBtn.disabled=false;
-   applyFilter();
+   cameraStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:cameraFacing},width:{ideal:1280},height:{ideal:720}}});
+   video.srcObject=cameraStream;await video.play();
+   photoBtn.disabled=false;switchBtn.disabled=false;applyFilter();
    message.textContent=cameraFacing==="user"?"Front camera active":"Back camera active";
-  }catch(error){
-   message.textContent="Camera error: "+error.message;
-   stopCamera();
-  }
+  }catch(error){message.textContent="Camera error: "+error.message;stopCamera()}
  }
-
  async function switchCamera(){
-  if(isRecording){
-   message.textContent="Stop recording before switching camera.";
-   return;
-  }
-  cameraFacing=cameraFacing==="user"?"environment":"user";
-  await startCamera();
+  if(isRecording){message.textContent="Stop recording before switching camera.";return}
+  cameraFacing=cameraFacing==="user"?"environment":"user";await startCamera();
  }
-
  function capturePhoto(){
-  if(!cameraStream||!video.videoWidth){
-   message.textContent="Please start camera first.";
-   return;
-  }
-
-  const canvas=$c("cameraCanvas");
-  canvas.width=video.videoWidth;
-  canvas.height=video.videoHeight;
-  const ctx=canvas.getContext("2d");
-  ctx.filter=filters[selectedFilter]||"none";
-
-  if(cameraFacing==="user"){
-   ctx.translate(canvas.width,0);
-   ctx.scale(-1,1);
-  }
-
-  ctx.drawImage(video,0,0,canvas.width,canvas.height);
-  ctx.filter="none";
-
+  if(!cameraStream||!video.videoWidth){message.textContent="Please start camera first.";return}
+  const canvas=$c("cameraCanvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+  const ctx=canvas.getContext("2d");ctx.filter=filters[selectedFilter]||"none";
+  if(cameraFacing==="user"){ctx.translate(canvas.width,0);ctx.scale(-1,1)}
+  ctx.drawImage(video,0,0,canvas.width,canvas.height);ctx.filter="none";
   canvas.toBlob(blob=>{
-   if(!blob){
-    message.textContent="Photo capture failed.";
-    return;
-   }
-
+   if(!blob){message.textContent="Photo capture failed.";return}
    const file=new File([blob],"v-world-camera-"+Date.now()+".jpg",{type:"image/jpeg"});
-   const transfer=new DataTransfer();
-   transfer.items.add(file);
-   $("mediaInput").files=transfer.files;
-   $("fileName").textContent="Camera photo selected: "+file.name;
-
-   stopCamera();
-   showView("home");
-   $("postText").focus();
+   const transfer=new DataTransfer();transfer.items.add(file);
+   $("mediaInput").files=transfer.files;$("fileName").textContent="Camera photo selected: "+file.name;
+   stopCamera();showView("home");$("postText").focus();
   },"image/jpeg",0.92);
  }
-
  function drawRecordingFrame(){
   if(!isRecording||!recordingCanvas||!recordingContext)return;
-
   if(video.readyState>=2&&video.videoWidth&&video.videoHeight){
-   const width=video.videoWidth;
-   const height=video.videoHeight;
-
-   if(recordingCanvas.width!==width||recordingCanvas.height!==height){
-    recordingCanvas.width=width;
-    recordingCanvas.height=height;
-   }
-
-   recordingContext.save();
-   recordingContext.clearRect(0,0,width,height);
-   recordingContext.filter=filters[selectedFilter]||"none";
-
-   if(cameraFacing==="user"){
-    recordingContext.translate(width,0);
-    recordingContext.scale(-1,1);
-   }
-
-   recordingContext.drawImage(video,0,0,width,height);
-   recordingContext.restore();
+   const width=video.videoWidth,height=video.videoHeight;
+   if(recordingCanvas.width!==width||recordingCanvas.height!==height){recordingCanvas.width=width;recordingCanvas.height=height}
+   recordingContext.save();recordingContext.clearRect(0,0,width,height);recordingContext.filter=filters[selectedFilter]||"none";
+   if(cameraFacing==="user"){recordingContext.translate(width,0);recordingContext.scale(-1,1)}
+   recordingContext.drawImage(video,0,0,width,height);recordingContext.restore();
   }
-
   recordingFrame=requestAnimationFrame(drawRecordingFrame);
  }
-
  function startRecording(){
-  if(!cameraStream){
-   message.textContent="Please start camera first.";
-   return;
-  }
-  if(!window.MediaRecorder){
-   message.textContent="Video recording is not supported.";
-   return;
-  }
-  if(!HTMLCanvasElement.prototype.captureStream){
-   message.textContent="Filtered video recording is not supported by this browser.";
-   return;
-  }
-
+  if(!cameraStream){message.textContent="Please start camera first.";return}
+  if(!window.MediaRecorder){message.textContent="Video recording is not supported.";return}
+  if(!HTMLCanvasElement.prototype.captureStream){message.textContent="Filtered video recording is not supported by this browser.";return}
   try{
-   recordedChunks=[];
-   recordingFailed=false;
-
-   recordingCanvas=document.createElement("canvas");
-   recordingCanvas.width=video.videoWidth||1280;
-   recordingCanvas.height=video.videoHeight||720;
-   recordingContext=recordingCanvas.getContext("2d");
-
-   if(!recordingContext)throw new Error("Could not create recording canvas.");
-
+   recordedChunks=[];recordingFailed=false;
+   recordingCanvas=document.createElement("canvas");recordingCanvas.width=video.videoWidth||1280;recordingCanvas.height=video.videoHeight||720;
+   recordingContext=recordingCanvas.getContext("2d");if(!recordingContext)throw new Error("Could not create recording canvas.");
    recordingStream=recordingCanvas.captureStream(24);
-
-   cameraStream.getAudioTracks().forEach(track=>{
-    recordingStream.addTrack(track);
-   });
-
-   const types=[
-    "video/webm;codecs=vp9,opus",
-    "video/webm;codecs=vp8,opus",
-    "video/webm;codecs=vp9",
-    "video/webm;codecs=vp8",
-    "video/webm"
-   ];
-
+   cameraStream.getAudioTracks().forEach(track=>recordingStream.addTrack(track));
+   const types=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
    const mimeType=types.find(type=>MediaRecorder.isTypeSupported(type));
    mediaRecorder=new MediaRecorder(recordingStream,mimeType?{mimeType}:undefined);
-
-   mediaRecorder.ondataavailable=e=>{
-    if(e.data&&e.data.size>0)recordedChunks.push(e.data);
-   };
-
-   mediaRecorder.onerror=e=>{
-    recordingFailed=true;
-    message.textContent="Recording error: "+(e.error?.message||"Unknown error");
-   };
-
+   mediaRecorder.ondataavailable=e=>{if(e.data&&e.data.size>0)recordedChunks.push(e.data)};
+   mediaRecorder.onerror=e=>{recordingFailed=true;message.textContent="Recording error: "+(e.error?.message||"Unknown error")};
    mediaRecorder.onstop=()=>{
-    isRecording=false;
-    stopRecordingAnimation();
-
-    recordBtn.textContent="●";
-    recordBtn.classList.add("camera-record");
-
+    isRecording=false;stopRecordingAnimation();recordBtn.textContent="●";recordBtn.classList.add("camera-record");
     const type=mediaRecorder?.mimeType||"video/webm";
-
-    if(recordingFailed||!recordedChunks.length){
-     message.textContent="No video recorded. Please try again.";
-     stopRecordingStream();
-     stopCamera();
-     return;
-    }
-
-    const file=new File(
-     recordedChunks,
-     "v-world-camera-"+Date.now()+(type.includes("mp4")?".mp4":".webm"),
-     {type}
-    );
-
-    const transfer=new DataTransfer();
-    transfer.items.add(file);
-    $("reelInput").files=transfer.files;
-    $("reelFileName").textContent="Camera video selected: "+file.name;
-
-    recordedChunks=[];
-    stopRecordingStream();
-    stopCamera();
-    showView("reels");
-    $("reelCaption").focus();
+    if(recordingFailed||!recordedChunks.length){message.textContent="No video recorded. Please try again.";stopRecordingStream();stopCamera();return}
+    const file=new File(recordedChunks,"v-world-camera-"+Date.now()+(type.includes("mp4")?".mp4":".webm"),{type});
+    const transfer=new DataTransfer();transfer.items.add(file);
+    $("reelInput").files=transfer.files;$("reelFileName").textContent="Camera video selected: "+file.name;
+    recordedChunks=[];stopRecordingStream();stopCamera();showView("reels");$("reelCaption").focus();
    };
-
-   isRecording=true;
-   drawRecordingFrame();
-   mediaRecorder.start(1000);
-
-   recordBtn.textContent="■";
-   recordBtn.classList.remove("camera-record");
+   isRecording=true;drawRecordingFrame();mediaRecorder.start(1000);
+   recordBtn.textContent="■";recordBtn.classList.remove("camera-record");
    message.textContent="Recording with "+selectedFilter+" filter. Tap ■ to stop.";
-
-  }catch(error){
-   isRecording=false;
-   stopRecordingStream();
-   message.textContent="Recording error: "+error.message;
-  }
+  }catch(error){isRecording=false;stopRecordingStream();message.textContent="Recording error: "+error.message}
  }
-
  function stopRecording(){
   if(mediaRecorder&&mediaRecorder.state!=="inactive"){
    try{mediaRecorder.stop()}catch(error){message.textContent="Could not stop recording: "+error.message}
   }
  }
-
  const originalShowView=showView;
-
  showView=function(view){
   if(view==="camera"){
-   document.body.classList.add("camera-open");
-   cameraSection.classList.remove("hidden");
-
-   document.querySelectorAll("nav button").forEach(btn=>{
-    btn.classList.toggle("active",btn.dataset.view==="camera");
-   });
-
-   window.scrollTo(0,0);
-   if(!cameraStream)startCamera();
-   return;
+   document.body.classList.add("camera-open");cameraSection.classList.remove("hidden");
+   document.querySelectorAll("nav button").forEach(btn=>btn.classList.toggle("active",btn.dataset.view==="camera"));
+   window.scrollTo(0,0);if(!cameraStream)startCamera();return;
   }
-
-  document.body.classList.remove("camera-open");
-  cameraSection.classList.add("hidden");
-
-  if(isRecording){
-   stopRecording();
-   return;
-  }
-
-  stopCamera();
-  originalShowView(view);
+  document.body.classList.remove("camera-open");cameraSection.classList.add("hidden");
+  if(isRecording){stopRecording();return}
+  stopCamera();originalShowView(view);
  };
-
- $c("closeCameraBtn").addEventListener("click",()=>{
-  showView("home");
- });
-
- switchBtn.addEventListener("click",switchCamera);
- photoBtn.addEventListener("click",capturePhoto);
-
- recordBtn.addEventListener("click",()=>{
-  if(isRecording)stopRecording();
-  else startRecording();
- });
-
+ $c("closeCameraBtn").addEventListener("click",()=>showView("home"));
+ switchBtn.addEventListener("click",switchCamera);photoBtn.addEventListener("click",capturePhoto);
+ recordBtn.addEventListener("click",()=>{if(isRecording)stopRecording();else startRecording()});
  $c("cameraGalleryBtn").addEventListener("click",()=>{
-  if(isRecording){
-   message.textContent="Stop recording before opening Gallery.";
-   return;
-  }
-  stopCamera();
-  showView("home");
-  $("mediaInput").click();
+  if(isRecording){message.textContent="Stop recording before opening Gallery.";return}
+  stopCamera();showView("home");$("mediaInput").click();
  });
-
  window.addEventListener("pagehide",()=>{
-  if(isRecording)stopRecording();
-  else{
-   stopRecordingStream();
-   stopCamera();
-  }
+  if(isRecording)stopRecording();else{stopRecordingStream();stopCamera()}
  });
-
- photoBtn.disabled=true;
- switchBtn.disabled=true;
+ photoBtn.disabled=true;switchBtn.disabled=true;
 })();
 </script>
 </body>
 </html>
+
