@@ -1,12 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17245c">
-<title>V ALL</title>
-<link rel="manifest" href="./manifest.json">
+<title>V WORLD</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -123,12 +121,26 @@ h3{margin-bottom:13px}
 .help-response-form input{min-width:0;flex:1;padding:10px;border:1px solid #ddd;border-radius:20px}
 .help-response-form button{padding:9px 12px}
 .help-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* IN-APP CAMERA */
+.camera-box{background:#10101b;border-radius:20px;padding:12px;margin-bottom:16px;color:white;box-shadow:0 4px 15px #2222}
+.camera-preview-wrap{position:relative;width:100%;aspect-ratio:3/4;max-height:65vh;background:#050509;border-radius:15px;overflow:hidden}
+#cameraPreview{width:100%;height:100%;object-fit:cover;display:block;background:#050509}
+.camera-status{font-size:12px;color:#ddd;padding:10px 2px;min-height:30px}
+.camera-filters{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+.camera-filters button{flex:0 0 auto;padding:9px 13px;font-size:12px;background:#ffffff20;border:1px solid #ffffff40;color:white}
+.camera-filters button.selected{background:#7045cf;border-color:#b9a4ff}
+.camera-controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.camera-controls button{min-width:105px}
+.camera-recording{color:#ff6b83;font-weight:bold}
+@media(max-width:380px){.camera-controls button{min-width:90px;padding:10px 11px}}
+
 @media(max-width:380px){nav button{font-size:9px;min-width:39px;padding:4px 2px}.reel-card{height:65vh;min-height:380px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">V ALL 🌍</div>
+  <div class="logo">V WORLD 🌍</div>
   <div class="tag">A NEW WAY TO CONNECT</div>
   <div class="search">⌕ <input id="searchInput" placeholder="Explore posts and people..."></div>
   <div class="status" id="connectionStatus">Connecting...</div>
@@ -136,7 +148,7 @@ h3{margin-bottom:13px}
 
 <main>
 <section id="homeView">
-  <div class="welcome">Welcome to V ALL!</div>
+  <div class="welcome">Welcome to V WORLD!</div>
   <div class="sub">Your world. Your people. Your space.</div>
   <div class="create">
     <textarea id="postText" placeholder="Share something with your world..."></textarea>
@@ -172,7 +184,7 @@ h3{margin-bottom:13px}
 </section>
 
 <section id="reelsView" class="hidden">
-  <div class="welcome">V ALL Reels 🎬</div>
+  <div class="welcome">V WORLD Reels 🎬</div>
   <div class="sub">Watch, create and share short videos.</div>
   <div class="reel-upload">
     <h3>＋ Create a Reel</h3>
@@ -238,7 +250,7 @@ h3{margin-bottom:13px}
   <div class="panel">
     <div class="profile-top">
       <div class="avatar" id="profileAvatar">V</div>
-      <div class="name" id="profileTitle">V ALL User</div>
+      <div class="name" id="profileTitle">V WORLD User</div>
       <div class="muted" id="profileUsername"></div>
       <div class="social-stats">
         <button class="stat-button" onclick="showPeopleList('followers',currentUser.id)">
@@ -261,6 +273,35 @@ h3{margin-bottom:13px}
   <h3>My Posts</h3>
   <div id="myPosts"></div>
 </section>
+
+<section id="cameraView" class="hidden">
+  <div class="welcome">V WORLD Camera 📷</div>
+  <div class="sub">Take a photo or record a Reel without leaving the app.</div>
+  <div class="camera-box">
+    <div class="camera-preview-wrap">
+      <video id="cameraPreview" autoplay playsinline muted></video>
+    </div>
+    <div class="camera-status" id="cameraStatus">Tap Start Camera to begin.</div>
+    <div class="camera-filters" id="cameraFilters">
+      <button type="button" class="selected" data-filter="natural">Natural</button>
+      <button type="button" data-filter="warm">Warm</button>
+      <button type="button" data-filter="vintage">Vintage</button>
+      <button type="button" data-filter="bw">B&amp;W</button>
+      <button type="button" data-filter="soft">Soft</button>
+      <button type="button" data-filter="vivid">Vivid</button>
+    </div>
+    <div class="camera-controls">
+      <button type="button" id="startCameraBtn" onclick="startCamera()">Start Camera</button>
+      <button type="button" class="secondary" id="switchCameraBtn" onclick="switchCamera()" disabled>↔ Switch</button>
+    </div>
+    <div class="camera-controls">
+      <button type="button" id="capturePhotoBtn" onclick="captureCameraPhoto()" disabled>📸 Photo</button>
+      <button type="button" id="recordVideoBtn" onclick="toggleCameraRecording()" disabled>🔴 Record Reel</button>
+    </div>
+  </div>
+  <div class="muted">Allow camera permission when Chrome asks. Camera works on the secure HTTPS app address.</div>
+</section>
+
 <footer></footer>
 </main>
 
@@ -268,6 +309,7 @@ h3{margin-bottom:13px}
   <button class="active" data-view="home"><span>🏠</span>Home</button>
   <button data-view="explore"><span>🌎</span>Explore</button>
   <button data-view="reels"><span>🎬</span>Reels</button>
+  <button data-view="camera"><span>📷</span>Camera</button>
   <button data-view="help"><span>🤝</span>Help</button>
   <button data-view="create"><span>＋</span>Create</button>
   <button data-view="activity"><span>🔔</span>Activity</button>
@@ -281,6 +323,7 @@ const BUCKET="v-world-media";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,myProfile=null,allPosts=[],allNotifications=[],socialProfiles=[],allFollows=[],peopleListMode=null,allReels=[],reelObserver=null,allHelpPosts=[];
+let cameraStream=null,cameraFacing="environment",cameraFilter="natural",cameraRecorder=null,cameraRecordChunks=[],cameraCanvasStream=null,cameraRecordStarted=false;
 const $=id=>document.getElementById(id);
 
 function escapeHTML(value){
@@ -302,7 +345,7 @@ function avatarHTML(profile){
 }
 
 async function ensureAccount(){
- $("connectionStatus").textContent=" Connecting to V ALL...";
+ $("connectionStatus").textContent="Connecting to V WORLD...";
  let {data:{session},error}=await db.auth.getSession();
  if(error)throw error;
  if(session?.user)currentUser=session.user;
@@ -312,14 +355,14 @@ async function ensureAccount(){
   currentUser=result.data.user;
  }
  await ensureProfile();
- $("connectionStatus").textContent="● Connected to V ALL";
+ $("connectionStatus").textContent="● Connected to V WORLD";
 }
 async function ensureProfile(){
  let {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
  if(error)throw error;
  if(!data){
   const username="user_"+currentUser.id.slice(0,8);
-  const result=await db.from("profiles").insert({id:currentUser.id,username,display_name:"V ALL User",bio:""}).select().single();
+  const result=await db.from("profiles").insert({id:currentUser.id,username,display_name:"V WORLD User",bio:""}).select().single();
   if(result.error)throw result.error;
   data=result.data;
  }
@@ -349,7 +392,7 @@ function followButtonHTML(userId){
 function personCardHTML(profile){
  if(!profile)return "";
  return `<div class="person-card">${avatarHTML(profile)}
- <div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V ALL User")}</div>
+ <div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div>
  <div class="muted">@${escapeHTML(profile.username||"user")}</div>
  <div class="muted">${getFollowerCount(profile.id)} followers</div></div>${followButtonHTML(profile.id)}</div>`;
 }
@@ -419,7 +462,7 @@ async function loadPosts(){
  renderAll();await loadNotifications();
 }
 function postHTML(post){
- const profile=post.profile,name=profile?.display_name||"V ALL User",liked=post.likes.some(l=>l.user_id===currentUser?.id);
+ const profile=post.profile,name=profile?.display_name||"V WORLD User",liked=post.likes.some(l=>l.user_id===currentUser?.id);
  const mediaURL=post.media_path?db.storage.from(BUCKET).getPublicUrl(post.media_path).data.publicUrl:"";
  let media="";
  if(mediaURL&&post.media_type==="image")media=`<img class="post-media" src="${escapeHTML(mediaURL)}" alt="Post image" loading="lazy">`;
@@ -448,7 +491,7 @@ function renderAll(){
  $("myPosts").innerHTML=mine.map(postHTML).join("")||'<div class="message">You have not shared any posts yet.</div>';
  $("activityPosts").innerHTML=mine.map(postHTML).join("")||'<div class="message">Your posts will appear here.</div>';
  if(myProfile){
-  $("profileTitle").textContent=myProfile.display_name||"V ALL User";
+  $("profileTitle").textContent=myProfile.display_name||"V WORLD User";
   $("profileUsername").textContent="@"+myProfile.username;
   $("displayName").value=myProfile.display_name||"";
   $("bio").value=myProfile.bio||"";
@@ -479,7 +522,7 @@ function renderNotifications(){
  const unread=allNotifications.filter(n=>!n.is_read).length;
  $("unreadCount").innerHTML=unread?`<span class="count-badge">${unread} new</span>`:"";
  $("notificationsList").innerHTML=allNotifications.length?allNotifications.map(n=>{
-  const actor=n.actorProfile?.display_name||"V ALL User",icon=n.type==="like"?"❤️":"💬";
+  const actor=n.actorProfile?.display_name||"V WORLD User",icon=n.type==="like"?"❤️":"💬";
   return `<div class="notification ${n.is_read?"":"unread"}" data-notification-id="${escapeHTML(n.id)}">
   <div class="notification-icon">${icon}</div><div class="notification-text"><strong>${escapeHTML(actor)}</strong>
   ${escapeHTML(n.message||(n.type==="like"?"liked your post":"commented on your post"))}
@@ -586,7 +629,7 @@ async function loadReels(){
  renderReels();oldFeed.scrollTop=oldScroll;
 }
 function reelHTML(reel){
- const profile=reel.profile,name=profile?.display_name||"V ALL User",liked=reel.likes.some(l=>l.user_id===currentUser.id);
+ const profile=reel.profile,name=profile?.display_name||"V WORLD User",liked=reel.likes.some(l=>l.user_id===currentUser.id);
  const videoURL=db.storage.from(BUCKET).getPublicUrl(reel.video_path).data.publicUrl;
  const comments=reel.comments.slice(-3).map(c=>{
   const cp=allReels.find(r=>r.user_id===c.user_id)?.profile;
@@ -678,7 +721,7 @@ async function shareReel(reelId){
  const reel=allReels.find(r=>r.id===reelId);if(!reel)return;
  const url=db.storage.from(BUCKET).getPublicUrl(reel.video_path).data.publicUrl;
  try{
-  if(navigator.share)await navigator.share({title:"V ALL Reel",text:reel.caption||"Watch this Reel on V ALL",url});
+  if(navigator.share)await navigator.share({title:"V WORLD Reel",text:reel.caption||"Watch this Reel on V WORLD",url});
   else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);alert("Reel link copied!")}
   else prompt("Copy this Reel link:",url);
  }catch(error){if(error.name!=="AbortError")alert("Could not share Reel: "+error.message)}
@@ -713,7 +756,7 @@ function renderHelpPosts(){
  $("helpFeed").innerHTML=allHelpPosts.map(p=>{
   const responses=p.responses.map(r=>`<div class="comment"><strong>${escapeHTML(r.profile?.display_name||"User")}:</strong> ${escapeHTML(r.message)}<div class="time">${timeAgo(r.created_at)}</div></div>`).join("");
   return `<article class="help-card" data-help-card="${escapeHTML(p.id)}">
-  <div class="post-head">${avatarHTML(p.profile)}<div><div class="name">${escapeHTML(p.profile?.display_name||"V ALL User")}</div><div class="time">${timeAgo(p.created_at)}</div></div></div>
+  <div class="post-head">${avatarHTML(p.profile)}<div><div class="name">${escapeHTML(p.profile?.display_name||"V WORLD User")}</div><div class="time">${timeAgo(p.created_at)}</div></div></div>
   <span class="help-tag">${p.post_type==="need"?"🆘 Need Help":"💜 Offering Help"}</span>
   <span class="help-tag">${escapeHTML(p.category)}</span>
   <h3>${escapeHTML(p.title)}</h3>
@@ -757,13 +800,173 @@ async function deleteHelpPost(postId){
  if(error)throw error;await loadHelpPosts();
 }
 
+
+/* IN-APP CAMERA */
+const CAMERA_FILTERS={
+ natural:"none",
+ warm:"sepia(.22) saturate(1.25) hue-rotate(-8deg)",
+ vintage:"sepia(.45) contrast(.9) saturate(.8)",
+ bw:"grayscale(1)",
+ soft:"brightness(1.08) contrast(.88) saturate(.85)",
+ vivid:"saturate(1.55) contrast(1.12)"
+};
+function updateCameraFilter(){
+ const preview=$("cameraPreview");
+ if(preview)preview.style.filter=CAMERA_FILTERS[cameraFilter]||"none";
+ document.querySelectorAll("#cameraFilters button").forEach(b=>b.classList.toggle("selected",b.dataset.filter===cameraFilter));
+}
+$("cameraFilters").addEventListener("click",e=>{
+ const button=e.target.closest("[data-filter]");
+ if(!button)return;
+ cameraFilter=button.dataset.filter;updateCameraFilter();
+});
+async function startCamera(){
+ const status=$("cameraStatus");
+ if(!navigator.mediaDevices?.getUserMedia){
+  status.textContent="Camera is not supported here. Open the app using its HTTPS address in Chrome.";return;
+ }
+ $("startCameraBtn").disabled=true;
+ status.textContent="Starting camera...";
+ try{
+  stopCameraTracks();
+  const constraints={video:{facingMode:{ideal:cameraFacing},width:{ideal:1280},height:{ideal:720}},audio:true};
+  try{cameraStream=await navigator.mediaDevices.getUserMedia(constraints)}
+  catch(firstError){
+   cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cameraFacing}},audio:false});
+  }
+  $("cameraPreview").srcObject=cameraStream;
+  await $("cameraPreview").play();
+  $("capturePhotoBtn").disabled=false;
+  $("recordVideoBtn").disabled=false;
+  $("switchCameraBtn").disabled=false;
+  $("startCameraBtn").textContent="Restart Camera";
+  status.textContent="Camera is ready. Select a filter and capture.";
+  updateCameraFilter();
+ }catch(error){
+  status.textContent="Could not start camera: "+error.message;
+  $("startCameraBtn").disabled=false;
+ }
+}
+function stopCameraTracks(){
+ if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}
+ if($("cameraPreview"))$("cameraPreview").srcObject=null;
+}
+async function switchCamera(){
+ if(cameraRecorder&&cameraRecorder.state==="recording"){alert("Stop the recording before switching cameras.");return}
+ cameraFacing=cameraFacing==="environment"?"user":"environment";
+ await startCamera();
+}
+function makeCameraFile(blob,name,type){
+ return new File([blob],name,{type,lastModified:Date.now()});
+}
+function captureCameraPhoto(){
+ const video=$("cameraPreview");
+ if(!cameraStream||!video.videoWidth){alert("Start the camera first.");return}
+ const canvas=document.createElement("canvas");
+ canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+ const ctx=canvas.getContext("2d");
+ ctx.filter=CAMERA_FILTERS[cameraFilter]||"none";
+ ctx.drawImage(video,0,0,canvas.width,canvas.height);
+ canvas.toBlob(blob=>{
+  if(!blob){alert("Could not capture photo.");return}
+  const file=makeCameraFile(blob,"v-all-photo-"+Date.now()+".jpg","image/jpeg");
+  const transfer=new DataTransfer();transfer.items.add(file);$("mediaInput").files=transfer.files;
+  $("fileName").textContent="Camera photo selected: "+file.name;
+  stopCameraTracks();
+  showView("home");window.scrollTo({top:0,behavior:"smooth"});
+  $("postText").focus();
+  alert("Photo captured. Add a caption and tap Share Post.");
+ },"image/jpeg",.92);
+}
+function toggleCameraRecording(){
+ if(cameraRecorder&&cameraRecorder.state==="recording"){
+  cameraRecorder.stop();
+  $("recordVideoBtn").textContent="🔴 Record Reel";
+  $("recordVideoBtn").classList.remove("camera-recording");
+  $("cameraStatus").textContent="Finishing video...";
+  return;
+ }
+ beginCameraRecording();
+}
+function beginCameraRecording(){
+ const video=$("cameraPreview");
+ if(!cameraStream||!video.videoWidth){alert("Start the camera first.");return}
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
+  alert("Video recording is not supported by this browser.");return;
+ }
+ const canvas=document.createElement("canvas");
+ canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+ const ctx=canvas.getContext("2d");
+ const drawFrame=()=>{
+  if(!cameraRecordStarted)return;
+  ctx.filter=CAMERA_FILTERS[cameraFilter]||"none";
+  ctx.drawImage(video,0,0,canvas.width,canvas.height);
+  requestAnimationFrame(drawFrame);
+ };
+ cameraRecordStarted=true;drawFrame();
+ cameraCanvasStream=canvas.captureStream(30);
+ cameraStream.getAudioTracks().forEach(track=>cameraCanvasStream.addTrack(track));
+ const mimeTypes=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+ const mimeType=mimeTypes.find(type=>MediaRecorder.isTypeSupported(type))||"";
+ try{
+  cameraRecordChunks=[];
+  cameraRecorder=new MediaRecorder(cameraCanvasStream,mimeType?{mimeType}:undefined);
+  cameraRecorder.ondataavailable=event=>{if(event.data&&event.data.size)cameraRecordChunks.push(event.data)};
+  cameraRecorder.onerror=event=>{
+   $("cameraStatus").textContent="Recording error: "+(event.error?.message||"Unknown error");
+   cameraRecordStarted=false;
+  };
+  cameraRecorder.onstop=()=>{
+   cameraRecordStarted=false;
+   if(cameraCanvasStream)cameraCanvasStream.getTracks().forEach(track=>track.stop());
+   cameraCanvasStream=null;
+   const blob=new Blob(cameraRecordChunks,{type:cameraRecorder.mimeType||"video/webm"});
+   cameraRecordChunks=[];
+   if(!blob.size){$("cameraStatus").textContent="No video was recorded. Please try again.";return}
+   if(blob.size>50*1024*1024){
+    $("cameraStatus").textContent="Video exceeds the 50 MB upload limit. Record a shorter video.";return;
+   }
+   const ext=blob.type.includes("mp4")?"mp4":"webm";
+   const file=makeCameraFile(blob,"v-all-reel-"+Date.now()+"."+ext,blob.type||"video/webm");
+   const transfer=new DataTransfer();transfer.items.add(file);$("reelInput").files=transfer.files;
+   $("reelFileName").textContent="Camera Reel selected: "+file.name;
+   $("cameraStatus").textContent="Video captured. Opening Reels...";
+   stopCameraTracks();
+   showView("reels");window.scrollTo({top:0,behavior:"smooth"});
+   $("reelCaption").focus();
+   alert("Video recorded. Add a caption and tap Upload Reel.");
+  };
+  cameraRecorder.start(250);
+  $("recordVideoBtn").textContent="■ Stop Recording";
+  $("recordVideoBtn").classList.add("camera-recording");
+  $("cameraStatus").textContent="Recording... tap Stop Recording when finished.";
+ }catch(error){
+  cameraRecordStarted=false;
+  if(cameraCanvasStream)cameraCanvasStream.getTracks().forEach(track=>track.stop());
+  cameraCanvasStream=null;
+  alert("Could not start recording: "+error.message);
+ }
+}
+function closeCameraView(){
+ if(cameraRecorder&&cameraRecorder.state==="recording"){
+  alert("Stop the recording before leaving Camera.");
+  showView("camera");return false;
+ }
+ stopCameraTracks();
+ return true;
+}
+
 /* NAVIGATION */
 function showView(view){
- ["home","explore","reels","help","activity","profile"].forEach(name=>{
+ ["home","explore","reels","help","activity","profile","camera"].forEach(name=>{
   $(name+"View").classList.toggle("hidden",name!==view);
  });
  document.querySelectorAll("nav button").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
  if(view==="profile")renderAll();
+  if(view==="camera"&&!cameraStream){
+   $("cameraStatus").textContent="Tap Start Camera to begin.";
+   $("startCameraBtn").disabled=false;
+  }
  if(view==="activity")loadNotifications();
  if(view==="help")loadHelpPosts().catch(e=>{$("helpFeed").innerHTML=`<div class="message">Could not load Help Circle: ${escapeHTML(e.message)}</div>`});
  if(view==="reels"){
@@ -891,18 +1094,11 @@ async function startApp(){
    .subscribe();
  }catch(error){
   $("connectionStatus").textContent="Connection problem";
-  $("feed").innerHTML=`<div class="message">Could not connect to V ALL.<br><br>${escapeHTML(error.message)}<br><br>Please check your internet and Supabase settings.</div>`;
+  $("feed").innerHTML=`<div class="message">Could not connect to V WORLD.<br><br>${escapeHTML(error.message)}<br><br>Please check your internet and Supabase settings.</div>`;
   console.error(error);
  }
 }
 startApp();
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("V ALL Service Worker Registered"))
-      .catch(error => console.error("Service Worker Error:", error));
-  });
-}
 </script>
 </body>
 </html>
