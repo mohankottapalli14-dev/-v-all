@@ -9,6 +9,19 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f3f4fc;color:#202344;padding-bottom:90px}
+header,main,nav{display:none}
+body.authenticated header,body.authenticated main{display:block}
+body.authenticated nav{display:flex}
+#authOverlay{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#17245c,#7045cf);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+#authOverlay.hidden{display:none!important}
+.auth-card{background:white;width:100%;max-width:420px;padding:25px 20px;border-radius:20px;box-shadow:0 10px 35px #0003}
+.auth-logo{text-align:center;font-size:28px;font-weight:900;color:#302d62;margin-bottom:6px}
+.auth-tag{text-align:center;color:#777;font-size:12px;margin-bottom:22px}
+.auth-card h2{text-align:center;margin-bottom:18px;color:#302d62}
+.auth-card input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:7px 0 13px;font-size:15px}
+.auth-card button{width:100%;margin-top:8px;padding:13px}
+.auth-link{display:block;text-align:center;color:#5541a8;margin-top:16px;font-size:14px;cursor:pointer}
+.auth-message{text-align:center;font-size:13px;margin-top:12px;color:#d33;overflow-wrap:anywhere;line-height:1.5}
 header{background:linear-gradient(120deg,#17245c,#7045cf);color:white;padding:22px 18px;border-radius:0 0 25px 25px}
 .logo{font-size:29px;font-weight:900;letter-spacing:2px}
 .tag{font-size:12px;margin-top:5px;color:#ddd8ff}
@@ -22,8 +35,9 @@ main{padding:18px;max-width:650px;margin:auto}
 .create textarea{width:100%;border:0;outline:0;resize:none;font-size:15px;min-height:65px;font-family:Arial}
 .actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
 button{border:0;background:linear-gradient(120deg,#3154c9,#8245d5);color:white;padding:11px 17px;border-radius:20px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
+button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#eeeaff;color:#5541a8}
+.danger{background:#ffe8ed;color:#d12b48}
 .post-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(120deg,#3154c9,#a34bdc);display:grid;place-items:center;color:white;font-weight:bold;overflow:hidden;flex-shrink:0}
 .avatar img{width:100%;height:100%;object-fit:cover}
@@ -41,7 +55,7 @@ button:disabled{opacity:.5}
 .comment-form{display:flex;gap:7px}
 .comment-form input{min-width:0;flex:1;border:1px solid #ddd;border-radius:20px;padding:10px}
 .comment-form button{padding:9px 13px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 2px;box-shadow:0 -3px 15px #2222;z-index:10;overflow-x:auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;justify-content:space-around;padding:10px 2px;box-shadow:0 -3px 15px #2222;z-index:10;overflow-x:auto}
 nav button{background:none;color:#5b4eb3;padding:4px 5px;font-size:10px;border-radius:10px;min-width:43px;white-space:nowrap}
 nav button.active{background:#eeeaff;color:#3924a0}
 nav span{display:block;font-size:18px;margin-bottom:3px}
@@ -79,8 +93,6 @@ h3{margin-bottom:13px}
 .person-info .muted{margin-top:4px}
 .person-card button{padding:9px 13px;font-size:12px;white-space:nowrap}
 .people-list-title{display:flex;align-items:center;gap:10px;margin:8px 0 18px}
-
-/* REELS */
 .reel-upload{background:white;padding:16px;border-radius:17px;margin-bottom:16px;box-shadow:0 4px 15px #2221}
 .reel-upload textarea{width:100%;min-height:55px;border:1px solid #ddd;border-radius:10px;padding:12px;font:14px Arial;resize:vertical}
 .reel-upload-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -109,8 +121,6 @@ h3{margin-bottom:13px}
 .reel-comment-form input{min-width:0;flex:1;border:1px solid #ddd;border-radius:20px;padding:10px}
 .reel-comment-form button{padding:9px 13px}
 .reel-hint{text-align:center;color:#888;font-size:12px;margin:10px 0 18px}
-
-/* HELP CIRCLE */
 .help-box input,.help-box textarea,.help-box select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:7px 0 12px;font-size:14px;font-family:Arial}
 .help-box textarea{min-height:85px;resize:vertical}
 .help-tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#eeeaff;color:#5541a8;font-size:12px;margin:3px 4px 8px 0}
@@ -121,199 +131,161 @@ h3{margin-bottom:13px}
 .help-response-form input{min-width:0;flex:1;padding:10px;border:1px solid #ddd;border-radius:20px}
 .help-response-form button{padding:9px 12px}
 .help-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-
-/* IN-APP CAMERA */
-.camera-box{background:#10101b;border-radius:20px;padding:12px;margin-bottom:16px;color:white;box-shadow:0 4px 15px #2222}
-.camera-preview-wrap{position:relative;width:100%;aspect-ratio:3/4;max-height:65vh;background:#050509;border-radius:15px;overflow:hidden}
-#cameraPreview{width:100%;height:100%;object-fit:cover;display:block;background:#050509}
-.camera-status{font-size:12px;color:#ddd;padding:10px 2px;min-height:30px}
-.camera-filters{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
-.camera-filters button{flex:0 0 auto;padding:9px 13px;font-size:12px;background:#ffffff20;border:1px solid #ffffff40;color:white}
-.camera-filters button.selected{background:#7045cf;border-color:#b9a4ff}
-.camera-controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.camera-controls button{min-width:105px}
-.camera-recording{color:#ff6b83;font-weight:bold}
-@media(max-width:380px){.camera-controls button{min-width:90px;padding:10px 11px}}
-
+.profile-account{border-top:1px solid #eee;margin-top:18px;padding-top:15px}
 @media(max-width:380px){nav button{font-size:9px;min-width:39px;padding:4px 2px}.reel-card{height:65vh;min-height:380px}}
 </style>
 </head>
 <body>
+
+<div id="authOverlay">
+ <div class="auth-card">
+  <div class="auth-logo">V WORLD 🌍</div>
+  <div class="auth-tag">A NEW WAY TO CONNECT</div>
+
+  <div id="loginPanel">
+   <h2>Welcome Back</h2>
+   <input id="loginUsername" type="text" placeholder="Username" autocomplete="username">
+   <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+   <button id="loginBtn" type="button" onclick="loginAccount()">Login</button>
+   <div id="loginMessage" class="auth-message"></div>
+   <span class="auth-link" onclick="showAuthPanel('registerPanel')">Create a new account</span>
+   <span class="auth-link" onclick="showAuthPanel('forgotPanel')">Forgot Password?</span>
+  </div>
+
+  <div id="registerPanel" class="hidden">
+   <h2>Create Account</h2>
+   <input id="registerName" type="text" maxlength="40" placeholder="Your Name" autocomplete="name">
+   <input id="registerUsername" type="text" maxlength="24" placeholder="Username (letters, numbers, _)">
+   <input id="registerEmail" type="email" placeholder="Email address" autocomplete="email">
+   <input id="registerPassword" type="password" placeholder="Password (minimum 6 characters)" autocomplete="new-password">
+   <button id="registerBtn" type="button" onclick="registerAccount()">Create Account</button>
+   <div id="registerMessage" class="auth-message"></div>
+   <span class="auth-link" onclick="showAuthPanel('loginPanel')">Back to Login</span>
+  </div>
+
+  <div id="forgotPanel" class="hidden">
+   <h2>Reset Password</h2>
+   <input id="forgotEmail" type="email" placeholder="Your registered email">
+   <button id="forgotBtn" type="button" onclick="sendPasswordReset()">Send Reset Link</button>
+   <div id="forgotMessage" class="auth-message"></div>
+   <span class="auth-link" onclick="showAuthPanel('loginPanel')">Back to Login</span>
+  </div>
+
+  <div id="recoveryPanel" class="hidden">
+   <h2>New Password</h2>
+   <input id="newPassword" type="password" placeholder="New password (minimum 6 characters)">
+   <button id="newPasswordBtn" type="button" onclick="updateNewPassword()">Update Password</button>
+   <div id="recoveryMessage" class="auth-message"></div>
+  </div>
+ </div>
+</div>
+
 <header>
-  <div class="logo">V WORLD 🌍</div>
-  <div class="tag">A NEW WAY TO CONNECT</div>
-  <div class="search">⌕ <input id="searchInput" placeholder="Explore posts and people..."></div>
-  <div class="status" id="connectionStatus">Connecting...</div>
+ <div class="logo">V WORLD 🌍</div>
+ <div class="tag">A NEW WAY TO CONNECT</div>
+ <div class="search">⌕ <input id="searchInput" placeholder="Explore posts and people..."></div>
+ <div class="status" id="connectionStatus">Connecting...</div>
 </header>
 
 <main>
 <section id="homeView">
-  <div class="welcome">Welcome to V WORLD!</div>
-  <div class="sub">Your world. Your people. Your space.</div>
-  <div class="create">
-    <textarea id="postText" placeholder="Share something with your world..."></textarea>
-    <div class="actions">
-      <label class="file-label">📷 Photo / Video
-        <input type="file" id="mediaInput" accept="image/*,video/*">
-      </label>
-      <button id="shareBtn" onclick="addPost()">Share Post</button>
-    </div>
-    <div id="fileName"></div>
+ <div class="welcome">Welcome to V WORLD!</div>
+ <div class="sub">Your world. Your people. Your space.</div>
+ <div class="create">
+  <textarea id="postText" placeholder="Share something with your world..."></textarea>
+  <div class="actions">
+   <label class="file-label">📷 Photo / Video<input type="file" id="mediaInput" accept="image/*,video/*"></label>
+   <button id="shareBtn" onclick="addPost()">Share Post</button>
   </div>
-  <div id="feed"><div class="message">Loading posts...</div></div>
+  <div id="fileName"></div>
+ </div>
+ <div id="feed"><div class="message">Loading posts...</div></div>
 </section>
 
 <section id="exploreView" class="hidden">
-  <div id="exploreMain">
-    <div class="welcome">Explore 🌎</div>
-    <div class="sub">Discover people and posts from your world.</div>
-    <div class="people-section">
-      <h3>People you may know 👥</h3>
-      <div id="peopleList"><div class="message">Loading people...</div></div>
-    </div>
-    <h3>Explore Posts</h3>
-    <div id="exploreFeed"></div>
-  </div>
-  <div id="peopleListPanel" class="hidden">
-    <div class="people-list-title">
-      <button class="secondary" onclick="closePeopleList()">← Back</button>
-      <h3 id="peopleListHeading">People</h3>
-    </div>
-    <div id="peopleListResults"></div>
-  </div>
+ <div id="exploreMain">
+  <div class="welcome">Explore 🌎</div>
+  <div class="sub">Discover people and posts from your world.</div>
+  <div class="people-section"><h3>People you may know 👥</h3><div id="peopleList"><div class="message">Loading people...</div></div></div>
+  <h3>Explore Posts</h3><div id="exploreFeed"></div>
+ </div>
+ <div id="peopleListPanel" class="hidden">
+  <div class="people-list-title"><button class="secondary" onclick="closePeopleList()">← Back</button><h3 id="peopleListHeading">People</h3></div>
+  <div id="peopleListResults"></div>
+ </div>
 </section>
 
 <section id="reelsView" class="hidden">
-  <div class="welcome">V WORLD Reels 🎬</div>
-  <div class="sub">Watch, create and share short videos.</div>
-  <div class="reel-upload">
-    <h3>＋ Create a Reel</h3>
-    <textarea id="reelCaption" maxlength="500" placeholder="Write a caption for your Reel..."></textarea>
-    <div class="reel-upload-row">
-      <label class="reel-file">🎬 Choose Video
-        <input type="file" id="reelInput" accept="video/mp4,video/webm,video/quicktime,video/*">
-      </label>
-      <button id="uploadReelBtn" onclick="uploadReel()">Upload Reel</button>
-    </div>
-    <div id="reelFileName"></div>
-    <div class="muted" style="margin-top:8px">Video limit: 50 MB.</div>
+ <div class="welcome">V WORLD Reels 🎬</div><div class="sub">Watch, create and share short videos.</div>
+ <div class="reel-upload">
+  <h3>＋ Create a Reel</h3>
+  <textarea id="reelCaption" maxlength="500" placeholder="Write a caption for your Reel..."></textarea>
+  <div class="reel-upload-row">
+   <label class="reel-file">🎬 Choose Video<input type="file" id="reelInput" accept="video/mp4,video/webm,video/quicktime,video/*"></label>
+   <button id="uploadReelBtn" onclick="uploadReel()">Upload Reel</button>
   </div>
-  <div class="reel-hint">⬆️ Swipe up for the next Reel • Videos play automatically</div>
-  <div id="reelsFeed" class="reels-feed"><div class="message">Loading Reels...</div></div>
+  <div id="reelFileName"></div><div class="muted" style="margin-top:8px">Video limit: 50 MB.</div>
+ </div>
+ <div class="reel-hint">⬆️ Swipe up for the next Reel • Videos play automatically</div>
+ <div id="reelsFeed" class="reels-feed"><div class="message">Loading Reels...</div></div>
 </section>
 
-<!-- HELP CIRCLE -->
 <section id="helpView" class="hidden">
-  <div class="welcome">Help Circle 🤝</div>
-  <div class="sub">Ask for help. Offer help. Connect with people.</div>
-  <div class="help-box">
-    <h3>Share Your Help</h3>
-    <label>What would you like to do?</label>
-    <select id="helpType">
-      <option value="need">నాకు సహాయం కావాలి</option>
-      <option value="offer">నేను సహాయం చేయగలను</option>
-    </select>
-    <label>Category</label>
-    <select id="helpCategory">
-      <option>Jobs</option>
-      <option>Education</option>
-      <option>Skills</option>
-      <option>Local Help</option>
-      <option>Other</option>
-    </select>
-    <label>Title</label>
-    <input id="helpTitle" maxlength="100" placeholder="What help do you need or offer?">
-    <label>Description</label>
-    <textarea id="helpDescription" maxlength="1000" placeholder="Explain more..."></textarea>
-    <label>Location (optional)</label>
-    <input id="helpLocation" maxlength="100" placeholder="Village / Town / District">
-    <button id="helpSubmitBtn" onclick="createHelpPost()">Share with Help Circle</button>
-  </div>
-  <h3>Community Help Posts 🌍</h3>
-  <div id="helpFeed"><div class="message">Loading Help Circle...</div></div>
+ <div class="welcome">Help Circle 🤝</div><div class="sub">Ask for help. Offer help. Connect with people.</div>
+ <div class="help-box">
+  <h3>Share Your Help</h3><label>What would you like to do?</label>
+  <select id="helpType"><option value="need">నాకు సహాయం కావాలి</option><option value="offer">నేను సహాయం చేయగలను</option></select>
+  <label>Category</label>
+  <select id="helpCategory"><option>Jobs</option><option>Education</option><option>Skills</option><option>Local Help</option><option>Other</option></select>
+  <label>Title</label><input id="helpTitle" maxlength="100" placeholder="What help do you need or offer?">
+  <label>Description</label><textarea id="helpDescription" maxlength="1000" placeholder="Explain more..."></textarea>
+  <label>Location (optional)</label><input id="helpLocation" maxlength="100" placeholder="Village / Town / District">
+  <button id="helpSubmitBtn" onclick="createHelpPost()">Share with Help Circle</button>
+ </div>
+ <h3>Community Help Posts 🌍</h3><div id="helpFeed"><div class="message">Loading Help Circle...</div></div>
 </section>
 
 <section id="activityView" class="hidden">
-  <div class="welcome">Your Activity 🔔 <span id="unreadCount"></span></div>
-  <div class="sub">Likes and comments on your posts.</div>
-  <div class="activity-heading">
-    <strong>Notifications</strong>
-    <button class="secondary" id="markAllBtn">Mark all as read</button>
-  </div>
-  <div id="notificationsList"><div class="message">Loading notifications...</div></div>
-  <h3 style="margin-top:22px">Your Recent Posts</h3>
-  <div id="activityPosts"></div>
+ <div class="welcome">Your Activity 🔔 <span id="unreadCount"></span></div><div class="sub">Likes and comments on your posts.</div>
+ <div class="activity-heading"><strong>Notifications</strong><button class="secondary" id="markAllBtn">Mark all as read</button></div>
+ <div id="notificationsList"><div class="message">Loading notifications...</div></div>
+ <h3 style="margin-top:22px">Your Recent Posts</h3><div id="activityPosts"></div>
 </section>
 
 <section id="profileView" class="hidden">
-  <div class="welcome">My Profile 👤</div>
-  <div class="panel">
-    <div class="profile-top">
-      <div class="avatar" id="profileAvatar">V</div>
-      <div class="name" id="profileTitle">V WORLD User</div>
-      <div class="muted" id="profileUsername"></div>
-      <div class="social-stats">
-        <button class="stat-button" onclick="showPeopleList('followers',currentUser.id)">
-          <strong id="followerCount">0</strong><span>Followers</span>
-        </button>
-        <button class="stat-button" onclick="showPeopleList('following',currentUser.id)">
-          <strong id="followingCount">0</strong><span>Following</span>
-        </button>
-      </div>
-    </div>
-    <label>Display Name</label>
-    <input class="field" id="displayName" maxlength="40" placeholder="Your name">
-    <label>Bio</label>
-    <textarea class="field" id="bio" maxlength="160" placeholder="Tell people about yourself"></textarea>
-    <label>Profile Photo</label>
-    <input class="field" type="file" id="avatarInput" accept="image/*">
-    <button onclick="saveProfile()">Save Profile</button>
-    <div id="profileMessage" class="muted"></div>
+ <div class="welcome">My Profile 👤</div>
+ <div class="panel">
+  <div class="profile-top">
+   <div class="avatar" id="profileAvatar">V</div><div class="name" id="profileTitle">V WORLD User</div><div class="muted" id="profileUsername"></div>
+   <div class="social-stats">
+    <button class="stat-button" onclick="showPeopleList('followers',currentUser.id)"><strong id="followerCount">0</strong><span>Followers</span></button>
+    <button class="stat-button" onclick="showPeopleList('following',currentUser.id)"><strong id="followingCount">0</strong><span>Following</span></button>
+   </div>
   </div>
-  <h3>My Posts</h3>
-  <div id="myPosts"></div>
-</section>
-
-<section id="cameraView" class="hidden">
-  <div class="welcome">V WORLD Camera 📷</div>
-  <div class="sub">Take a photo or record a Reel without leaving the app.</div>
-  <div class="camera-box">
-    <div class="camera-preview-wrap">
-      <video id="cameraPreview" autoplay playsinline muted></video>
-    </div>
-    <div class="camera-status" id="cameraStatus">Tap Start Camera to begin.</div>
-    <div class="camera-filters" id="cameraFilters">
-      <button type="button" class="selected" data-filter="natural">Natural</button>
-      <button type="button" data-filter="warm">Warm</button>
-      <button type="button" data-filter="vintage">Vintage</button>
-      <button type="button" data-filter="bw">B&amp;W</button>
-      <button type="button" data-filter="soft">Soft</button>
-      <button type="button" data-filter="vivid">Vivid</button>
-    </div>
-    <div class="camera-controls">
-      <button type="button" id="startCameraBtn" onclick="startCamera()">Start Camera</button>
-      <button type="button" class="secondary" id="switchCameraBtn" onclick="switchCamera()" disabled>↔ Switch</button>
-    </div>
-    <div class="camera-controls">
-      <button type="button" id="capturePhotoBtn" onclick="captureCameraPhoto()" disabled>📸 Photo</button>
-      <button type="button" id="recordVideoBtn" onclick="toggleCameraRecording()" disabled>🔴 Record Reel</button>
-    </div>
+  <label>Display Name</label><input class="field" id="displayName" maxlength="40" placeholder="Your name">
+  <label>Bio</label><textarea class="field" id="bio" maxlength="160" placeholder="Tell people about yourself"></textarea>
+  <label>Profile Photo</label><input class="field" type="file" id="avatarInput" accept="image/*">
+  <button onclick="saveProfile()">Save Profile</button>
+  <div id="profileMessage" class="muted"></div>
+  <div class="profile-account">
+   <strong>Account</strong>
+   <p class="muted" style="margin:8px 0 12px">Log out of your V WORLD account on this device.</p>
+   <button class="danger" onclick="logoutAccount()">↪ Logout</button>
   </div>
-  <div class="muted">Allow camera permission when Chrome asks. Camera works on the secure HTTPS app address.</div>
+ </div>
+ <h3>My Posts</h3><div id="myPosts"></div>
 </section>
-
 <footer></footer>
 </main>
 
 <nav>
-  <button class="active" data-view="home"><span>🏠</span>Home</button>
-  <button data-view="explore"><span>🌎</span>Explore</button>
-  <button data-view="reels"><span>🎬</span>Reels</button>
-  <button data-view="camera"><span>📷</span>Camera</button>
-  <button data-view="help"><span>🤝</span>Help</button>
-  <button data-view="create"><span>＋</span>Create</button>
-  <button data-view="activity"><span>🔔</span>Activity</button>
-  <button data-view="profile"><span>👤</span>Profile</button>
+ <button class="active" data-view="home"><span>🏠</span>Home</button>
+ <button data-view="explore"><span>🌎</span>Explore</button>
+ <button data-view="reels"><span>🎬</span>Reels</button>
+ <button data-view="help"><span>🤝</span>Help</button>
+ <button data-view="create"><span>＋</span>Create</button>
+ <button data-view="activity"><span>🔔</span>Activity</button>
+ <button data-view="profile"><span>👤</span>Profile</button>
 </nav>
 
 <script>
@@ -321,11 +293,131 @@ const SUPABASE_URL="https://jelejfcgevnltktbxqos.supabase.co";
 const SUPABASE_KEY="sb_publishable_KqxC_VQQ7wZ6sRKBFlGE7g_QJfdVbU6";
 const BUCKET="v-world-media";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 let currentUser=null,myProfile=null,allPosts=[],allNotifications=[],socialProfiles=[],allFollows=[],peopleListMode=null,allReels=[],reelObserver=null,allHelpPosts=[];
-let cameraStream=null,cameraFacing="environment",cameraFilter="natural",cameraRecorder=null,cameraRecordChunks=[],cameraCanvasStream=null,cameraRecordStarted=false;
 const $=id=>document.getElementById(id);
 
+function showAuthPanel(panelId){
+ ["loginPanel","registerPanel","forgotPanel","recoveryPanel"].forEach(id=>{
+  const panel=$(id);if(panel)panel.classList.toggle("hidden",id!==panelId);
+ });
+ ["loginMessage","registerMessage","forgotMessage","recoveryMessage"].forEach(id=>{
+  const el=$(id);if(el){el.textContent="";el.style.color=""}
+ });
+}
+function showLoginScreen(){
+ document.body.classList.remove("authenticated");
+ $("authOverlay").classList.remove("hidden");
+ showAuthPanel("loginPanel");
+}
+function hideLoginScreen(){
+ $("authOverlay").classList.add("hidden");
+ document.body.classList.add("authenticated");
+}
+async function loginAccount(){
+ const username=$("loginUsername").value.trim().toLowerCase();
+ const password=$("loginPassword").value;
+ const msg=$("loginMessage");
+ const btn=$("loginBtn");
+
+ if(!username||!password){
+  msg.textContent="Enter your username and password.";
+  return;
+ }
+
+ btn.disabled=true;
+ btn.textContent="Logging in...";
+ msg.textContent="";
+
+ try{
+  const {data,error}=await db.functions.invoke("rapid-processor",{
+   body:{username,password}
+  });
+
+  if(error){
+   let detail="";
+   try{
+    const response=error.context;
+    if(response&&typeof response.json==="function"){
+     const body=await response.json();
+     detail=body.error||"";
+    }
+   }catch(e){}
+   throw new Error(detail||"Login failed. Check username and password.");
+  }
+
+  if(!data?.session?.access_token||
+     !data?.session?.refresh_token){
+   throw new Error(data?.error||"Invalid username or password.");
+  }
+
+  const {data:authData,error:setError}=await db.auth.setSession(
+   data.session
+  );
+
+  if(setError)throw setError;
+
+  currentUser=authData.user;
+  await startApp();
+
+ }catch(e){
+  msg.textContent=e.message||"Login failed.";
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Login";
+ }
+}
+async function registerAccount(){
+ const name=$("registerName").value.trim();
+ const username=$("registerUsername").value.trim().toLowerCase().replace(/[^a-z0-9_]/g,"");
+ const email=$("registerEmail").value.trim(),password=$("registerPassword").value;
+ const msg=$("registerMessage"),btn=$("registerBtn");
+ if(!name||!username||!email||!password){msg.textContent="Please fill all fields.";return}
+ if(username.length<3){msg.textContent="Username must have at least 3 characters.";return}
+ if(password.length<6){msg.textContent="Password must be at least 6 characters.";return}
+ btn.disabled=true;btn.textContent="Creating account...";msg.textContent="";
+ try{
+  const {data:existing,error:checkError}=await db.from("profiles").select("id").eq("username",username).maybeSingle();
+  if(checkError)throw checkError;
+  if(existing){msg.textContent="This username is already taken.";return}
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name}}});
+  if(error)throw error;
+  if(!data.session||!data.user){
+   msg.textContent="Account created. Email confirmation is enabled in Supabase. Disable Confirm email in Supabase Auth settings, then register again.";
+   return;
+  }
+  currentUser=data.user;
+  const {error:profileError}=await db.from("profiles").upsert({id:currentUser.id,username,display_name:name,bio:""},{onConflict:"id"});
+  if(profileError)throw profileError;
+  const {data:profile,error:loadError}=await db.from("profiles").select("*").eq("id",currentUser.id).single();
+  if(loadError)throw loadError;
+  myProfile=profile;
+  await startApp();
+ }catch(e){msg.textContent=e.message}
+ finally{btn.disabled=false;btn.textContent="Create Account"}
+}
+async function sendPasswordReset(){
+ const email=$("forgotEmail").value.trim(),msg=$("forgotMessage"),btn=$("forgotBtn");
+ if(!email){msg.textContent="Enter your registered email.";return}
+ btn.disabled=true;btn.textContent="Sending...";msg.textContent="";
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href});
+  if(error)throw error;
+  msg.style.color="green";msg.textContent="Password reset link sent to your email.";
+ }catch(e){msg.style.color="#d33";msg.textContent=e.message}
+ finally{btn.disabled=false;btn.textContent="Send Reset Link"}
+}
+async function updateNewPassword(){
+ const password=$("newPassword").value,msg=$("recoveryMessage"),btn=$("newPasswordBtn");
+ if(password.length<6){msg.textContent="Password must be at least 6 characters.";return}
+ btn.disabled=true;btn.textContent="Updating...";
+ try{
+  const {error}=await db.auth.updateUser({password});
+  if(error)throw error;
+  msg.style.color="green";msg.textContent="Password updated successfully.";
+  await db.auth.signOut();showLoginScreen();
+ }catch(e){msg.style.color="#d33";msg.textContent=e.message}
+ finally{btn.disabled=false;btn.textContent="Update Password"}
+}
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
@@ -343,26 +435,19 @@ function avatarHTML(profile){
  const letter=(profile?.display_name||"V").trim().charAt(0)||"V";
  return `<div class="avatar">${escapeHTML(letter.toUpperCase())}</div>`;
 }
-
 async function ensureAccount(){
- $("connectionStatus").textContent="Connecting to V WORLD...";
- let {data:{session},error}=await db.auth.getSession();
+ const {data:{session},error}=await db.auth.getSession();
  if(error)throw error;
- if(session?.user)currentUser=session.user;
- else{
-  const result=await db.auth.signInAnonymously();
-  if(result.error)throw result.error;
-  currentUser=result.data.user;
- }
+ if(!session?.user)throw new Error("Please log in to continue.");
+ currentUser=session.user;
  await ensureProfile();
- $("connectionStatus").textContent="● Connected to V WORLD";
 }
 async function ensureProfile(){
  let {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
  if(error)throw error;
  if(!data){
   const username="user_"+currentUser.id.slice(0,8);
-  const result=await db.from("profiles").insert({id:currentUser.id,username,display_name:"V WORLD User",bio:""}).select().single();
+  const result=await db.from("profiles").insert({id:currentUser.id,username,display_name:currentUser.user_metadata?.display_name||"V WORLD User",bio:""}).select().single();
   if(result.error)throw result.error;
   data=result.data;
  }
@@ -377,9 +462,7 @@ async function loadSocialData(){
  ]);
  if(profileResult.error)throw profileResult.error;
  if(followResult.error)throw followResult.error;
- socialProfiles=profileResult.data||[];
- allFollows=followResult.data||[];
- renderSocial();
+ socialProfiles=profileResult.data||[];allFollows=followResult.data||[];renderSocial();
 }
 function isFollowing(userId){return allFollows.some(f=>f.follower_id===currentUser.id&&f.following_id===userId)}
 function getFollowerCount(userId){return allFollows.filter(f=>f.following_id===userId).length}
@@ -391,19 +474,13 @@ function followButtonHTML(userId){
 }
 function personCardHTML(profile){
  if(!profile)return "";
- return `<div class="person-card">${avatarHTML(profile)}
- <div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div>
- <div class="muted">@${escapeHTML(profile.username||"user")}</div>
- <div class="muted">${getFollowerCount(profile.id)} followers</div></div>${followButtonHTML(profile.id)}</div>`;
+ return `<div class="person-card">${avatarHTML(profile)}<div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div><div class="muted">@${escapeHTML(profile.username||"user")}</div><div class="muted">${getFollowerCount(profile.id)} followers</div></div>${followButtonHTML(profile.id)}</div>`;
 }
 function renderSocial(){
  const term=$("searchInput").value.trim().toLowerCase();
  const people=socialProfiles.filter(p=>(p.display_name||"").toLowerCase().includes(term)||(p.username||"").toLowerCase().includes(term));
  $("peopleList").innerHTML=people.length?people.map(personCardHTML).join(""):'<div class="message">No people found.</div>';
- if(myProfile){
-  $("followerCount").textContent=getFollowerCount(currentUser.id);
-  $("followingCount").textContent=getFollowingCount(currentUser.id);
- }
+ if(myProfile){$("followerCount").textContent=getFollowerCount(currentUser.id);$("followingCount").textContent=getFollowingCount(currentUser.id)}
  if(peopleListMode)renderPeopleList();
 }
 async function toggleFollow(userId){
@@ -420,11 +497,7 @@ async function toggleFollow(userId){
 }
 function showPeopleList(type,userId){
  if(!currentUser)return;
- peopleListMode={type,userId};
- $("exploreMain").classList.add("hidden");
- $("peopleListPanel").classList.remove("hidden");
- showView("explore");
- renderPeopleList();
+ peopleListMode={type,userId};$("exploreMain").classList.add("hidden");$("peopleListPanel").classList.remove("hidden");showView("explore");renderPeopleList();
 }
 function renderPeopleList(){
  if(!peopleListMode)return;
@@ -434,15 +507,10 @@ function renderPeopleList(){
  $("peopleListHeading").textContent=type==="followers"?"Followers":"Following";
  $("peopleListResults").innerHTML=people.length?people.map(personCardHTML).join(""):`<div class="message">No ${type} yet.</div>`;
 }
-function closePeopleList(){
- peopleListMode=null;
- $("peopleListPanel").classList.add("hidden");
- $("exploreMain").classList.remove("hidden");
- renderSocial();
-}
+function closePeopleList(){peopleListMode=null;$("peopleListPanel").classList.add("hidden");$("exploreMain").classList.remove("hidden");renderSocial()}
 
 /* POSTS */
-async function loadPosts(){
+  async function loadPosts(){
  const {data,error}=await db.from("posts").select("*").order("created_at",{ascending:false}).limit(50);
  if(error)throw error;
  const posts=data||[];
@@ -472,17 +540,7 @@ function postHTML(post){
   const cn=cp?.display_name||(c.user_id===currentUser?.id?myProfile?.display_name:"User");
   return `<div class="comment"><strong>${escapeHTML(cn)}:</strong> ${escapeHTML(c.content)}</div>`;
  }).join("");
- return `<article class="post" data-post="${escapeHTML(post.id)}">
- <div class="post-head">${avatarHTML(profile)}<div style="flex:1;min-width:0"><div class="name">${escapeHTML(name)}</div><div class="time">${timeAgo(post.created_at)}</div></div>${followButtonHTML(post.user_id)}</div>
- ${post.content?`<p>${escapeHTML(post.content).replace(/\n/g,"<br>")}</p>`:""}${media}
- <div class="post-actions">
- <button class="action-btn ${liked?"liked":""}" data-action="like">${liked?"♥":"♡"} Like (${post.likes.length})</button>
- <button class="action-btn" data-action="comments">💬 Comment (${post.comments.length})</button>
- ${post.user_id===currentUser?.id?'<button class="action-btn" data-action="delete">🗑 Delete</button>':""}
- </div>
- <div class="comment-area"><div class="comment-list">${commentHTML||'<span class="muted">No comments yet.</span>'}</div>
- <form class="comment-form"><input name="comment" maxlength="500" placeholder="Write a comment..." required><button type="submit">Send</button></form></div>
- </article>`;
+ return `<article class="post" data-post="${escapeHTML(post.id)}"><div class="post-head">${avatarHTML(profile)}<div style="flex:1;min-width:0"><div class="name">${escapeHTML(name)}</div><div class="time">${timeAgo(post.created_at)}</div></div>${followButtonHTML(post.user_id)}</div>${post.content?`<p>${escapeHTML(post.content).replace(/\n/g,"<br>")}</p>`:""}${media}<div class="post-actions"><button class="action-btn ${liked?"liked":""}" data-action="like">${liked?"♥":"♡"} Like (${post.likes.length})</button><button class="action-btn" data-action="comments">💬 Comment (${post.comments.length})</button>${post.user_id===currentUser?.id?'<button class="action-btn" data-action="delete">🗑 Delete</button>':""}</div><div class="comment-area"><div class="comment-list">${commentHTML||'<span class="muted">No comments yet.</span>'}</div><form class="comment-form"><input name="comment" maxlength="500" placeholder="Write a comment..." required><button type="submit">Send</button></form></div></article>`;
 }
 function renderAll(){
  const html=allPosts.map(postHTML).join("")||'<div class="message">No posts yet. Be the first to share something! 🌍</div>';
@@ -509,24 +567,16 @@ function filterPosts(){
 async function loadNotifications(){
  const {data,error}=await db.from("notifications").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
  if(error){console.error(error);$("notificationsList").innerHTML=`<div class="message">Could not load notifications: ${escapeHTML(error.message)}</div>`;return}
- const notifications=data||[],actorIds=[...new Set(notifications.map(n=>n.actor_id).filter(Boolean))];
- let profiles={};
- if(actorIds.length){
-  const result=await db.from("profiles").select("id,display_name,username").in("id",actorIds);
-  if(!result.error)(result.data||[]).forEach(p=>profiles[p.id]=p);
- }
- allNotifications=notifications.map(n=>({...n,actorProfile:profiles[n.actor_id]||null}));
- renderNotifications();
+ const notifications=data||[],actorIds=[...new Set(notifications.map(n=>n.actor_id).filter(Boolean))];let profiles={};
+ if(actorIds.length){const result=await db.from("profiles").select("id,display_name,username").in("id",actorIds);if(!result.error)(result.data||[]).forEach(p=>profiles[p.id]=p)}
+ allNotifications=notifications.map(n=>({...n,actorProfile:profiles[n.actor_id]||null}));renderNotifications();
 }
 function renderNotifications(){
  const unread=allNotifications.filter(n=>!n.is_read).length;
  $("unreadCount").innerHTML=unread?`<span class="count-badge">${unread} new</span>`:"";
  $("notificationsList").innerHTML=allNotifications.length?allNotifications.map(n=>{
   const actor=n.actorProfile?.display_name||"V WORLD User",icon=n.type==="like"?"❤️":"💬";
-  return `<div class="notification ${n.is_read?"":"unread"}" data-notification-id="${escapeHTML(n.id)}">
-  <div class="notification-icon">${icon}</div><div class="notification-text"><strong>${escapeHTML(actor)}</strong>
-  ${escapeHTML(n.message||(n.type==="like"?"liked your post":"commented on your post"))}
-  <div class="notification-time">${timeAgo(n.created_at)}</div></div>${n.is_read?"":'<div class="unread-dot"></div>'}</div>`;
+  return `<div class="notification ${n.is_read?"":"unread"}" data-notification-id="${escapeHTML(n.id)}"><div class="notification-icon">${icon}</div><div class="notification-text"><strong>${escapeHTML(actor)}</strong> ${escapeHTML(n.message||(n.type==="like"?"liked your post":"commented on your post"))}<div class="notification-time">${timeAgo(n.created_at)}</div></div>${n.is_read?"":'<div class="unread-dot"></div>'}</div>`;
  }).join(""):'<div class="message">No notifications yet. When someone likes or comments on your post, it will appear here. 🔔</div>';
 }
 async function markNotificationRead(id){
@@ -560,7 +610,7 @@ async function addPost(){
   const result=await db.from("posts").insert({user_id:currentUser.id,content:content||null,media_path:mediaPath,media_type:mediaType});
   if(result.error){if(mediaPath)await db.storage.from(BUCKET).remove([mediaPath]);throw result.error}
   $("postText").value="";$("mediaInput").value="";$("fileName").textContent="";
-  alert("Your post was shared successfully! 🎉");await loadPosts();
+  alert("Your post was shared successfully!");await loadPosts();
  }catch(error){alert("Could not share post: "+error.message)}
  finally{$("shareBtn").disabled=false;$("shareBtn").textContent="Share Post"}
 }
@@ -576,8 +626,7 @@ async function toggleLike(postId){
  await loadPosts();
 }
 async function deletePost(postId){
- const post=allPosts.find(p=>p.id===postId);
- if(!post||post.user_id!==currentUser.id)return;
+ const post=allPosts.find(p=>p.id===postId);if(!post||post.user_id!==currentUser.id)return;
  if(!confirm("Delete this post?"))return;
  const {error}=await db.from("posts").delete().eq("id",postId);
  if(error){alert(error.message);return}
@@ -613,7 +662,12 @@ async function loadReels(){
  const {data,error}=await db.from("reels").select("*").order("created_at",{ascending:false}).limit(50);
  if(error)throw error;
  const reels=data||[];
- if(!reels.length){allReels=[];if(reelObserver)reelObserver.disconnect();oldFeed.innerHTML='<div class="message">No Reels yet. Be the first to upload a video! 🎬</div>';return}
+ if(!reels.length){
+  allReels=[];
+  if(reelObserver)reelObserver.disconnect();
+  oldFeed.innerHTML='<div class="message">No Reels yet. Be the first to upload a video! 🎬</div>';
+  return;
+ }
  const reelIds=reels.map(r=>r.id),userIds=[...new Set(reels.map(r=>r.user_id))];
  const [profilesResult,likesResult,commentsResult]=await Promise.all([
   db.from("profiles").select("*").in("id",userIds),
@@ -636,11 +690,13 @@ function reelHTML(reel){
   const cn=cp?.display_name||(c.user_id===currentUser.id?myProfile?.display_name:"User");
   return `<div class="comment"><strong>${escapeHTML(cn)}:</strong> ${escapeHTML(c.content)}</div>`;
  }).join("");
+ const following=isFollowing(reel.user_id);
+ const followHTML=reel.user_id===currentUser.id?"":`<button class="reel-follow ${following?"secondary":""}" data-follow-user="${escapeHTML(reel.user_id)}">${following?"✓ Following":"+ Follow"}</button>`;
  return `<div class="reel-wrap" data-reel-wrap="${escapeHTML(reel.id)}">
  <article class="reel-card" data-reel="${escapeHTML(reel.id)}">
  <video class="reel-video" data-reel-video="${escapeHTML(reel.id)}" src="${escapeHTML(videoURL)}" playsinline muted preload="metadata"></video>
- <div class="reel-shade"></div><div class="reel-top">${avatarHTML(profile)}<div><div class="name">${escapeHTML(name)}</div><div class="time">${timeAgo(reel.created_at)}</div></div>
- ${followButtonHTML(reel.user_id).replace('<button','<button class="reel-follow"')}</div>
+ <div class="reel-shade"></div>
+ <div class="reel-top">${avatarHTML(profile)}<div><div class="name">${escapeHTML(name)}</div><div class="time">${timeAgo(reel.created_at)}</div></div>${followHTML}</div>
  <button class="reel-sound" data-reel-sound="${escapeHTML(reel.id)}">🔇</button>
  <div class="reel-bottom"><div class="reel-caption">${escapeHTML(reel.caption||"")}</div></div>
  <div class="reel-side">
@@ -661,7 +717,9 @@ function renderReels(){
 function setupReelAutoplay(){
  const videos=document.querySelectorAll("[data-reel-video]");
  if(!videos.length)return;
- if(!("IntersectionObserver" in window)){videos[0].muted=true;videos[0].play().catch(()=>{});return}
+ if(!("IntersectionObserver" in window)){
+  videos[0].muted=true;videos[0].play().catch(()=>{});return;
+ }
  reelObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
    const video=entry.target;
@@ -688,7 +746,7 @@ async function uploadReel(){
   const result=await db.from("reels").insert({user_id:currentUser.id,video_path:videoPath,caption});
   if(result.error){await db.storage.from(BUCKET).remove([videoPath]);throw result.error}
   $("reelInput").value="";$("reelCaption").value="";$("reelFileName").textContent="";
-  alert("Your Reel was uploaded successfully! 🎉");
+  alert("Your Reel was uploaded successfully!");
   await loadReels();showView("reels");window.scrollTo({top:0,behavior:"smooth"});
  }catch(error){alert("Could not upload Reel: "+error.message)}
  finally{btn.disabled=false;btn.textContent="Upload Reel"}
@@ -759,13 +817,10 @@ function renderHelpPosts(){
   <div class="post-head">${avatarHTML(p.profile)}<div><div class="name">${escapeHTML(p.profile?.display_name||"V WORLD User")}</div><div class="time">${timeAgo(p.created_at)}</div></div></div>
   <span class="help-tag">${p.post_type==="need"?"🆘 Need Help":"💜 Offering Help"}</span>
   <span class="help-tag">${escapeHTML(p.category)}</span>
-  <h3>${escapeHTML(p.title)}</h3>
-  <p>${escapeHTML(p.description).replace(/\n/g,"<br>")}</p>
+  <h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.description).replace(/\n/g,"<br>")}</p>
   ${p.location?`<div class="muted">📍 ${escapeHTML(p.location)}</div>`:""}
   <div class="muted" style="margin-top:8px">Status: ${escapeHTML(p.status)}</div>
-  ${p.status==="open"?`<div class="help-response"><strong>Responses (${p.responses.length})</strong>
-  <div class="comment-list">${responses||'<div class="muted">No responses yet.</div>'}</div>
-  <form class="help-response-form" data-help-response="${escapeHTML(p.id)}"><input name="message" maxlength="500" placeholder="Write your response..." required><button type="submit">Send</button></form></div>`:'<div class="muted" style="margin-top:12px">This help request is closed.</div>'}
+  ${p.status==="open"?`<div class="help-response"><strong>Responses (${p.responses.length})</strong><div class="comment-list">${responses||'<div class="muted">No responses yet.</div>'}</div><form class="help-response-form" data-help-response="${escapeHTML(p.id)}"><input name="message" maxlength="500" placeholder="Write your response..." required><button type="submit">Send</button></form></div>`:'<div class="muted" style="margin-top:12px">This help request is closed.</div>'}
   ${p.user_id===currentUser.id?`<div class="help-actions">${p.status==="open"?`<button class="secondary" data-help-close="${escapeHTML(p.id)}">Close Post</button>`:""}<button class="secondary" data-help-delete="${escapeHTML(p.id)}">Delete</button></div>`:""}
   </article>`;
  }).join("")||'<div class="message">No help posts yet.</div>';
@@ -800,173 +855,13 @@ async function deleteHelpPost(postId){
  if(error)throw error;await loadHelpPosts();
 }
 
-
-/* IN-APP CAMERA */
-const CAMERA_FILTERS={
- natural:"none",
- warm:"sepia(.22) saturate(1.25) hue-rotate(-8deg)",
- vintage:"sepia(.45) contrast(.9) saturate(.8)",
- bw:"grayscale(1)",
- soft:"brightness(1.08) contrast(.88) saturate(.85)",
- vivid:"saturate(1.55) contrast(1.12)"
-};
-function updateCameraFilter(){
- const preview=$("cameraPreview");
- if(preview)preview.style.filter=CAMERA_FILTERS[cameraFilter]||"none";
- document.querySelectorAll("#cameraFilters button").forEach(b=>b.classList.toggle("selected",b.dataset.filter===cameraFilter));
-}
-$("cameraFilters").addEventListener("click",e=>{
- const button=e.target.closest("[data-filter]");
- if(!button)return;
- cameraFilter=button.dataset.filter;updateCameraFilter();
-});
-async function startCamera(){
- const status=$("cameraStatus");
- if(!navigator.mediaDevices?.getUserMedia){
-  status.textContent="Camera is not supported here. Open the app using its HTTPS address in Chrome.";return;
- }
- $("startCameraBtn").disabled=true;
- status.textContent="Starting camera...";
- try{
-  stopCameraTracks();
-  const constraints={video:{facingMode:{ideal:cameraFacing},width:{ideal:1280},height:{ideal:720}},audio:true};
-  try{cameraStream=await navigator.mediaDevices.getUserMedia(constraints)}
-  catch(firstError){
-   cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cameraFacing}},audio:false});
-  }
-  $("cameraPreview").srcObject=cameraStream;
-  await $("cameraPreview").play();
-  $("capturePhotoBtn").disabled=false;
-  $("recordVideoBtn").disabled=false;
-  $("switchCameraBtn").disabled=false;
-  $("startCameraBtn").textContent="Restart Camera";
-  status.textContent="Camera is ready. Select a filter and capture.";
-  updateCameraFilter();
- }catch(error){
-  status.textContent="Could not start camera: "+error.message;
-  $("startCameraBtn").disabled=false;
- }
-}
-function stopCameraTracks(){
- if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}
- if($("cameraPreview"))$("cameraPreview").srcObject=null;
-}
-async function switchCamera(){
- if(cameraRecorder&&cameraRecorder.state==="recording"){alert("Stop the recording before switching cameras.");return}
- cameraFacing=cameraFacing==="environment"?"user":"environment";
- await startCamera();
-}
-function makeCameraFile(blob,name,type){
- return new File([blob],name,{type,lastModified:Date.now()});
-}
-function captureCameraPhoto(){
- const video=$("cameraPreview");
- if(!cameraStream||!video.videoWidth){alert("Start the camera first.");return}
- const canvas=document.createElement("canvas");
- canvas.width=video.videoWidth;canvas.height=video.videoHeight;
- const ctx=canvas.getContext("2d");
- ctx.filter=CAMERA_FILTERS[cameraFilter]||"none";
- ctx.drawImage(video,0,0,canvas.width,canvas.height);
- canvas.toBlob(blob=>{
-  if(!blob){alert("Could not capture photo.");return}
-  const file=makeCameraFile(blob,"v-all-photo-"+Date.now()+".jpg","image/jpeg");
-  const transfer=new DataTransfer();transfer.items.add(file);$("mediaInput").files=transfer.files;
-  $("fileName").textContent="Camera photo selected: "+file.name;
-  stopCameraTracks();
-  showView("home");window.scrollTo({top:0,behavior:"smooth"});
-  $("postText").focus();
-  alert("Photo captured. Add a caption and tap Share Post.");
- },"image/jpeg",.92);
-}
-function toggleCameraRecording(){
- if(cameraRecorder&&cameraRecorder.state==="recording"){
-  cameraRecorder.stop();
-  $("recordVideoBtn").textContent="🔴 Record Reel";
-  $("recordVideoBtn").classList.remove("camera-recording");
-  $("cameraStatus").textContent="Finishing video...";
-  return;
- }
- beginCameraRecording();
-}
-function beginCameraRecording(){
- const video=$("cameraPreview");
- if(!cameraStream||!video.videoWidth){alert("Start the camera first.");return}
- if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
-  alert("Video recording is not supported by this browser.");return;
- }
- const canvas=document.createElement("canvas");
- canvas.width=video.videoWidth;canvas.height=video.videoHeight;
- const ctx=canvas.getContext("2d");
- const drawFrame=()=>{
-  if(!cameraRecordStarted)return;
-  ctx.filter=CAMERA_FILTERS[cameraFilter]||"none";
-  ctx.drawImage(video,0,0,canvas.width,canvas.height);
-  requestAnimationFrame(drawFrame);
- };
- cameraRecordStarted=true;drawFrame();
- cameraCanvasStream=canvas.captureStream(30);
- cameraStream.getAudioTracks().forEach(track=>cameraCanvasStream.addTrack(track));
- const mimeTypes=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
- const mimeType=mimeTypes.find(type=>MediaRecorder.isTypeSupported(type))||"";
- try{
-  cameraRecordChunks=[];
-  cameraRecorder=new MediaRecorder(cameraCanvasStream,mimeType?{mimeType}:undefined);
-  cameraRecorder.ondataavailable=event=>{if(event.data&&event.data.size)cameraRecordChunks.push(event.data)};
-  cameraRecorder.onerror=event=>{
-   $("cameraStatus").textContent="Recording error: "+(event.error?.message||"Unknown error");
-   cameraRecordStarted=false;
-  };
-  cameraRecorder.onstop=()=>{
-   cameraRecordStarted=false;
-   if(cameraCanvasStream)cameraCanvasStream.getTracks().forEach(track=>track.stop());
-   cameraCanvasStream=null;
-   const blob=new Blob(cameraRecordChunks,{type:cameraRecorder.mimeType||"video/webm"});
-   cameraRecordChunks=[];
-   if(!blob.size){$("cameraStatus").textContent="No video was recorded. Please try again.";return}
-   if(blob.size>50*1024*1024){
-    $("cameraStatus").textContent="Video exceeds the 50 MB upload limit. Record a shorter video.";return;
-   }
-   const ext=blob.type.includes("mp4")?"mp4":"webm";
-   const file=makeCameraFile(blob,"v-all-reel-"+Date.now()+"."+ext,blob.type||"video/webm");
-   const transfer=new DataTransfer();transfer.items.add(file);$("reelInput").files=transfer.files;
-   $("reelFileName").textContent="Camera Reel selected: "+file.name;
-   $("cameraStatus").textContent="Video captured. Opening Reels...";
-   stopCameraTracks();
-   showView("reels");window.scrollTo({top:0,behavior:"smooth"});
-   $("reelCaption").focus();
-   alert("Video recorded. Add a caption and tap Upload Reel.");
-  };
-  cameraRecorder.start(250);
-  $("recordVideoBtn").textContent="■ Stop Recording";
-  $("recordVideoBtn").classList.add("camera-recording");
-  $("cameraStatus").textContent="Recording... tap Stop Recording when finished.";
- }catch(error){
-  cameraRecordStarted=false;
-  if(cameraCanvasStream)cameraCanvasStream.getTracks().forEach(track=>track.stop());
-  cameraCanvasStream=null;
-  alert("Could not start recording: "+error.message);
- }
-}
-function closeCameraView(){
- if(cameraRecorder&&cameraRecorder.state==="recording"){
-  alert("Stop the recording before leaving Camera.");
-  showView("camera");return false;
- }
- stopCameraTracks();
- return true;
-}
-
 /* NAVIGATION */
 function showView(view){
- ["home","explore","reels","help","activity","profile","camera"].forEach(name=>{
+ ["home","explore","reels","help","activity","profile"].forEach(name=>{
   $(name+"View").classList.toggle("hidden",name!==view);
  });
  document.querySelectorAll("nav button").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
  if(view==="profile")renderAll();
-  if(view==="camera"&&!cameraStream){
-   $("cameraStatus").textContent="Tap Start Camera to begin.";
-   $("startCameraBtn").disabled=false;
-  }
  if(view==="activity")loadNotifications();
  if(view==="help")loadHelpPosts().catch(e=>{$("helpFeed").innerHTML=`<div class="message">Could not load Help Circle: ${escapeHTML(e.message)}</div>`});
  if(view==="reels"){
@@ -977,8 +872,9 @@ function showView(view){
 document.querySelector("nav").addEventListener("click",e=>{
  const btn=e.target.closest("button[data-view]");if(!btn)return;
  const view=btn.dataset.view;
- if(view==="create"){showView("home");$("postText").focus();window.scrollTo({top:0,behavior:"smooth"})}
- else{
+ if(view==="create"){
+  showView("home");$("postText").focus();window.scrollTo({top:0,behavior:"smooth"});
+ }else{
   if(view==="explore")closePeopleList();
   showView(view);window.scrollTo({top:0,behavior:"smooth"});
  }
@@ -1017,7 +913,11 @@ document.addEventListener("click",async e=>{
  const reelCommentFocus=e.target.closest("[data-reel-comment-focus]");
  if(reelCommentFocus){reelCommentFocus.closest(".reel-wrap")?.querySelector('input[name="comment"]')?.focus();return}
  const notification=e.target.closest("[data-notification-id]");
- if(notification){const item=allNotifications.find(n=>n.id===notification.dataset.notificationId);if(item&&!item.is_read)await markNotificationRead(item.id);return}
+ if(notification){
+  const item=allNotifications.find(n=>n.id===notification.dataset.notificationId);
+  if(item&&!item.is_read)await markNotificationRead(item.id);
+  return;
+ }
  const helpClose=e.target.closest("[data-help-close]");
  if(helpClose){try{await closeHelpPost(helpClose.dataset.helpClose)}catch(error){alert(error.message)}return}
  const helpDelete=e.target.closest("[data-help-delete]");
@@ -1070,17 +970,23 @@ document.addEventListener("ended",e=>{
  if(nextCard)nextCard.scrollIntoView({behavior:"smooth",block:"start"});
 },true);
 
-/* START */
+/* START APP AFTER LOGIN */
+let appStarting=false;
 async function startApp(){
+ if(appStarting)return;
+ appStarting=true;
  try{
-  if(!window.supabase)throw new Error("Supabase library did not load.");
+  $("connectionStatus").textContent="Connecting to V WORLD...";
   await ensureAccount();
+  hideLoginScreen();
+  $("connectionStatus").textContent="● Connected to V WORLD";
   await loadSocialData();
   await loadPosts();
   await loadReels();
   await loadHelpPosts();
 
-  db.channel("v-world-live-feed")
+  if(window.vWorldChannel)await db.removeChannel(window.vWorldChannel);
+  window.vWorldChannel=db.channel("v-world-live-feed")
    .on("postgres_changes",{event:"*",schema:"public",table:"posts"},()=>loadPosts())
    .on("postgres_changes",{event:"*",schema:"public",table:"likes"},()=>loadPosts())
    .on("postgres_changes",{event:"*",schema:"public",table:"comments"},()=>loadPosts())
@@ -1093,12 +999,57 @@ async function startApp(){
    .on("postgres_changes",{event:"*",schema:"public",table:"help_responses"},()=>loadHelpPosts())
    .subscribe();
  }catch(error){
+  document.body.classList.remove("authenticated");
+  $("authOverlay").classList.remove("hidden");
   $("connectionStatus").textContent="Connection problem";
-  $("feed").innerHTML=`<div class="message">Could not connect to V WORLD.<br><br>${escapeHTML(error.message)}<br><br>Please check your internet and Supabase settings.</div>`;
+  $("loginMessage").textContent="Could not open V WORLD: "+error.message;
+  showAuthPanel("loginPanel");
   console.error(error);
+ }finally{appStarting=false}
+}
+
+/* LOGOUT */
+async function logoutAccount(){
+ if(!confirm("Are you sure you want to log out?"))return;
+ try{
+  if(window.vWorldChannel){
+   await db.removeChannel(window.vWorldChannel);
+   window.vWorldChannel=null;
+  }
+  const {error}=await db.auth.signOut();
+  if(error)throw error;
+  currentUser=null;myProfile=null;allPosts=[];allReels=[];allNotifications=[];
+  socialProfiles=[];allFollows=[];allHelpPosts=[];
+  showLoginScreen();
+ }catch(error){alert("Logout failed: "+error.message)}
+}
+
+/* AUTH STATE */
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  document.body.classList.remove("authenticated");
+  $("authOverlay").classList.remove("hidden");
+  showAuthPanel("recoveryPanel");
+ }
+});
+
+/* INITIAL SESSION CHECK */
+async function checkLoginSession(){
+ try{
+  const {data:{session},error}=await db.auth.getSession();
+  if(error)throw error;
+  if(session?.user){
+   currentUser=session.user;
+   await startApp();
+  }else{
+   showLoginScreen();
+  }
+ }catch(error){
+  showLoginScreen();
+  $("loginMessage").textContent=error.message;
  }
 }
-startApp();
+checkLoginSession();
 </script>
 </body>
 </html>
