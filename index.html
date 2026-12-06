@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -133,6 +134,23 @@ h3{margin-bottom:13px}
 .camera-controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .camera-controls button{min-width:105px}
 .camera-recording{color:#ff6b83;font-weight:bold}
+
+/* PRIVATE CHAT */
+.chat-layout{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.chat-panel{background:#fff;border-radius:16px;padding:13px;box-shadow:0 3px 12px #2221;min-width:0}
+.chat-search{width:100%;padding:11px;border:1px solid #ddd;border-radius:12px;margin:8px 0 12px}
+.chat-person{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #eee;cursor:pointer}
+.chat-person:last-child{border-bottom:0}.chat-person .person-info{flex:1;min-width:0}.chat-person .person-info strong,.chat-person .person-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-unread{background:#6545c5;color:#fff;border-radius:20px;padding:3px 7px;font-size:11px}
+.chat-window{display:flex;flex-direction:column;min-height:52vh}
+.chat-head{display:flex;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid #eee}
+.chat-head .person-info{flex:1}.chat-messages{flex:1;min-height:250px;max-height:52vh;overflow-y:auto;padding:12px 2px;display:flex;flex-direction:column;gap:9px}
+.chat-bubble{max-width:82%;padding:10px 12px;border-radius:15px;background:#f0eff7;align-self:flex-start;overflow-wrap:anywhere}
+.chat-bubble.mine{background:#e8e1ff;align-self:flex-end}.chat-time{display:block;font-size:10px;color:#777;margin-top:5px;text-align:right}
+.chat-compose{display:flex;gap:7px;align-items:flex-end;border-top:1px solid #eee;padding-top:10px}.chat-compose textarea{flex:1;min-width:0;resize:vertical;min-height:42px;max-height:110px;padding:10px;border:1px solid #ddd;border-radius:12px;font:inherit}
+.chat-compose button{padding:11px 14px}.chat-empty{padding:24px 8px;text-align:center;color:#888}
+@media(min-width:650px){.chat-layout{grid-template-columns:minmax(220px,0.85fr) minmax(300px,1.4fr)}}
+
 @media(max-width:380px){.camera-controls button{min-width:90px;padding:10px 11px}}
 
 .privacy-panel{background:#fff;padding:16px;border-radius:17px;margin:16px 0;box-shadow:0 4px 15px #2221}
@@ -145,6 +163,23 @@ h3{margin-bottom:13px}
 .request-card,.blocked-card{background:#fff;padding:12px;border-radius:13px;margin:8px 0;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px #2221}
 .request-card .person-info,.blocked-card .person-info{flex:1;min-width:0}
 .request-card button,.blocked-card button{font-size:11px;padding:8px 10px}
+
+/* PRIVATE CHAT */
+.chat-layout{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.chat-panel{background:#fff;border-radius:16px;padding:13px;box-shadow:0 3px 12px #2221;min-width:0}
+.chat-search{width:100%;padding:11px;border:1px solid #ddd;border-radius:12px;margin:8px 0 12px}
+.chat-person{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #eee;cursor:pointer}
+.chat-person:last-child{border-bottom:0}.chat-person .person-info{flex:1;min-width:0}.chat-person .person-info strong,.chat-person .person-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-unread{background:#6545c5;color:#fff;border-radius:20px;padding:3px 7px;font-size:11px}
+.chat-window{display:flex;flex-direction:column;min-height:52vh}
+.chat-head{display:flex;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid #eee}
+.chat-head .person-info{flex:1}.chat-messages{flex:1;min-height:250px;max-height:52vh;overflow-y:auto;padding:12px 2px;display:flex;flex-direction:column;gap:9px}
+.chat-bubble{max-width:82%;padding:10px 12px;border-radius:15px;background:#f0eff7;align-self:flex-start;overflow-wrap:anywhere}
+.chat-bubble.mine{background:#e8e1ff;align-self:flex-end}.chat-time{display:block;font-size:10px;color:#777;margin-top:5px;text-align:right}
+.chat-compose{display:flex;gap:7px;align-items:flex-end;border-top:1px solid #eee;padding-top:10px}.chat-compose textarea{flex:1;min-width:0;resize:vertical;min-height:42px;max-height:110px;padding:10px;border:1px solid #ddd;border-radius:12px;font:inherit}
+.chat-compose button{padding:11px 14px}.chat-empty{padding:24px 8px;text-align:center;color:#888}
+@media(min-width:650px){.chat-layout{grid-template-columns:minmax(220px,0.85fr) minmax(300px,1.4fr)}}
+
 @media(max-width:380px){nav button{font-size:9px;min-width:39px;padding:4px 2px}.reel-card{height:65vh;min-height:380px}}
 </style>
 </head>
@@ -243,6 +278,30 @@ h3{margin-bottom:13px}
   <div id="helpFeed"><div class="message">Loading Help Circle...</div></div>
 </section>
 
+
+<section id="messagesView" class="hidden">
+  <div class="welcome">Messages 💬</div>
+  <div class="sub">Private conversations on V WORLD.</div>
+  <div class="chat-layout">
+    <div class="chat-panel">
+      <h3>Chats</h3>
+      <input id="chatSearch" class="chat-search" placeholder="Search people or chats..." autocomplete="off">
+      <div id="chatList"><div class="message">Loading chats...</div></div>
+      <h3 style="margin-top:18px">People</h3>
+      <div id="chatPeopleList"></div>
+    </div>
+    <div class="chat-panel chat-window">
+      <div id="chatHeader" class="chat-head"><div class="chat-empty">Select a person to start chatting.</div></div>
+      <div id="chatMessages" class="chat-messages"><div class="chat-empty">Your private messages will appear here.</div></div>
+      <form id="chatForm" class="chat-compose">
+        <textarea id="chatInput" maxlength="2000" placeholder="Write a message..." disabled></textarea>
+        <button id="chatSendBtn" type="submit" disabled>Send</button>
+      </form>
+      <div id="chatStatus" class="muted" style="margin-top:7px"></div>
+    </div>
+  </div>
+</section>
+
 <section id="activityView" class="hidden">
   <div class="welcome">Your Activity 🔔 <span id="unreadCount"></span></div>
   <div class="sub">Likes and comments on your posts.</div>
@@ -336,6 +395,7 @@ h3{margin-bottom:13px}
   <button data-view="camera"><span>📷</span>Camera</button>
   <button data-view="help"><span>🤝</span>Help</button>
   <button data-view="create"><span>＋</span>Create</button>
+  <button data-view="messages"><span>💬</span>Messages <b id="chatNavUnread" class="count-badge" style="display:none">0</b></button>
   <button data-view="activity"><span>🔔</span>Activity</button>
   <button data-view="profile"><span>👤</span>Profile</button>
 </nav>
@@ -347,6 +407,7 @@ const BUCKET="v-world-media";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,myProfile=null,allPosts=[],allNotifications=[],socialProfiles=[],allFollows=[],peopleListMode=null,allReels=[],reelObserver=null,allHelpPosts=[],blockedUsers=[],incomingFollowRequests=[];
+let allMessages=[],activeChatUser=null,chatUnreadTotal=0,chatRealtimeBusy=false;
 let cameraStream=null,cameraFacing="environment",cameraFilter="natural",cameraRecorder=null,cameraRecordChunks=[],cameraCanvasStream=null,cameraRecordStarted=false;
 const $=id=>document.getElementById(id);
 
@@ -1061,9 +1122,83 @@ function closeCameraView(){
  return true;
 }
 
+
+/* PRIVATE ONE-TO-ONE CHAT */
+function chatProfile(userId){return socialProfiles.find(p=>p.id===userId)||allProfilesForChat.find(p=>p.id===userId)||null}
+let allProfilesForChat=[];
+function chatPersonName(profile,userId){return profile?.display_name||profile?.username||("User "+String(userId||"").slice(0,7))}
+function chatTime(date){return new Date(date).toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}
+function updateChatUnread(){
+ chatUnreadTotal=allMessages.filter(m=>m.receiver_id===currentUser.id&&!m.is_read).length;
+ const badge=$("chatNavUnread");if(!badge)return;
+ badge.textContent=chatUnreadTotal>99?"99+":String(chatUnreadTotal);
+ badge.style.display=chatUnreadTotal?"inline-block":"none";
+}
+async function loadChatList(){
+ if(!currentUser)return;
+ const box=$("chatList"),peopleBox=$("chatPeopleList");
+ if(box)box.innerHTML='<div class="muted">Loading chats...</div>';
+ const {data,error}=await db.from("messages").select("id,sender_id,receiver_id,content,media_type,is_read,created_at").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(1000);
+ if(error){if(box)box.innerHTML=`<div class="message">Could not load chats: ${escapeHTML(error.message)}</div>`;return}
+ allMessages=data||[];updateChatUnread();
+ const latestByUser=new Map();
+ for(const m of allMessages){const other=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;if(!latestByUser.has(other))latestByUser.set(other,m)}
+ const peopleMap=new Map(allProfilesForChat.map(p=>[p.id,p]));
+ const search=(($("chatSearch")?.value)||"").trim().toLowerCase();
+ const chatUsers=[...latestByUser.entries()].filter(([id,m])=>{const p=peopleMap.get(id);return !search||chatPersonName(p,id).toLowerCase().includes(search)||(p?.username||"").toLowerCase().includes(search)||(m.content||"").toLowerCase().includes(search)});
+ if(box)box.innerHTML=chatUsers.length?chatUsers.map(([id,m])=>{const p=peopleMap.get(id),unread=allMessages.filter(x=>x.sender_id===id&&x.receiver_id===currentUser.id&&!x.is_read).length;return `<div class="chat-person" data-open-chat="${escapeHTML(id)}">${avatarHTML(p)}<div class="person-info"><strong>${escapeHTML(chatPersonName(p,id))}</strong><small>${escapeHTML(m.content||("📎 "+(m.media_type||"message")))}</small><small>${escapeHTML(timeAgo(m.created_at))}</small></div>${unread?`<span class="chat-unread">${unread}</span>`:""}</div>`}).join(''):'<div class="chat-empty">No chats yet. Choose a person below to start.</div>';
+ if(peopleBox){const people=allProfilesForChat.filter(p=>p.id!==currentUser.id&&!isBlocked(p.id)&&(!search||chatPersonName(p,p.id).toLowerCase().includes(search)||(p.username||"").toLowerCase().includes(search))).slice(0,60);peopleBox.innerHTML=people.length?people.map(p=>`<div class="chat-person" data-open-chat="${escapeHTML(p.id)}">${avatarHTML(p)}<div class="person-info"><strong>${escapeHTML(chatPersonName(p,p.id))}</strong><small>@${escapeHTML(p.username||"user")}</small></div><span>Message</span></div>`).join(''):'<div class="muted">No matching people found.</div>'}
+}
+async function openChat(userId){
+ if(!userId||userId===currentUser.id||isBlocked(userId))return;
+ activeChatUser=userId;
+ const p=chatProfile(userId);
+ $("chatHeader").innerHTML=`${avatarHTML(p)}<div class="person-info"><strong>${escapeHTML(chatPersonName(p,userId))}</strong><small>@${escapeHTML(p?.username||"user")}</small></div><button type="button" class="secondary" id="chatBackBtn">Chats</button>`;
+ $("chatInput").disabled=false;$("chatSendBtn").disabled=false;$("chatInput").focus();
+ await loadChatMessages();
+}
+async function loadChatMessages(){
+ if(!activeChatUser)return;
+ const other=activeChatUser,box=$("chatMessages");
+ const filter=`and(sender_id.eq.${currentUser.id},receiver_id.eq.${other}),and(sender_id.eq.${other},receiver_id.eq.${currentUser.id})`;
+ const {data,error}=await db.from("messages").select("id,sender_id,receiver_id,content,media_url,media_type,is_read,created_at").or(filter).order("created_at",{ascending:true}).limit(500);
+ if(error){box.innerHTML=`<div class="message">Could not load messages: ${escapeHTML(error.message)}</div>`;return}
+ const rows=data||[];
+ box.innerHTML=rows.length?rows.map(m=>`<div class="chat-bubble ${m.sender_id===currentUser.id?"mine":""}">${escapeHTML(m.content|| (m.media_url?"Attachment":""))}<span class="chat-time">${escapeHTML(chatTime(m.created_at))}${m.sender_id===currentUser.id?(m.is_read?" · Seen":" · Sent"):""}</span></div>`).join(''):'<div class="chat-empty">No messages yet. Say hello.</div>';
+ box.scrollTop=box.scrollHeight;
+ const unreadIds=rows.filter(m=>m.receiver_id===currentUser.id&&!m.is_read).map(m=>m.id);
+ if(unreadIds.length){const {error:updateError}=await db.from("messages").update({is_read:true}).in("id",unreadIds);if(updateError)$("chatStatus").textContent="Could not update Seen status: "+updateError.message;else{await loadChatList();}}
+}
+async function sendChatMessage(event){
+ event?.preventDefault();if(!activeChatUser)return;
+ const input=$("chatInput"),content=input.value.trim();if(!content)return;
+ if(isBlocked(activeChatUser)){alert("You cannot message a blocked user.");return}
+ const button=$("chatSendBtn");button.disabled=true;$("chatStatus").textContent="Sending...";
+ try{
+  const {error}=await db.from("messages").insert({sender_id:currentUser.id,receiver_id:activeChatUser,content,media_type:"text"});
+  if(error)throw error;
+  input.value="";$("chatStatus").textContent="";
+  await loadChatMessages();await loadChatList();
+ }catch(error){$("chatStatus").textContent="Could not send message: "+error.message}
+ finally{button.disabled=false;input.focus()}
+}
+async function initChat(){
+ const {data,error}=await db.from("profiles").select("id,username,display_name,avatar_path,is_private").neq("id",currentUser.id).limit(300);
+ if(error){$("chatList").innerHTML=`<div class="message">Could not load people: ${escapeHTML(error.message)}</div>`;return}
+ allProfilesForChat=(data||[]).filter(p=>!isBlocked(p.id));
+ await loadChatList();
+}
+$("chatForm").addEventListener("submit",sendChatMessage);
+$("chatSearch").addEventListener("input",()=>loadChatList());
+document.addEventListener("click",e=>{
+ const open=e.target.closest("[data-open-chat]");if(open){openChat(open.dataset.openChat);return}
+ if(e.target.id==="chatBackBtn"){activeChatUser=null;$("chatHeader").innerHTML='<div class="chat-empty">Select a person to start chatting.</div>';$("chatMessages").innerHTML='<div class="chat-empty">Select a conversation.</div>';$("chatInput").disabled=true;$("chatSendBtn").disabled=true}
+});
+
+
 /* NAVIGATION */
 function showView(view){
- ["home","explore","reels","camera","help","activity","profile"].forEach(name=>{
+ ["home","explore","reels","camera","help","messages","activity","profile"].forEach(name=>{
   $(name+"View").classList.toggle("hidden",name!==view);
  });
  document.querySelectorAll("nav button").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
@@ -1072,6 +1207,7 @@ function showView(view){
    $("cameraStatus").textContent="Tap Start Camera to begin.";
    $("startCameraBtn").disabled=false;
   }
+ if(view==="messages")initChat().catch(error=>{$("chatList").innerHTML=`<div class="message">Chat error: ${escapeHTML(error.message)}</div>`});
  if(view==="activity")loadNotifications();
  if(view==="help")loadHelpPosts().catch(e=>{$("helpFeed").innerHTML=`<div class="message">Could not load Help Circle: ${escapeHTML(e.message)}</div>`});
  if(view==="reels"){
@@ -1202,6 +1338,7 @@ async function startApp(){
    .on("postgres_changes",{event:"*",schema:"public",table:"comments"},()=>loadPosts())
    .on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:`user_id=eq.${currentUser.id}`},()=>loadNotifications())
    .on("postgres_changes",{event:"*",schema:"public",table:"follows"},()=>{loadSocialData();loadFollowRequests()})
+   .on("postgres_changes",{event:"*",schema:"public",table:"messages"},()=>{if(!chatRealtimeBusy){chatRealtimeBusy=true;loadChatList().then(()=>activeChatUser?loadChatMessages():null).finally(()=>chatRealtimeBusy=false)}})
    .on("postgres_changes",{event:"*",schema:"public",table:"user_blocks"},()=>loadSocialData())
    .on("postgres_changes",{event:"*",schema:"public",table:"profiles"},()=>{ensureProfile().then(loadSocialData)})
    .on("postgres_changes",{event:"*",schema:"public",table:"reels"},()=>loadReels())
