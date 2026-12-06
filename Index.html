@@ -120,25 +120,29 @@ h3{margin-bottom:13px}
 .help-response-form{display:flex;gap:7px;margin-top:10px}
 .help-response-form input{min-width:0;flex:1;padding:10px;border:1px solid #ddd;border-radius:20px}
 .help-response-form button{padding:9px 12px}
+.help-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
-/* PRIVATE MESSAGES */
-.messages-toolbar{display:flex;gap:8px;margin:12px 0}
-.messages-toolbar input{flex:1;min-width:0;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:14px}
-.message-user{display:flex;align-items:center;gap:11px;background:white;padding:13px;border-radius:15px;margin-bottom:10px;box-shadow:0 3px 12px #2221}
-.message-user .person-info{flex:1;min-width:0}
-.message-user button{padding:9px 13px;font-size:12px}
-.chat-header{display:flex;align-items:center;gap:10px;background:white;padding:12px;border-radius:15px;margin-bottom:12px}
-.chat-header .person-info{flex:1}
-.chat-window{background:white;border-radius:15px;padding:12px;min-height:260px;max-height:52vh;overflow-y:auto;margin-bottom:12px}
-.chat-bubble{max-width:82%;padding:10px 13px;border-radius:15px;margin:8px 0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
-.chat-bubble.mine{margin-left:auto;background:#e9e4ff;color:#30245f;border-bottom-right-radius:4px}
-.chat-bubble.theirs{margin-right:auto;background:#f0f1f7;color:#292943;border-bottom-left-radius:4px}
-.chat-time{font-size:10px;color:#888;margin-top:5px;text-align:right}
-.chat-compose{display:flex;gap:8px}
-.chat-compose textarea{flex:1;min-width:0;min-height:44px;max-height:110px;resize:vertical;border:1px solid #ddd;border-radius:13px;padding:12px;font:14px Arial}
-.chat-compose button{align-self:flex-end}
-.message-error{background:#fff0f0;color:#a22;padding:12px;border-radius:12px;font-size:13px;margin-bottom:12px}
-@media(max-width:380px){nav button{font-size:9px;min-width:39px;padding:4px 2px}.reel-card{height:65vh;min-height:380px}.message-user button{padding:8px}}
+/* VOICE AND VIDEO CALLS */
+.call-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.call-actions button{padding:8px 9px;font-size:11px}
+.call-overlay{position:fixed;inset:0;background:#101126ed;z-index:100;display:flex;align-items:center;justify-content:center;padding:15px}
+.call-box{background:white;width:100%;max-width:430px;border-radius:20px;padding:20px;text-align:center}
+.call-box h2{color:#302d62;margin:8px 0}
+.call-status{color:#777;font-size:13px;margin:10px 0 18px}
+.call-videos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.call-videos video{width:100%;height:180px;object-fit:cover;background:#111;border-radius:12px}
+.call-buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}
+.call-buttons button{min-width:82px}
+.call-end{background:#d92d55}
+.call-accept{background:#198754}
+.call-muted{background:#777}
+.call-name{font-size:19px;font-weight:bold}
+@media(max-width:380px){
+ nav button{font-size:9px;min-width:39px;padding:4px 2px}
+ .reel-card{height:65vh;min-height:380px}
+ .person-card{gap:7px}
+ .call-actions button{padding:7px 8px;font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -217,7 +221,8 @@ h3{margin-bottom:13px}
     </select>
     <label>Category</label>
     <select id="helpCategory">
-      <option>Jobs</option><option>Education</option><option>Skills</option><option>Local Help</option><option>Other</option>
+      <option>Jobs</option><option>Education</option><option>Skills</option>
+      <option>Local Help</option><option>Other</option>
     </select>
     <label>Title</label>
     <input id="helpTitle" maxlength="100" placeholder="What help do you need or offer?">
@@ -251,8 +256,12 @@ h3{margin-bottom:13px}
       <div class="name" id="profileTitle">V WORLD User</div>
       <div class="muted" id="profileUsername"></div>
       <div class="social-stats">
-        <button class="stat-button" onclick="showPeopleList('followers',currentUser.id)"><strong id="followerCount">0</strong><span>Followers</span></button>
-        <button class="stat-button" onclick="showPeopleList('following',currentUser.id)"><strong id="followingCount">0</strong><span>Following</span></button>
+        <button class="stat-button" onclick="showPeopleList('followers',currentUser.id)">
+          <strong id="followerCount">0</strong><span>Followers</span>
+        </button>
+        <button class="stat-button" onclick="showPeopleList('following',currentUser.id)">
+          <strong id="followingCount">0</strong><span>Following</span>
+        </button>
       </div>
     </div>
     <label>Display Name</label>
@@ -268,34 +277,28 @@ h3{margin-bottom:13px}
   <div id="myPosts"></div>
 </section>
 
-<section id="messagesView" class="hidden">
-  <div class="welcome">Messages 💬 <span id="messageUnreadBadge"></span></div>
-  <div class="sub">Find people and start a private conversation.</div>
-  <div id="messagesError"></div>
-  <div id="messagesListPanel">
-    <div class="messages-toolbar">
-      <input id="messageSearch" placeholder="Search people..." autocomplete="off">
-      <button onclick="loadMessagesPage()">↻</button>
+<!-- CALL WINDOW -->
+<div id="callOverlay" class="call-overlay hidden">
+  <div class="call-box">
+    <div id="callAvatar" style="font-size:42px">📞</div>
+    <div class="call-name" id="callName">V WORLD User</div>
+    <h2 id="callTypeTitle">Voice Call</h2>
+    <div class="call-status" id="callStatus">Connecting...</div>
+    <div class="call-videos" id="callVideos">
+      <video id="localCallVideo" autoplay muted playsinline></video>
+      <video id="remoteCallVideo" autoplay playsinline></video>
     </div>
-    <h3>People on V WORLD</h3>
-    <div id="messageUsersList"><div class="message">Loading users...</div></div>
-  </div>
-  <div id="privateChatPanel" class="hidden">
-    <div class="chat-header">
-      <button class="secondary" id="chatBackBtn">←</button>
-      <div id="chatUserAvatar"></div>
-      <div class="person-info">
-        <div class="name" id="chatUserName">User</div>
-        <div class="muted" id="chatUserStatus">Private chat</div>
-      </div>
+    <div class="call-buttons" id="incomingCallButtons">
+      <button class="call-accept" id="acceptCallBtn">Accept</button>
+      <button class="call-end" id="rejectCallBtn">Reject</button>
     </div>
-    <div id="chatWindow" class="chat-window"><div class="message">Loading messages...</div></div>
-    <form id="chatForm" class="chat-compose">
-      <textarea id="chatMessageInput" maxlength="2000" placeholder="Write a message..." required></textarea>
-      <button id="chatSendBtn" type="submit">Send</button>
-    </form>
+    <div class="call-buttons hidden" id="activeCallButtons">
+      <button class="call-muted" id="muteCallBtn">🎙 Mute</button>
+      <button class="call-muted" id="cameraCallBtn">📷 Camera Off</button>
+      <button class="call-end" id="endCallBtn">End Call</button>
+    </div>
   </div>
-</section>
+</div>
 
 <footer></footer>
 </main>
@@ -308,17 +311,15 @@ h3{margin-bottom:13px}
   <button data-view="create"><span>＋</span>Create</button>
   <button data-view="activity"><span>🔔</span>Activity</button>
   <button data-view="profile"><span>👤</span>Profile</button>
-  <button data-view="messages"><span>💬</span>Messages</button>
 </nav>
 
 <script>
-  const SUPABASE_URL="https://jelejfcgevnltktbxqos.supabase.co";
+const SUPABASE_URL="https://jelejfcgevnltktbxqos.supabase.co";
 const SUPABASE_KEY="sb_publishable_KqxC_VQQ7wZ6sRKBFlGE7g_QJfdVbU6";
 const BUCKET="v-world-media";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,myProfile=null,allPosts=[],allNotifications=[],socialProfiles=[],allFollows=[],peopleListMode=null,allReels=[],reelObserver=null,allHelpPosts=[];
-let allMessageProfiles=[],messageRows=[],activeChatUser=null,privateChatMessages=[];
 const $=id=>document.getElementById(id);
 
 function escapeHTML(value){
@@ -387,9 +388,19 @@ function followButtonHTML(userId){
 function personCardHTML(profile){
  if(!profile)return "";
  return `<div class="person-card">${avatarHTML(profile)}
- <div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div>
- <div class="muted">@${escapeHTML(profile.username||"user")}</div>
- <div class="muted">${getFollowerCount(profile.id)} followers</div></div>${followButtonHTML(profile.id)}</div>`;
+ <div class="person-info">
+  <div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div>
+  <div class="muted">@${escapeHTML(profile.username||"user")}</div>
+  <div class="muted">${getFollowerCount(profile.id)} followers</div>
+ </div>
+ <div>
+  ${followButtonHTML(profile.id)}
+  <div class="call-actions">
+   <button data-start-call="${escapeHTML(profile.id)}" data-call-type="voice">📞 Voice</button>
+   <button data-start-call="${escapeHTML(profile.id)}" data-call-type="video">🎥 Video</button>
+  </div>
+ </div>
+ </div>`;
 }
 function renderSocial(){
  const term=$("searchInput").value.trim().toLowerCase();
@@ -428,12 +439,6 @@ function renderPeopleList(){
  const people=ids.map(id=>id===currentUser.id?myProfile:socialProfiles.find(p=>p.id===id)).filter(Boolean);
  $("peopleListHeading").textContent=type==="followers"?"Followers":"Following";
  $("peopleListResults").innerHTML=people.length?people.map(personCardHTML).join(""):`<div class="message">No ${type} yet.</div>`;
-}
-function closePeopleList(){
- peopleListMode=null;
- $("peopleListPanel").classList.add("hidden");
- $("exploreMain").classList.remove("hidden");
- renderSocial();
 }
 
 /* POSTS */
@@ -499,8 +504,7 @@ function filterPosts(){
  const filtered=allPosts.filter(p=>(p.content||"").toLowerCase().includes(term)||(p.profile?.display_name||"").toLowerCase().includes(term));
  $("exploreFeed").innerHTML=filtered.map(postHTML).join("")||'<div class="message">No matching posts found.</div>';
 }
-
-/* NOTIFICATIONS */
+  /* NOTIFICATIONS */
 async function loadNotifications(){
  const {data,error}=await db.from("notifications").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
  if(error){console.error(error);$("notificationsList").innerHTML=`<div class="message">Could not load notifications: ${escapeHTML(error.message)}</div>`;return}
@@ -555,7 +559,7 @@ async function addPost(){
   const result=await db.from("posts").insert({user_id:currentUser.id,content:content||null,media_path:mediaPath,media_type:mediaType});
   if(result.error){if(mediaPath)await db.storage.from(BUCKET).remove([mediaPath]);throw result.error}
   $("postText").value="";$("mediaInput").value="";$("fileName").textContent="";
-  alert("Your post was shared successfully! 🎉");await loadPosts();
+  alert("Your post was shared successfully!");await loadPosts();
  }catch(error){alert("Could not share post: "+error.message)}
  finally{$("shareBtn").disabled=false;$("shareBtn").textContent="Share Post"}
 }
@@ -598,7 +602,7 @@ async function saveProfile(){
   const {data,error}=await db.from("profiles").update({display_name:displayName,bio,avatar_path:avatarPath,updated_at:new Date().toISOString()}).eq("id",currentUser.id).select().single();
   if(error)throw error;
   myProfile=data;$("profileMessage").textContent="Profile updated successfully!";
-  renderAll();await loadSocialData();await loadMessagesPage();
+  renderAll();await loadSocialData();
  }catch(error){$("profileMessage").textContent="Error: "+error.message}
 }
 
@@ -683,7 +687,7 @@ async function uploadReel(){
   const result=await db.from("reels").insert({user_id:currentUser.id,video_path:videoPath,caption});
   if(result.error){await db.storage.from(BUCKET).remove([videoPath]);throw result.error}
   $("reelInput").value="";$("reelCaption").value="";$("reelFileName").textContent="";
-  alert("Your Reel was uploaded successfully! 🎉");
+  alert("Your Reel was uploaded successfully!");
   await loadReels();showView("reels");window.scrollTo({top:0,behavior:"smooth"});
  }catch(error){alert("Could not upload Reel: "+error.message)}
  finally{btn.disabled=false;btn.textContent="Upload Reel"}
@@ -795,168 +799,384 @@ async function deleteHelpPost(postId){
  if(error)throw error;await loadHelpPosts();
 }
 
-/* PRIVATE MESSAGES */
-async function loadMessagesPage(){
- if(!currentUser)return;
- $("messagesError").innerHTML="";
- $("messageUsersList").innerHTML='<div class="message">Loading V WORLD users...</div>';
- try{
-  const [profilesResult,messagesResult]=await Promise.all([
-   db.from("profiles").select("id,username,display_name,bio,avatar_path,created_at").neq("id",currentUser.id).order("created_at",{ascending:false}).limit(1000),
-   db.from("messages").select("*").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(2000)
-  ]);
-  if(profilesResult.error)throw profilesResult.error;
-  if(messagesResult.error)throw messagesResult.error;
-  allMessageProfiles=profilesResult.data||[];
-  messageRows=messagesResult.data||[];
-  renderMessageUsers();
-  updateMessageUnread();
- }catch(error){
-  $("messageUsersList").innerHTML=`<div class="message-error">Could not load Messages: ${escapeHTML(error.message)}<br><br>Check the messages table permissions (RLS) in Supabase.</div>`;
-  $("messagesError").innerHTML="";
+/* VOICE AND VIDEO CALLS */
+let activeCall=null;
+let incomingCall=null;
+let callPeer=null;
+let callLocalStream=null;
+let callRemoteStream=null;
+let callChannel=null;
+let callCandidateSeen=new Set();
+let callLocalIceQueue=[];
+let callRemoteDescriptionReady=false;
+let callCandidateWriteQueue=Promise.resolve();
+let callRingTimeout=null;
+
+const callRTCConfig={
+ iceServers:[
+  {urls:"stun:stun.l.google.com:19302"},
+  {urls:"stun:stun1.l.google.com:19302"}
+ ]
+};
+
+function showCallWindow(name,type,status){
+ $("callOverlay").classList.remove("hidden");
+ $("callName").textContent=name||"V WORLD User";
+ $("callTypeTitle").textContent=type==="video"?"Video Call":"Voice Call";
+ $("callStatus").textContent=status||"";
+ $("callVideos").classList.toggle("hidden",type!=="video");
+}
+function setCallStatus(message){$("callStatus").textContent=message}
+function hideCallWindow(){
+ $("callOverlay").classList.add("hidden");
+ $("localCallVideo").srcObject=null;
+ $("remoteCallVideo").srcObject=null;
+}
+
+async function getCallMedia(type){
+ if(!navigator.mediaDevices?.getUserMedia){
+  throw new Error("Camera/microphone access requires HTTPS or localhost.");
  }
-}
-function updateMessageUnread(){
- const unread=messageRows.filter(m=>m.receiver_id===currentUser.id&&m.is_read===false).length;
- $("messageUnreadBadge").innerHTML=unread?`<span class="count-badge">${unread}</span>`:"";
-}
-function renderMessageUsers(){
- const term=($("messageSearch").value||"").trim().toLowerCase();
- const conversations={};
- messageRows.forEach(m=>{
-  const partner=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;
-  if(!partner)return;
-  if(!conversations[partner])conversations[partner]={latest:m,unread:0};
-  if(m.receiver_id===currentUser.id&&m.is_read===false)conversations[partner].unread++;
+ return navigator.mediaDevices.getUserMedia({
+  audio:true,
+  video:type==="video"
  });
- const people=allMessageProfiles.filter(p=>(p.display_name||"").toLowerCase().includes(term)||(p.username||"").toLowerCase().includes(term));
- if(!people.length){
-  $("messageUsersList").innerHTML='<div class="message">No other V WORLD users found.</div>';
+}
+
+function createCallPeer(){
+ callPeer=new RTCPeerConnection(callRTCConfig);
+ callRemoteStream=new MediaStream();
+ $("remoteCallVideo").srcObject=callRemoteStream;
+
+ if(callLocalStream){
+  callLocalStream.getTracks().forEach(track=>callPeer.addTrack(track,callLocalStream));
+ }
+
+ callPeer.ontrack=event=>{
+  const tracks=event.streams[0]?.getTracks()||[event.track];
+  tracks.forEach(track=>{
+   if(!callRemoteStream.getTracks().some(t=>t.id===track.id)){
+    callRemoteStream.addTrack(track);
+   }
+  });
+ };
+
+ callPeer.onicecandidate=event=>{
+  if(!event.candidate)return;
+  const candidate=event.candidate.toJSON();
+  if(activeCall?.id){
+   queueCallCandidate(candidate).catch(error=>console.warn("ICE write failed:",error));
+  }else{
+   callLocalIceQueue.push(candidate);
+  }
+ };
+
+ callPeer.onconnectionstatechange=()=>{
+  if(!callPeer)return;
+  const state=callPeer.connectionState;
+  if(state==="connected")setCallStatus("Call connected");
+  if(state==="disconnected")setCallStatus("Connection interrupted...");
+  if(state==="failed")setCallStatus("Connection failed. A TURN server may be required.");
+ };
+}
+
+async function queueCallCandidate(candidate){
+ if(!activeCall?.id)return;
+ const callId=activeCall.id;
+ const item={from:currentUser.id,candidate};
+
+ callCandidateWriteQueue=callCandidateWriteQueue.then(async()=>{
+  const {data,error}=await db.from("call_signals")
+   .select("ice_candidates").eq("id",callId).single();
+  if(error)throw error;
+
+  const list=data.ice_candidates||[];
+  const key=JSON.stringify(item);
+  if(list.some(x=>JSON.stringify(x)===key))return;
+
+  const {error:updateError}=await db.from("call_signals")
+   .update({ice_candidates:[...list,item],updated_at:new Date().toISOString()})
+   .eq("id",callId);
+  if(updateError)throw updateError;
+ });
+ return callCandidateWriteQueue;
+}
+
+async function flushLocalCallCandidates(){
+ const pending=[...callLocalIceQueue];
+ callLocalIceQueue=[];
+ for(const candidate of pending)await queueCallCandidate(candidate);
+}
+
+async function processCallCandidates(row){
+ if(!callPeer||!callRemoteDescriptionReady)return;
+ const candidates=row.ice_candidates||[];
+ for(const item of candidates){
+  if(!item?.candidate||item.from===currentUser.id)continue;
+  const key=JSON.stringify(item);
+  if(callCandidateSeen.has(key))continue;
+  callCandidateSeen.add(key);
+  try{
+   await callPeer.addIceCandidate(new RTCIceCandidate(item.candidate));
+  }catch(error){console.warn("ICE candidate error:",error)}
+ }
+}
+
+async function startVoiceVideoCall(userId,type){
+ if(!userId||userId===currentUser.id||activeCall||incomingCall)return;
+ const profile=socialProfiles.find(p=>p.id===userId);
+ const name=profile?.display_name||"V WORLD User";
+
+ try{
+  showCallWindow(name,type,"Requesting microphone/camera permission...");
+  $("incomingCallButtons").classList.add("hidden");
+  $("activeCallButtons").classList.remove("hidden");
+
+  callLocalStream=await getCallMedia(type);
+  $("localCallVideo").srcObject=callLocalStream;
+  createCallPeer();
+
+  setCallStatus("Calling...");
+  const offer=await callPeer.createOffer();
+  await callPeer.setLocalDescription(offer);
+
+  const {data,error}=await db.from("call_signals").insert({
+   caller_id:currentUser.id,
+   receiver_id:userId,
+   call_type:type,
+   status:"ringing",
+   offer:callPeer.localDescription.toJSON()
+  }).select().single();
+
+  if(error)throw error;
+  activeCall=data;
+  await flushLocalCallCandidates();
+  setCallStatus("Ringing... Waiting for answer.");
+
+  callRingTimeout=setTimeout(async()=>{
+   if(activeCall?.id===data.id&&activeCall.status==="ringing"){
+    await finishCall("missed");
+   }
+  },45000);
+
+ }catch(error){
+  alert("Could not start call: "+error.message);
+  await cleanupCall();
+ }
+}
+
+async function acceptIncomingCall(){
+ if(!incomingCall)return;
+ const row=incomingCall;
+ const profile=socialProfiles.find(p=>p.id===row.caller_id);
+ const name=profile?.display_name||"V WORLD User";
+
+ try{
+  $("incomingCallButtons").classList.add("hidden");
+  $("activeCallButtons").classList.remove("hidden");
+  setCallStatus("Requesting microphone/camera permission...");
+
+  callLocalStream=await getCallMedia(row.call_type);
+  $("localCallVideo").srcObject=callLocalStream;
+  activeCall=row;
+  createCallPeer();
+
+  await callPeer.setRemoteDescription(new RTCSessionDescription(row.offer));
+  callRemoteDescriptionReady=true;
+
+  const answer=await callPeer.createAnswer();
+  await callPeer.setLocalDescription(answer);
+
+  const {error}=await db.from("call_signals").update({
+   answer:callPeer.localDescription.toJSON(),
+   status:"accepted",
+   updated_at:new Date().toISOString()
+  }).eq("id",row.id);
+
+  if(error)throw error;
+  incomingCall=null;
+  await flushLocalCallCandidates();
+  await processCallCandidates(row);
+  setCallStatus("Call accepted. Connecting...");
+
+ }catch(error){
+  alert("Could not accept call: "+error.message);
+  await finishCall("ended");
+ }
+}
+
+async function rejectIncomingCall(){
+ if(!incomingCall)return;
+ const id=incomingCall.id;
+ incomingCall=null;
+ const {error}=await db.from("call_signals").update({
+  status:"rejected",updated_at:new Date().toISOString()
+ }).eq("id",id);
+ if(error)console.warn("Reject call update failed:",error);
+ await cleanupCall();
+}
+
+async function finishCall(status="ended"){
+ const call=activeCall||incomingCall;
+ if(call?.id){
+  const {error}=await db.from("call_signals").update({
+   status,updated_at:new Date().toISOString()
+  }).eq("id",call.id);
+  if(error)console.warn("End call update failed:",error);
+ }
+ await cleanupCall();
+}
+
+async function cleanupCall(){
+ if(callRingTimeout){clearTimeout(callRingTimeout);callRingTimeout=null}
+ if(callLocalStream)callLocalStream.getTracks().forEach(track=>track.stop());
+ if(callPeer){
+  callPeer.ontrack=null;
+  callPeer.onicecandidate=null;
+  callPeer.close();
+ }
+ callPeer=null;
+ callLocalStream=null;
+ callRemoteStream=null;
+ activeCall=null;
+ incomingCall=null;
+ callCandidateSeen.clear();
+ callLocalIceQueue=[];
+ callRemoteDescriptionReady=false;
+ callCandidateWriteQueue=Promise.resolve();
+ $("incomingCallButtons").classList.remove("hidden");
+ $("activeCallButtons").classList.add("hidden");
+ $("muteCallBtn").textContent="🎙 Mute";
+ $("cameraCallBtn").textContent="📷 Camera Off";
+ hideCallWindow();
+}
+
+async function handleCallSignal(row,eventType){
+ if(!row||!currentUser)return;
+
+ if(eventType==="INSERT"&&row.receiver_id===currentUser.id&&row.status==="ringing"&&!activeCall&&!incomingCall){
+  incomingCall=row;
+  const profile=socialProfiles.find(p=>p.id===row.caller_id);
+  const name=profile?.display_name||"V WORLD User";
+  showCallWindow(name,row.call_type,"Incoming call...");
+  $("incomingCallButtons").classList.remove("hidden");
+  $("activeCallButtons").classList.add("hidden");
   return;
  }
- $("messageUsersList").innerHTML=people.map(p=>{
-  const conversation=conversations[p.id],last=conversation?.latest;
-  const preview=last?(last.sender_id===currentUser.id?"You: ":"")+last.content:"Start a new conversation";
-  return `<div class="message-user">
-   ${avatarHTML(p)}
-   <div class="person-info">
-    <div class="name">${escapeHTML(p.display_name||"V WORLD User")}</div>
-    <div class="muted">@${escapeHTML(p.username||"user")}</div>
-    <div class="muted">${escapeHTML(preview||"Message")}</div>
-   </div>
-   ${conversation?.unread?`<span class="count-badge">${conversation.unread}</span>`:""}
-   <button data-open-chat="${escapeHTML(p.id)}">Message</button>
-  </div>`;
- }).join("");
-}
-async function openPrivateChat(userId){
- const person=allMessageProfiles.find(p=>p.id===userId);
- if(!person)return;
- activeChatUser=person;
- $("messagesListPanel").classList.add("hidden");
- $("privateChatPanel").classList.remove("hidden");
- $("chatUserAvatar").innerHTML=avatarHTML(person);
- $("chatUserName").textContent=person.display_name||"V WORLD User";
- $("chatUserStatus").textContent="@"+(person.username||"user");
- $("chatWindow").innerHTML='<div class="message">Loading conversation...</div>';
- await loadPrivateChat();
- $("chatMessageInput").focus();
-}
-async function loadPrivateChat(){
- if(!activeChatUser||!currentUser)return;
- const partnerId=activeChatUser.id;
- const {data,error}=await db.from("messages").select("*")
-  .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${currentUser.id})`)
-  .order("created_at",{ascending:true}).limit(1000);
- if(error){
-  $("chatWindow").innerHTML=`<div class="message-error">Could not load chat: ${escapeHTML(error.message)}</div>`;
-  return;
- }
- privateChatMessages=data||[];
- renderPrivateChat();
- const unreadIds=privateChatMessages.filter(m=>m.receiver_id===currentUser.id&&m.sender_id===partnerId&&m.is_read===false).map(m=>m.id);
- if(unreadIds.length){
-  const {error:updateError}=await db.from("messages").update({is_read:true}).in("id",unreadIds);
-  if(updateError)console.error("Could not mark messages read:",updateError);
-  else{
-   messageRows=messageRows.map(m=>unreadIds.includes(m.id)?{...m,is_read:true}:m);
-   updateMessageUnread();
+
+ if(!activeCall||row.id!==activeCall.id)return;
+ activeCall=row;
+
+ if(row.status==="accepted"&&row.answer&&callPeer&&!callPeer.remoteDescription){
+  try{
+   await callPeer.setRemoteDescription(new RTCSessionDescription(row.answer));
+   callRemoteDescriptionReady=true;
+   await processCallCandidates(row);
+   setCallStatus("Connecting...");
+  }catch(error){
+   console.error("Call answer error:",error);
+   setCallStatus("Could not establish call connection.");
   }
  }
-}
-function renderPrivateChat(){
- const html=privateChatMessages.map(m=>{
-  const mine=m.sender_id===currentUser.id;
-  return `<div class="chat-bubble ${mine?"mine":"theirs"}">${escapeHTML(m.content||"")}
-   <div class="chat-time">${timeAgo(m.created_at)}${mine?"":""}</div>
-  </div>`;
- }).join("");
- $("chatWindow").innerHTML=html||'<div class="message">No messages yet. Say hello!</div>';
- $("chatWindow").scrollTop=$("chatWindow").scrollHeight;
-}
-async function sendPrivateMessage(){
- if(!activeChatUser)return;
- const input=$("chatMessageInput"),content=input.value.trim();
- if(!content)return;
- const btn=$("chatSendBtn");btn.disabled=true;btn.textContent="Sending...";
- try{
-  const {data,error}=await db.from("messages").insert({
-   sender_id:currentUser.id,
-   receiver_id:activeChatUser.id,
-   content:content,
-   is_read:false
-  }).select().single();
-  if(error)throw error;
-  input.value="";
-  if(data)privateChatMessages.push(data);
-  renderPrivateChat();
-  await loadMessagesPage();
- }catch(error){
-  alert("Message could not be sent: "+error.message);
- }finally{
-  btn.disabled=false;btn.textContent="Send";
+
+ if(callRemoteDescriptionReady)await processCallCandidates(row);
+
+ if(["rejected","ended","missed"].includes(row.status)){
+  setCallStatus("Call "+row.status);
+  setTimeout(()=>cleanupCall(),1200);
  }
 }
-function closePrivateChat(){
- activeChatUser=null;
- privateChatMessages=[];
- $("privateChatPanel").classList.add("hidden");
- $("messagesListPanel").classList.remove("hidden");
- loadMessagesPage();
+
+function subscribeToCalls(){
+ if(callChannel)db.removeChannel(callChannel);
+
+ callChannel=db.channel("v-world-calls-"+currentUser.id)
+  .on("postgres_changes",{
+   event:"*",
+   schema:"public",
+   table:"call_signals",
+   filter:`receiver_id=eq.${currentUser.id}`
+  },payload=>{
+   handleCallSignal(payload.new,payload.eventType);
+  })
+  .on("postgres_changes",{
+   event:"UPDATE",
+   schema:"public",
+   table:"call_signals",
+   filter:`caller_id=eq.${currentUser.id}`
+  },payload=>{
+   handleCallSignal(payload.new,"UPDATE");
+  })
+  .subscribe(status=>{
+   if(status==="CHANNEL_ERROR")console.error("Call realtime subscription error");
+  });
 }
-$("chatBackBtn").addEventListener("click",closePrivateChat);
-$("messageSearch").addEventListener("input",renderMessageUsers);
-$("chatForm").addEventListener("submit",e=>{
- e.preventDefault();
- sendPrivateMessage();
+
+/* CALL BUTTONS */
+document.addEventListener("click",async e=>{
+ const startButton=e.target.closest("[data-start-call]");
+ if(!startButton)return;
+ startButton.disabled=true;
+ try{
+  await startVoiceVideoCall(startButton.dataset.startCall,startButton.dataset.callType);
+ }catch(error){
+  alert("Call error: "+error.message);
+ }finally{
+  startButton.disabled=false;
+ }
+});
+
+$("acceptCallBtn").addEventListener("click",acceptIncomingCall);
+$("rejectCallBtn").addEventListener("click",rejectIncomingCall);
+$("endCallBtn").addEventListener("click",()=>finishCall("ended"));
+
+$("muteCallBtn").addEventListener("click",()=>{
+ if(!callLocalStream)return;
+ const track=callLocalStream.getAudioTracks()[0];
+ if(!track)return;
+ track.enabled=!track.enabled;
+ $("muteCallBtn").textContent=track.enabled?"🎙 Mute":"🔇 Unmute";
+});
+
+$("cameraCallBtn").addEventListener("click",()=>{
+ if(!callLocalStream)return;
+ const track=callLocalStream.getVideoTracks()[0];
+ if(!track)return;
+ track.enabled=!track.enabled;
+ $("cameraCallBtn").textContent=track.enabled?"📷 Camera Off":"📷 Camera On";
 });
 
 /* NAVIGATION */
+function closePeopleList(){
+ peopleListMode=null;
+ $("peopleListPanel").classList.add("hidden");
+ $("exploreMain").classList.remove("hidden");
+ renderSocial();
+}
 function showView(view){
- ["home","explore","reels","help","activity","profile","messages"].forEach(name=>{
+ ["home","explore","reels","help","activity","profile"].forEach(name=>{
   $(name+"View").classList.toggle("hidden",name!==view);
  });
  document.querySelectorAll("nav button").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
  if(view==="profile")renderAll();
  if(view==="activity")loadNotifications();
- if(view==="help")loadHelpPosts().catch(e=>{$("helpFeed").innerHTML=`<div class="message">Could not load Help Circle: ${escapeHTML(e.message)}</div>`});
- if(view==="messages")loadMessagesPage();
+ if(view==="help")loadHelpPosts().catch(e=>{
+  $("helpFeed").innerHTML=`<div class="message">Could not load Help Circle: ${escapeHTML(e.message)}</div>`;
+ });
  if(view==="reels"){
-  if(!allReels.length)loadReels().catch(e=>{$("reelsFeed").innerHTML=`<div class="message">Could not load Reels: ${escapeHTML(e.message)}</div>`});
+  if(!allReels.length)loadReels().catch(e=>{
+   $("reelsFeed").innerHTML=`<div class="message">Could not load Reels: ${escapeHTML(e.message)}</div>`;
+  });
   else setupReelAutoplay();
  }else document.querySelectorAll("[data-reel-video]").forEach(v=>v.pause());
 }
 document.querySelector("nav").addEventListener("click",e=>{
  const btn=e.target.closest("button[data-view]");if(!btn)return;
  const view=btn.dataset.view;
- if(view==="create"){showView("home");$("postText").focus();window.scrollTo({top:0,behavior:"smooth"})}
- else{
+ if(view==="create"){
+  showView("home");$("postText").focus();window.scrollTo({top:0,behavior:"smooth"});
+ }else{
   if(view==="explore")closePeopleList();
-  if(view==="messages"){
-   activeChatUser=null;
-   $("privateChatPanel").classList.add("hidden");
-   $("messagesListPanel").classList.remove("hidden");
-  }
   showView(view);window.scrollTo({top:0,behavior:"smooth"});
  }
 });
@@ -973,12 +1193,6 @@ $("reelInput").addEventListener("change",e=>{
 
 /* CLICK HANDLERS */
 document.addEventListener("click",async e=>{
- const openChat=e.target.closest("[data-open-chat]");
- if(openChat){
-  try{await openPrivateChat(openChat.dataset.openChat)}
-  catch(error){$("messagesError").innerHTML=`<div class="message-error">${escapeHTML(error.message)}</div>`}
-  return;
- }
  const followButton=e.target.closest("[data-follow-user]");
  if(followButton){
   const userId=followButton.dataset.followUser;followButton.disabled=true;
@@ -988,23 +1202,51 @@ document.addEventListener("click",async e=>{
  const soundButton=e.target.closest("[data-reel-sound]");
  if(soundButton){
   const video=document.querySelector(`[data-reel-video="${soundButton.dataset.reelSound}"]`);
-  if(video){video.muted=!video.muted;soundButton.textContent=video.muted?"🔇":"🔊";if(video.paused)video.play().catch(()=>{})}
+  if(video){
+   video.muted=!video.muted;
+   soundButton.textContent=video.muted?"🔇":"🔊";
+   if(video.paused)video.play().catch(()=>{});
+  }
   return;
  }
  const reelLike=e.target.closest("[data-reel-like]");
- if(reelLike){reelLike.disabled=true;try{await toggleReelLike(reelLike.dataset.reelLike)}catch(error){alert("Reel Like failed: "+error.message)}return}
+ if(reelLike){
+  reelLike.disabled=true;
+  try{await toggleReelLike(reelLike.dataset.reelLike)}
+  catch(error){alert("Reel Like failed: "+error.message)}
+  return;
+ }
  const reelShare=e.target.closest("[data-reel-share]");
  if(reelShare){await shareReel(reelShare.dataset.reelShare);return}
  const reelDelete=e.target.closest("[data-reel-delete]");
- if(reelDelete){try{await deleteReel(reelDelete.dataset.reelDelete)}catch(error){alert("Could not delete Reel: "+error.message)}return}
+ if(reelDelete){
+  try{await deleteReel(reelDelete.dataset.reelDelete)}
+  catch(error){alert("Could not delete Reel: "+error.message)}
+  return;
+ }
  const reelCommentFocus=e.target.closest("[data-reel-comment-focus]");
- if(reelCommentFocus){reelCommentFocus.closest(".reel-wrap")?.querySelector('input[name="comment"]')?.focus();return}
+ if(reelCommentFocus){
+  reelCommentFocus.closest(".reel-wrap")?.querySelector('input[name="comment"]')?.focus();
+  return;
+ }
  const notification=e.target.closest("[data-notification-id]");
- if(notification){const item=allNotifications.find(n=>n.id===notification.dataset.notificationId);if(item&&!item.is_read)await markNotificationRead(item.id);return}
+ if(notification){
+  const item=allNotifications.find(n=>n.id===notification.dataset.notificationId);
+  if(item&&!item.is_read)await markNotificationRead(item.id);
+  return;
+ }
  const helpClose=e.target.closest("[data-help-close]");
- if(helpClose){try{await closeHelpPost(helpClose.dataset.helpClose)}catch(error){alert(error.message)}return}
+ if(helpClose){
+  try{await closeHelpPost(helpClose.dataset.helpClose)}
+  catch(error){alert(error.message)}
+  return;
+ }
  const helpDelete=e.target.closest("[data-help-delete]");
- if(helpDelete){try{await deleteHelpPost(helpDelete.dataset.helpDelete)}catch(error){alert(error.message)}return}
+ if(helpDelete){
+  try{await deleteHelpPost(helpDelete.dataset.helpDelete)}
+  catch(error){alert(error.message)}
+  return;
+ }
  const button=e.target.closest("[data-action]");
  if(!button)return;
  const article=button.closest("[data-post]");if(!article)return;
@@ -1023,7 +1265,8 @@ document.addEventListener("submit",async e=>{
   const article=e.target.closest("[data-post]"),input=e.target.elements.comment,value=input.value.trim();
   if(!value)return;
   const submit=e.target.querySelector("button");submit.disabled=true;
-  try{await saveComment(article.dataset.post,value)}catch(error){alert("Comment failed: "+error.message)}
+  try{await saveComment(article.dataset.post,value)}
+  catch(error){alert("Comment failed: "+error.message)}
   finally{submit.disabled=false}
   return;
  }
@@ -1032,7 +1275,8 @@ document.addEventListener("submit",async e=>{
   const reelId=e.target.dataset.reelCommentForm,input=e.target.elements.comment,value=input.value.trim();
   if(!value)return;
   const submit=e.target.querySelector("button");submit.disabled=true;
-  try{await saveReelComment(reelId,value)}catch(error){alert("Reel comment failed: "+error.message)}
+  try{await saveReelComment(reelId,value)}
+  catch(error){alert("Reel comment failed: "+error.message)}
   finally{submit.disabled=false}
   return;
  }
@@ -1041,7 +1285,8 @@ document.addEventListener("submit",async e=>{
   const postId=e.target.dataset.helpResponse,input=e.target.elements.message,message=input.value.trim();
   if(!message)return;
   const submit=e.target.querySelector("button");submit.disabled=true;
-  try{await sendHelpResponse(postId,message)}catch(error){alert("Could not send response: "+error.message)}
+  try{await sendHelpResponse(postId,message)}
+  catch(error){alert("Could not send response: "+error.message)}
   finally{submit.disabled=false}
  }
 });
@@ -1058,11 +1303,11 @@ async function startApp(){
  try{
   if(!window.supabase)throw new Error("Supabase library did not load.");
   await ensureAccount();
+  subscribeToCalls();
   await loadSocialData();
   await loadPosts();
   await loadReels();
   await loadHelpPosts();
-  await loadMessagesPage().catch(error=>console.error("Messages load:",error));
 
   db.channel("v-world-live-feed")
    .on("postgres_changes",{event:"*",schema:"public",table:"posts"},()=>loadPosts())
@@ -1075,23 +1320,8 @@ async function startApp(){
    .on("postgres_changes",{event:"*",schema:"public",table:"reel_comments"},()=>loadReels())
    .on("postgres_changes",{event:"*",schema:"public",table:"help_posts"},()=>loadHelpPosts())
    .on("postgres_changes",{event:"*",schema:"public",table:"help_responses"},()=>loadHelpPosts())
-   .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{
-    const msg=payload.new;
-    if(msg&&(msg.sender_id===currentUser.id||msg.receiver_id===currentUser.id)){
-     if(activeChatUser&&(msg.sender_id===activeChatUser.id||msg.receiver_id===activeChatUser.id)){
-      loadPrivateChat();
-     }else{
-      loadMessagesPage();
-     }
-    }
-   })
-   .on("postgres_changes",{event:"UPDATE",schema:"public",table:"messages"},payload=>{
-    const msg=payload.new;
-    if(msg&&(msg.sender_id===currentUser.id||msg.receiver_id===currentUser.id)){
-     if(!activeChatUser)loadMessagesPage();
-    }
-   })
    .subscribe();
+
  }catch(error){
   $("connectionStatus").textContent="Connection problem";
   $("feed").innerHTML=`<div class="message">Could not connect to V WORLD.<br><br>${escapeHTML(error.message)}<br><br>Please check your internet and Supabase settings.</div>`;
