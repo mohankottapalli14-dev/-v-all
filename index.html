@@ -80,6 +80,48 @@ h3{margin-bottom:13px}
 .person-card button{padding:9px 13px;font-size:12px;white-space:nowrap}
 .people-list-title{display:flex;align-items:center;gap:10px;margin:8px 0 18px}
 
+/* STORIES */
+.stories-section{margin:8px 0 20px}
+.stories-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.stories-heading h3{margin:0}
+.stories-row{display:flex;gap:13px;overflow-x:auto;padding:5px 2px 12px;scrollbar-width:thin}
+.story-person{border:0;background:none;color:#333;padding:0;min-width:67px;width:67px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.story-ring{width:62px;height:62px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#ffb13b,#e52d83,#7045cf);display:grid;place-items:center}
+.story-ring.seen{background:#b9b9c5}
+.story-ring .avatar{width:100%;height:100%;border:2px solid white}
+.story-ring .avatar img{width:100%;height:100%;object-fit:cover}
+.story-person-name{font-size:11px;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.story-add{width:62px;height:62px;border-radius:50%;background:#eeeaff;color:#5b43b5;border:2px dashed #8066d5;display:grid;place-items:center;font-size:27px}
+.story-upload-box{background:white;padding:15px;border-radius:16px;margin-bottom:15px;box-shadow:0 4px 15px #2221}
+.story-upload-box textarea{width:100%;min-height:55px;border:1px solid #ddd;border-radius:10px;padding:11px;font:14px Arial;resize:vertical;margin:10px 0}
+.story-upload-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.story-file-label{display:inline-block;background:#eeeaff;color:#5541a8;padding:10px 13px;border-radius:20px;font-size:13px;cursor:pointer}
+.story-file-label input{display:none}
+.story-preview{width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:#f3f3f8;margin-top:10px}
+.story-viewer{position:fixed;inset:0;background:#090912;z-index:100;display:flex;align-items:center;justify-content:center;padding:12px}
+.story-viewer-inner{width:min(100%,480px);height:min(92vh,850px);position:relative;background:#151522;border-radius:18px;overflow:hidden;color:white;display:flex;flex-direction:column}
+.story-progress{height:4px;background:#ffffff50;margin:10px 10px 5px;border-radius:5px;overflow:hidden}
+.story-progress-fill{height:100%;width:100%;background:white}
+.story-viewer-head{display:flex;align-items:center;gap:9px;padding:8px 12px;z-index:2}
+.story-viewer-head .name{color:white}
+.story-viewer-head .time{color:#ddd}
+.story-viewer-head .avatar{border:1px solid white}
+.story-close{margin-left:auto;background:#ffffff25;color:white;padding:7px 11px}
+.story-viewer-media{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;background:#050509;position:relative}
+.story-viewer-media img,.story-viewer-media video{width:100%;height:100%;object-fit:contain}
+.story-caption{padding:10px 14px;color:white;font-size:14px;overflow-wrap:anywhere}
+.story-viewer-footer{padding:10px;display:flex;gap:8px}
+.story-viewer-footer input{min-width:0;flex:1;border:1px solid #ffffff55;background:#ffffff15;color:white;border-radius:22px;padding:11px}
+.story-viewer-footer input::placeholder{color:#ddd}
+.story-viewer-footer button{padding:10px 14px}
+.story-viewer-tools{display:flex;justify-content:space-between;align-items:center;padding:5px 12px;font-size:12px;color:#ddd}
+.story-viewer-tools button{background:#ffffff20;color:white;padding:7px 10px}
+.story-viewer-nav{position:absolute;inset:70px 0 65px;display:flex;z-index:1}
+.story-viewer-nav button{flex:1;background:transparent;border-radius:0;padding:0}
+.story-viewer-media{z-index:0}
+.story-viewer-head,.story-progress,.story-caption,.story-viewer-footer,.story-viewer-tools{position:relative;z-index:2}
+.story-viewer-nav button:focus{outline:none}
+
 /* REELS */
 .reel-upload{background:white;padding:16px;border-radius:17px;margin-bottom:16px;box-shadow:0 4px 15px #2221}
 .reel-upload textarea{width:100%;min-height:55px;border:1px solid #ddd;border-radius:10px;padding:12px;font:14px Arial;resize:vertical}
@@ -120,25 +162,13 @@ h3{margin-bottom:13px}
 .help-response-form{display:flex;gap:7px;margin-top:10px}
 .help-response-form input{min-width:0;flex:1;padding:10px;border:1px solid #ddd;border-radius:20px}
 .help-response-form button{padding:9px 12px}
-
-/* PRIVATE MESSAGES */
-.messages-toolbar{display:flex;gap:8px;margin:12px 0}
-.messages-toolbar input{flex:1;min-width:0;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:14px}
-.message-user{display:flex;align-items:center;gap:11px;background:white;padding:13px;border-radius:15px;margin-bottom:10px;box-shadow:0 3px 12px #2221}
-.message-user .person-info{flex:1;min-width:0}
-.message-user button{padding:9px 13px;font-size:12px}
-.chat-header{display:flex;align-items:center;gap:10px;background:white;padding:12px;border-radius:15px;margin-bottom:12px}
-.chat-header .person-info{flex:1}
-.chat-window{background:white;border-radius:15px;padding:12px;min-height:260px;max-height:52vh;overflow-y:auto;margin-bottom:12px}
-.chat-bubble{max-width:82%;padding:10px 13px;border-radius:15px;margin:8px 0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
-.chat-bubble.mine{margin-left:auto;background:#e9e4ff;color:#30245f;border-bottom-right-radius:4px}
-.chat-bubble.theirs{margin-right:auto;background:#f0f1f7;color:#292943;border-bottom-left-radius:4px}
-.chat-time{font-size:10px;color:#888;margin-top:5px;text-align:right}
-.chat-compose{display:flex;gap:8px}
-.chat-compose textarea{flex:1;min-width:0;min-height:44px;max-height:110px;resize:vertical;border:1px solid #ddd;border-radius:13px;padding:12px;font:14px Arial}
-.chat-compose button{align-self:flex-end}
-.message-error{background:#fff0f0;color:#a22;padding:12px;border-radius:12px;font-size:13px;margin-bottom:12px}
-@media(max-width:380px){nav button{font-size:9px;min-width:39px;padding:4px 2px}.reel-card{height:65vh;min-height:380px}.message-user button{padding:8px}}
+.help-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:380px){
+ nav button{font-size:9px;min-width:39px;padding:4px 2px}
+ .reel-card{height:65vh;min-height:380px}
+ .story-viewer{padding:0}
+ .story-viewer-inner{height:100vh;border-radius:0}
+}
 </style>
 </head>
 <body>
@@ -153,6 +183,31 @@ h3{margin-bottom:13px}
 <section id="homeView">
   <div class="welcome">Welcome to V WORLD!</div>
   <div class="sub">Your world. Your people. Your space.</div>
+
+  <div class="stories-section">
+    <div class="stories-heading">
+      <h3>Stories 🌈</h3>
+      <span class="muted">24 hours</span>
+    </div>
+    <div id="storiesRow" class="stories-row">
+      <div class="message">Loading Stories...</div>
+    </div>
+  </div>
+
+  <div class="story-upload-box">
+    <h3>＋ Add to Your Story</h3>
+    <textarea id="storyCaption" maxlength="300" placeholder="Write a caption (optional)..."></textarea>
+    <div class="story-upload-row">
+      <label class="story-file-label">📷 Choose Photo / Video
+        <input type="file" id="storyInput" accept="image/*,video/*">
+      </label>
+      <button id="uploadStoryBtn" onclick="uploadStory()">Share Story</button>
+    </div>
+    <div id="storyFileName" class="muted" style="margin-top:8px"></div>
+    <div id="storyPreview"></div>
+    <div class="muted" style="margin-top:8px">Stories automatically expire after 24 hours. Maximum 50 MB.</div>
+  </div>
+
   <div class="create">
     <textarea id="postText" placeholder="Share something with your world..."></textarea>
     <div class="actions">
@@ -251,8 +306,12 @@ h3{margin-bottom:13px}
       <div class="name" id="profileTitle">V WORLD User</div>
       <div class="muted" id="profileUsername"></div>
       <div class="social-stats">
-        <button class="stat-button" onclick="showPeopleList('followers',currentUser.id)"><strong id="followerCount">0</strong><span>Followers</span></button>
-        <button class="stat-button" onclick="showPeopleList('following',currentUser.id)"><strong id="followingCount">0</strong><span>Following</span></button>
+        <button class="stat-button" onclick="showPeopleList('followers',currentUser.id)">
+          <strong id="followerCount">0</strong><span>Followers</span>
+        </button>
+        <button class="stat-button" onclick="showPeopleList('following',currentUser.id)">
+          <strong id="followingCount">0</strong><span>Following</span>
+        </button>
       </div>
     </div>
     <label>Display Name</label>
@@ -268,34 +327,34 @@ h3{margin-bottom:13px}
   <div id="myPosts"></div>
 </section>
 
-<section id="messagesView" class="hidden">
-  <div class="welcome">Messages 💬 <span id="messageUnreadBadge"></span></div>
-  <div class="sub">Find people and start a private conversation.</div>
-  <div id="messagesError"></div>
-  <div id="messagesListPanel">
-    <div class="messages-toolbar">
-      <input id="messageSearch" placeholder="Search people..." autocomplete="off">
-      <button onclick="loadMessagesPage()">↻</button>
-    </div>
-    <h3>People on V WORLD</h3>
-    <div id="messageUsersList"><div class="message">Loading users...</div></div>
-  </div>
-  <div id="privateChatPanel" class="hidden">
-    <div class="chat-header">
-      <button class="secondary" id="chatBackBtn">←</button>
-      <div id="chatUserAvatar"></div>
-      <div class="person-info">
-        <div class="name" id="chatUserName">User</div>
-        <div class="muted" id="chatUserStatus">Private chat</div>
+<!-- STORY VIEWER -->
+<div id="storyViewer" class="story-viewer hidden">
+  <div class="story-viewer-inner">
+    <div class="story-progress"><div class="story-progress-fill" id="storyProgressFill"></div></div>
+    <div class="story-viewer-head">
+      <div id="storyViewerAvatar"></div>
+      <div style="min-width:0">
+        <div class="name" id="storyViewerName">User</div>
+        <div class="time" id="storyViewerTime"></div>
       </div>
+      <button class="story-close" onclick="closeStoryViewer()">✕</button>
     </div>
-    <div id="chatWindow" class="chat-window"><div class="message">Loading messages...</div></div>
-    <form id="chatForm" class="chat-compose">
-      <textarea id="chatMessageInput" maxlength="2000" placeholder="Write a message..." required></textarea>
-      <button id="chatSendBtn" type="submit">Send</button>
+    <div class="story-viewer-media" id="storyViewerMedia"></div>
+    <div class="story-caption" id="storyViewerCaption"></div>
+    <div class="story-viewer-tools">
+      <span id="storyViewerViews"></span>
+      <button id="storyDeleteBtn" class="hidden" onclick="deleteCurrentStory()">🗑 Delete Story</button>
+    </div>
+    <form id="storyReplyForm" class="story-viewer-footer">
+      <input name="message" maxlength="500" placeholder="Reply to this story..." required>
+      <button type="submit">Send</button>
     </form>
+    <div class="story-viewer-nav">
+      <button type="button" aria-label="Previous story" onclick="previousStory()"></button>
+      <button type="button" aria-label="Next story" onclick="nextStory()"></button>
+    </div>
   </div>
-</section>
+</div>
 
 <footer></footer>
 </main>
@@ -312,13 +371,13 @@ h3{margin-bottom:13px}
 </nav>
 
 <script>
-  const SUPABASE_URL="https://jelejfcgevnltktbxqos.supabase.co";
+const SUPABASE_URL="https://jelejfcgevnltktbxqos.supabase.co";
 const SUPABASE_KEY="sb_publishable_KqxC_VQQ7wZ6sRKBFlGE7g_QJfdVbU6";
 const BUCKET="v-world-media";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,myProfile=null,allPosts=[],allNotifications=[],socialProfiles=[],allFollows=[],peopleListMode=null,allReels=[],reelObserver=null,allHelpPosts=[];
-let allMessageProfiles=[],messageRows=[],activeChatUser=null,privateChatMessages=[];
+let allStories=[],storyGroups=[],activeStoryGroup=null,activeStoryIndex=0,storyTimer=null,storyStartedAt=0;
 const $=id=>document.getElementById(id);
 
 function escapeHTML(value){
@@ -350,7 +409,6 @@ async function ensureAccount(){
   currentUser=result.data.user;
  }
  await ensureProfile();
- $("connectionStatus").textContent="● Connected to V WORLD";
 }
 async function ensureProfile(){
  let {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
@@ -365,18 +423,16 @@ async function ensureProfile(){
 }
 
 /* FOLLOW */
-async function loadSocialData(){
+  async function loadSocialData(){
  const [profileResult,followResult]=await Promise.all([
   db.from("profiles").select("*").neq("id",currentUser.id).order("created_at",{ascending:false}).limit(200),
   db.from("follows").select("id,follower_id,following_id,created_at").limit(2000)
  ]);
  if(profileResult.error)throw profileResult.error;
  if(followResult.error)throw followResult.error;
- socialProfiles=profileResult.data||[];
- allFollows=followResult.data||[];
- renderSocial();
+ socialProfiles=profileResult.data||[];allFollows=followResult.data||[];renderSocial();
 }
-function isFollowing(userId){return allFollows.some(f=>f.follower_id===currentUser.id&&f.following_id===userId)}
+function isFollowing(userId){return allFollows.some(f=>f.follower_id===currentUser?.id&&f.following_id===userId)}
 function getFollowerCount(userId){return allFollows.filter(f=>f.following_id===userId).length}
 function getFollowingCount(userId){return allFollows.filter(f=>f.follower_id===userId).length}
 function followButtonHTML(userId){
@@ -386,19 +442,13 @@ function followButtonHTML(userId){
 }
 function personCardHTML(profile){
  if(!profile)return "";
- return `<div class="person-card">${avatarHTML(profile)}
- <div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div>
- <div class="muted">@${escapeHTML(profile.username||"user")}</div>
- <div class="muted">${getFollowerCount(profile.id)} followers</div></div>${followButtonHTML(profile.id)}</div>`;
+ return `<div class="person-card">${avatarHTML(profile)}<div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div><div class="muted">@${escapeHTML(profile.username||"user")}</div><div class="muted">${getFollowerCount(profile.id)} followers</div></div>${followButtonHTML(profile.id)}</div>`;
 }
 function renderSocial(){
  const term=$("searchInput").value.trim().toLowerCase();
  const people=socialProfiles.filter(p=>(p.display_name||"").toLowerCase().includes(term)||(p.username||"").toLowerCase().includes(term));
  $("peopleList").innerHTML=people.length?people.map(personCardHTML).join(""):'<div class="message">No people found.</div>';
- if(myProfile){
-  $("followerCount").textContent=getFollowerCount(currentUser.id);
-  $("followingCount").textContent=getFollowingCount(currentUser.id);
- }
+ if(myProfile){$("followerCount").textContent=getFollowerCount(currentUser.id);$("followingCount").textContent=getFollowingCount(currentUser.id)}
  if(peopleListMode)renderPeopleList();
 }
 async function toggleFollow(userId){
@@ -415,11 +465,7 @@ async function toggleFollow(userId){
 }
 function showPeopleList(type,userId){
  if(!currentUser)return;
- peopleListMode={type,userId};
- $("exploreMain").classList.add("hidden");
- $("peopleListPanel").classList.remove("hidden");
- showView("explore");
- renderPeopleList();
+ peopleListMode={type,userId};$("exploreMain").classList.add("hidden");$("peopleListPanel").classList.remove("hidden");showView("explore");renderPeopleList();
 }
 function renderPeopleList(){
  if(!peopleListMode)return;
@@ -429,12 +475,195 @@ function renderPeopleList(){
  $("peopleListHeading").textContent=type==="followers"?"Followers":"Following";
  $("peopleListResults").innerHTML=people.length?people.map(personCardHTML).join(""):`<div class="message">No ${type} yet.</div>`;
 }
-function closePeopleList(){
- peopleListMode=null;
- $("peopleListPanel").classList.add("hidden");
- $("exploreMain").classList.remove("hidden");
- renderSocial();
+function closePeopleList(){peopleListMode=null;$("peopleListPanel").classList.add("hidden");$("exploreMain").classList.remove("hidden");renderSocial()}
+
+/* STORIES */
+function storyMediaURL(story){
+ return db.storage.from(BUCKET).getPublicUrl(story.media_path).data.publicUrl;
 }
+async function loadStories(){
+ const {data,error}=await db.from("stories").select("*").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:true}).limit(300);
+ if(error)throw error;
+ const stories=data||[];
+ if(!stories.length){allStories=[];storyGroups=[];renderStories();return}
+ const userIds=[...new Set(stories.map(s=>s.user_id))];
+ const storyIds=stories.map(s=>s.id);
+ const [profilesResult,viewsResult]=await Promise.all([
+  db.from("profiles").select("id,display_name,username,avatar_path").in("id",userIds),
+  db.from("story_views").select("id,story_id,viewer_id").in("story_id",storyIds)
+ ]);
+ if(profilesResult.error)throw profilesResult.error;
+ if(viewsResult.error)throw viewsResult.error;
+ const profileMap={};(profilesResult.data||[]).forEach(p=>profileMap[p.id]=p);
+ const views=viewsResult.data||[];
+ allStories=stories.map(s=>({...s,profile:profileMap[s.user_id]||null,views:views.filter(v=>v.story_id===s.id)}));
+ const grouped={};
+ allStories.forEach(s=>{
+  if(!grouped[s.user_id])grouped[s.user_id]=[];
+  grouped[s.user_id].push(s);
+ });
+ storyGroups=Object.keys(grouped).map(userId=>({
+  userId,profile:profileMap[userId]||null,
+  stories:grouped[userId],
+  seen:grouped[userId].every(s=>s.views.some(v=>v.viewer_id===currentUser.id))
+ }));
+ storyGroups.sort((a,b)=>{
+  if(a.userId===currentUser.id)return -1;
+  if(b.userId===currentUser.id)return 1;
+  return new Date(b.stories[b.stories.length-1].created_at)-new Date(a.stories[a.stories.length-1].created_at);
+ });
+ renderStories();
+}
+function renderStories(){
+ const own=storyGroups.find(g=>g.userId===currentUser?.id);
+ let html=`<button class="story-person" onclick="document.getElementById('storyInput').click()"><span class="story-add">＋</span><span class="story-person-name">Your Story</span></button>`;
+ html+=storyGroups.filter(g=>g.userId!==currentUser?.id).map(g=>{
+  return `<button class="story-person" data-open-story="${escapeHTML(g.userId)}"><span class="story-ring ${g.seen?"seen":""}">${avatarHTML(g.profile)}</span><span class="story-person-name">${escapeHTML(g.profile?.display_name||"User")}</span></button>`;
+ }).join("");
+ if(own){
+  html=html.replace('onclick="document.getElementById(\'storyInput\').click()"','data-open-story="'+escapeHTML(currentUser.id)+'"');
+  html=html.replace('Your Story</span></button>','Your Story</span></button>');
+ }
+ $("storiesRow").innerHTML=html;
+}
+$("storyInput").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ $("storyFileName").textContent=file?"Selected: "+file.name:"";
+ $("storyPreview").innerHTML="";
+ if(!file)return;
+ if(!file.type.startsWith("image/")&&!file.type.startsWith("video/")){
+  alert("Please select an image or video.");e.target.value="";return;
+ }
+ const url=URL.createObjectURL(file);
+ $("storyPreview").innerHTML=file.type.startsWith("image/")?
+  `<img class="story-preview" src="${url}" alt="Story preview">`:
+  `<video class="story-preview" src="${url}" controls playsinline></video>`;
+});
+async function uploadStory(){
+ const file=$("storyInput").files[0],caption=$("storyCaption").value.trim();
+ if(!file){alert("Please choose a photo or video first.");return}
+ if(!file.type.startsWith("image/")&&!file.type.startsWith("video/")){alert("Please select a photo or video.");return}
+ if(file.size>50*1024*1024){alert("Story file must be under 50 MB.");return}
+ const btn=$("uploadStoryBtn");btn.disabled=true;btn.textContent="Uploading...";
+ let path=null;
+ try{
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  path=`${currentUser.id}/stories/${Date.now()}_${safeName}`;
+  const upload=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
+  if(upload.error)throw upload.error;
+  const mediaType=file.type.startsWith("image/")?"image":"video";
+  const {error}=await db.from("stories").insert({
+   user_id:currentUser.id,media_path:path,media_type:mediaType,caption,
+   expires_at:new Date(Date.now()+24*60*60*1000).toISOString()
+  });
+  if(error){await db.storage.from(BUCKET).remove([path]);throw error}
+  $("storyInput").value="";$("storyCaption").value="";$("storyFileName").textContent="";$("storyPreview").innerHTML="";
+  alert("Your Story was shared successfully.");
+  await loadStories();
+ }catch(error){alert("Could not upload Story: "+error.message)}
+ finally{btn.disabled=false;btn.textContent="Share Story"}
+}
+function openStoryGroup(userId){
+ const group=storyGroups.find(g=>g.userId===userId);
+ if(!group||!group.stories.length)return;
+ activeStoryGroup=group;activeStoryIndex=0;showStoryAtIndex();
+}
+async function showStoryAtIndex(){
+ if(!activeStoryGroup)return;
+ const story=activeStoryGroup.stories[activeStoryIndex];
+ if(!story){closeStoryViewer();return}
+ clearTimeout(storyTimer);
+ $("storyViewer").classList.remove("hidden");
+ $("storyViewerName").textContent=activeStoryGroup.profile?.display_name||"V WORLD User";
+ $("storyViewerAvatar").innerHTML=avatarHTML(activeStoryGroup.profile);
+ $("storyViewerTime").textContent=timeAgo(story.created_at);
+ $("storyViewerCaption").textContent=story.caption||"";
+ $("storyViewerViews").textContent=story.user_id===currentUser.id?`${story.views.length} views`:"";
+ $("storyDeleteBtn").classList.toggle("hidden",story.user_id!==currentUser.id);
+ const url=storyMediaURL(story);
+ $("storyViewerMedia").innerHTML=story.media_type==="video"?
+  `<video src="${escapeHTML(url)}" autoplay controls playsinline></video>`:
+  `<img src="${escapeHTML(url)}" alt="Story">`;
+ const replyInput=$("storyReplyForm").elements.message;
+ replyInput.value="";
+ replyInput.placeholder=story.user_id===currentUser.id?"Your own Story":"Reply to this story...";
+ $("storyReplyForm").classList.toggle("hidden",story.user_id===currentUser.id);
+ $("storyProgressFill").style.width="0%";
+ storyStartedAt=Date.now();
+ if(story.user_id!==currentUser.id){
+  const {error}=await db.from("story_views").upsert(
+   {story_id:story.id,viewer_id:currentUser.id},
+   {onConflict:"story_id,viewer_id",ignoreDuplicates:true}
+  );
+  if(error)console.error("Story view could not be recorded:",error);
+  else{
+   const already=story.views.some(v=>v.viewer_id===currentUser.id);
+   if(!already)story.views.push({story_id:story.id,viewer_id:currentUser.id});
+  }
+ }
+ if(story.user_id===currentUser.id)$("storyViewerViews").textContent=`${story.views.length} views`;
+ const video=$("storyViewerMedia").querySelector("video");
+ const duration=video?Math.max(5000,Math.min((video.duration||10)*1000,30000)):5000;
+ const updateProgress=()=>{
+  if(!$("storyViewer").classList.contains("hidden")){
+   const elapsed=Date.now()-storyStartedAt;
+   $("storyProgressFill").style.width=Math.min(100,elapsed/duration*100)+"%";
+  }
+ };
+ const progressTimer=setInterval(updateProgress,100);
+ storyTimer=setTimeout(()=>{clearInterval(progressTimer);nextStory()},duration);
+ if(video){
+  video.onended=()=>{clearTimeout(storyTimer);clearInterval(progressTimer);nextStory()};
+ }
+}
+function nextStory(){
+ if(!activeStoryGroup)return;
+ if(activeStoryIndex<activeStoryGroup.stories.length-1){activeStoryIndex++;showStoryAtIndex()}
+ else{
+  const nextGroup=storyGroups.find(g=>g.userId!==activeStoryGroup.userId&&storyGroups.indexOf(g)>storyGroups.indexOf(activeStoryGroup));
+  if(nextGroup){activeStoryGroup=nextGroup;activeStoryIndex=0;showStoryAtIndex()}
+  else closeStoryViewer();
+ }
+}
+function previousStory(){
+ if(!activeStoryGroup)return;
+ if(activeStoryIndex>0){activeStoryIndex--;showStoryAtIndex()}
+}
+function closeStoryViewer(){
+ clearTimeout(storyTimer);storyTimer=null;
+ $("storyViewer").classList.add("hidden");
+ $("storyViewerMedia").innerHTML="";
+ activeStoryGroup=null;activeStoryIndex=0;
+ loadStories().catch(e=>console.error("Story refresh:",e));
+}
+async function deleteCurrentStory(){
+ if(!activeStoryGroup)return;
+ const story=activeStoryGroup.stories[activeStoryIndex];
+ if(!story||story.user_id!==currentUser.id)return;
+ if(!confirm("Delete this Story?"))return;
+ try{
+  const {error}=await db.from("stories").delete().eq("id",story.id).eq("user_id",currentUser.id);
+  if(error)throw error;
+  await db.storage.from(BUCKET).remove([story.media_path]);
+  closeStoryViewer();
+ }catch(error){alert("Could not delete Story: "+error.message)}
+}
+async function sendStoryReply(storyId,message){
+ const {error}=await db.from("story_replies").insert({story_id:storyId,user_id:currentUser.id,message});
+ if(error)throw error;
+}
+$("storyReplyForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!activeStoryGroup)return;
+ const story=activeStoryGroup.stories[activeStoryIndex];
+ const input=e.target.elements.message,message=input.value.trim();
+ if(!message||!story||story.user_id===currentUser.id)return;
+ const btn=e.target.querySelector("button");btn.disabled=true;
+ try{
+  await sendStoryReply(story.id,message);input.value="";alert("Story reply sent.");
+ }catch(error){alert("Could not send reply: "+error.message)}
+ finally{btn.disabled=false}
+});
 
 /* POSTS */
 async function loadPosts(){
@@ -476,8 +705,7 @@ function postHTML(post){
  ${post.user_id===currentUser?.id?'<button class="action-btn" data-action="delete">🗑 Delete</button>':""}
  </div>
  <div class="comment-area"><div class="comment-list">${commentHTML||'<span class="muted">No comments yet.</span>'}</div>
- <form class="comment-form"><input name="comment" maxlength="500" placeholder="Write a comment..." required><button type="submit">Send</button></form></div>
- </article>`;
+ <form class="comment-form"><input name="comment" maxlength="500" placeholder="Write a comment..." required><button type="submit">Send</button></form></div></article>`;
 }
 function renderAll(){
  const html=allPosts.map(postHTML).join("")||'<div class="message">No posts yet. Be the first to share something! 🌍</div>';
@@ -488,8 +716,7 @@ function renderAll(){
  if(myProfile){
   $("profileTitle").textContent=myProfile.display_name||"V WORLD User";
   $("profileUsername").textContent="@"+myProfile.username;
-  $("displayName").value=myProfile.display_name||"";
-  $("bio").value=myProfile.bio||"";
+  $("displayName").value=myProfile.display_name||"";$("bio").value=myProfile.bio||"";
   $("profileAvatar").innerHTML=myProfile.avatar_path?`<img src="${escapeHTML(myProfile.avatar_path)}" alt="Profile">`:escapeHTML((myProfile.display_name||"V").charAt(0).toUpperCase());
  }
  filterPosts();renderSocial();
@@ -510,29 +737,23 @@ async function loadNotifications(){
   const result=await db.from("profiles").select("id,display_name,username").in("id",actorIds);
   if(!result.error)(result.data||[]).forEach(p=>profiles[p.id]=p);
  }
- allNotifications=notifications.map(n=>({...n,actorProfile:profiles[n.actor_id]||null}));
- renderNotifications();
+ allNotifications=notifications.map(n=>({...n,actorProfile:profiles[n.actor_id]||null}));renderNotifications();
 }
 function renderNotifications(){
  const unread=allNotifications.filter(n=>!n.is_read).length;
  $("unreadCount").innerHTML=unread?`<span class="count-badge">${unread} new</span>`:"";
  $("notificationsList").innerHTML=allNotifications.length?allNotifications.map(n=>{
   const actor=n.actorProfile?.display_name||"V WORLD User",icon=n.type==="like"?"❤️":"💬";
-  return `<div class="notification ${n.is_read?"":"unread"}" data-notification-id="${escapeHTML(n.id)}">
-  <div class="notification-icon">${icon}</div><div class="notification-text"><strong>${escapeHTML(actor)}</strong>
-  ${escapeHTML(n.message||(n.type==="like"?"liked your post":"commented on your post"))}
-  <div class="notification-time">${timeAgo(n.created_at)}</div></div>${n.is_read?"":'<div class="unread-dot"></div>'}</div>`;
+  return `<div class="notification ${n.is_read?"":"unread"}" data-notification-id="${escapeHTML(n.id)}"><div class="notification-icon">${icon}</div><div class="notification-text"><strong>${escapeHTML(actor)}</strong>${escapeHTML(n.message||(n.type==="like"?"liked your post":"commented on your post"))}<div class="notification-time">${timeAgo(n.created_at)}</div></div>${n.is_read?"":'<div class="unread-dot"></div>'}</div>`;
  }).join(""):'<div class="message">No notifications yet. When someone likes or comments on your post, it will appear here. 🔔</div>';
 }
 async function markNotificationRead(id){
  const {error}=await db.from("notifications").update({is_read:true}).eq("id",id).eq("user_id",currentUser.id);
- if(error){alert("Could not update notification: "+error.message);return}
- await loadNotifications();
+ if(error){alert("Could not update notification: "+error.message);return}await loadNotifications();
 }
 async function markAllNotificationsRead(){
  const {error}=await db.from("notifications").update({is_read:true}).eq("user_id",currentUser.id).eq("is_read",false);
- if(error){alert("Could not update notifications: "+error.message);return}
- await loadNotifications();
+ if(error){alert("Could not update notifications: "+error.message);return}await loadNotifications();
 }
 $("markAllBtn").addEventListener("click",markAllNotificationsRead);
 
@@ -555,7 +776,7 @@ async function addPost(){
   const result=await db.from("posts").insert({user_id:currentUser.id,content:content||null,media_path:mediaPath,media_type:mediaType});
   if(result.error){if(mediaPath)await db.storage.from(BUCKET).remove([mediaPath]);throw result.error}
   $("postText").value="";$("mediaInput").value="";$("fileName").textContent="";
-  alert("Your post was shared successfully! 🎉");await loadPosts();
+  alert("Your post was shared successfully!");await loadPosts();
  }catch(error){alert("Could not share post: "+error.message)}
  finally{$("shareBtn").disabled=false;$("shareBtn").textContent="Share Post"}
 }
@@ -597,8 +818,7 @@ async function saveProfile(){
   }
   const {data,error}=await db.from("profiles").update({display_name:displayName,bio,avatar_path:avatarPath,updated_at:new Date().toISOString()}).eq("id",currentUser.id).select().single();
   if(error)throw error;
-  myProfile=data;$("profileMessage").textContent="Profile updated successfully!";
-  renderAll();await loadSocialData();await loadMessagesPage();
+  myProfile=data;$("profileMessage").textContent="Profile updated successfully!";renderAll();await loadSocialData();
  }catch(error){$("profileMessage").textContent="Error: "+error.message}
 }
 
@@ -631,41 +851,28 @@ function reelHTML(reel){
   const cn=cp?.display_name||(c.user_id===currentUser.id?myProfile?.display_name:"User");
   return `<div class="comment"><strong>${escapeHTML(cn)}:</strong> ${escapeHTML(c.content)}</div>`;
  }).join("");
- return `<div class="reel-wrap" data-reel-wrap="${escapeHTML(reel.id)}">
- <article class="reel-card" data-reel="${escapeHTML(reel.id)}">
+ return `<div class="reel-wrap" data-reel-wrap="${escapeHTML(reel.id)}"><article class="reel-card" data-reel="${escapeHTML(reel.id)}">
  <video class="reel-video" data-reel-video="${escapeHTML(reel.id)}" src="${escapeHTML(videoURL)}" playsinline muted preload="metadata"></video>
- <div class="reel-shade"></div><div class="reel-top">${avatarHTML(profile)}<div><div class="name">${escapeHTML(name)}</div><div class="time">${timeAgo(reel.created_at)}</div></div>
- ${followButtonHTML(reel.user_id).replace('<button','<button class="reel-follow"')}</div>
+ <div class="reel-shade"></div><div class="reel-top">${avatarHTML(profile)}<div><div class="name">${escapeHTML(name)}</div><div class="time">${timeAgo(reel.created_at)}</div></div>${followButtonHTML(reel.user_id).replace('<button','<button class="reel-follow"')}</div>
  <button class="reel-sound" data-reel-sound="${escapeHTML(reel.id)}">🔇</button>
  <div class="reel-bottom"><div class="reel-caption">${escapeHTML(reel.caption||"")}</div></div>
- <div class="reel-side">
- <div><button class="${liked?"liked":""}" data-reel-like="${escapeHTML(reel.id)}">${liked?"♥":"♡"}</button><small>${reel.likes.length} Likes</small></div>
+ <div class="reel-side"><div><button class="${liked?"liked":""}" data-reel-like="${escapeHTML(reel.id)}">${liked?"♥":"♡"}</button><small>${reel.likes.length} Likes</small></div>
  <div><button data-reel-comment-focus="${escapeHTML(reel.id)}">💬</button><small>${reel.comments.length} Comments</small></div>
  <div><button data-reel-share="${escapeHTML(reel.id)}">↗</button><small>Share</small></div>
  ${reel.user_id===currentUser.id?`<div><button data-reel-delete="${escapeHTML(reel.id)}">🗑</button><small>Delete</small></div>`:""}
- </div></article>
- <div class="reel-comments"><div class="comment-list">${comments||'<span class="muted">No comments yet.</span>'}</div>
- <form class="reel-comment-form" data-reel-comment-form="${escapeHTML(reel.id)}"><input name="comment" maxlength="500" placeholder="Comment on this Reel..." required><button type="submit">Send</button></form></div>
- </div>`;
+ </div></article><div class="reel-comments"><div class="comment-list">${comments||'<span class="muted">No comments yet.</span>'}</div>
+ <form class="reel-comment-form" data-reel-comment-form="${escapeHTML(reel.id)}"><input name="comment" maxlength="500" placeholder="Comment on this Reel..." required><button type="submit">Send</button></form></div></div>`;
 }
-function renderReels(){
- if(reelObserver)reelObserver.disconnect();
- $("reelsFeed").innerHTML=allReels.length?allReels.map(reelHTML).join(""):'<div class="message">No Reels yet. Be the first to upload a video! 🎬</div>';
- setupReelAutoplay();
-}
+function renderReels(){if(reelObserver)reelObserver.disconnect();$("reelsFeed").innerHTML=allReels.length?allReels.map(reelHTML).join(""):'<div class="message">No Reels yet. Be the first to upload a video! 🎬</div>';setupReelAutoplay()}
 function setupReelAutoplay(){
- const videos=document.querySelectorAll("[data-reel-video]");
- if(!videos.length)return;
+ const videos=document.querySelectorAll("[data-reel-video]");if(!videos.length)return;
  if(!("IntersectionObserver" in window)){videos[0].muted=true;videos[0].play().catch(()=>{});return}
- reelObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-   const video=entry.target;
-   if(entry.isIntersecting&&entry.intersectionRatio>=0.65){
-    document.querySelectorAll("[data-reel-video]").forEach(other=>{if(other!==video)other.pause()});
-    video.play().catch(()=>{});
-   }else video.pause();
-  });
- },{threshold:[0,0.65,1]});
+ reelObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  const video=entry.target;
+  if(entry.isIntersecting&&entry.intersectionRatio>=0.65){
+   document.querySelectorAll("[data-reel-video]").forEach(other=>{if(other!==video)other.pause()});video.play().catch(()=>{});
+  }else video.pause();
+ }),{threshold:[0,0.65,1]});
  videos.forEach(video=>reelObserver.observe(video));
 }
 async function uploadReel(){
@@ -673,31 +880,23 @@ async function uploadReel(){
  if(!file){alert("Please choose a video first.");return}
  if(!file.type.startsWith("video/")){alert("Please select a video file.");return}
  if(file.size>50*1024*1024){alert("Video is too large. Please select a video under 50 MB.");return}
- const btn=$("uploadReelBtn");btn.disabled=true;btn.textContent="Uploading...";
- let videoPath=null;
+ const btn=$("uploadReelBtn");btn.disabled=true;btn.textContent="Uploading...";let videoPath=null;
  try{
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  videoPath=`${currentUser.id}/reels/${Date.now()}_${safeName}`;
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");videoPath=`${currentUser.id}/reels/${Date.now()}_${safeName}`;
   const upload=await db.storage.from(BUCKET).upload(videoPath,file,{contentType:file.type,upsert:false});
   if(upload.error)throw upload.error;
   const result=await db.from("reels").insert({user_id:currentUser.id,video_path:videoPath,caption});
   if(result.error){await db.storage.from(BUCKET).remove([videoPath]);throw result.error}
   $("reelInput").value="";$("reelCaption").value="";$("reelFileName").textContent="";
-  alert("Your Reel was uploaded successfully! 🎉");
-  await loadReels();showView("reels");window.scrollTo({top:0,behavior:"smooth"});
+  alert("Your Reel was uploaded successfully!");await loadReels();showView("reels");window.scrollTo({top:0,behavior:"smooth"});
  }catch(error){alert("Could not upload Reel: "+error.message)}
  finally{btn.disabled=false;btn.textContent="Upload Reel"}
 }
 async function toggleReelLike(reelId){
  const existing=allReels.find(r=>r.id===reelId);if(!existing)return;
  const myLike=existing.likes.find(l=>l.user_id===currentUser.id);
- if(myLike){
-  const {error}=await db.from("reel_likes").delete().eq("reel_id",reelId).eq("user_id",currentUser.id);
-  if(error)throw error;
- }else{
-  const {error}=await db.from("reel_likes").insert({reel_id:reelId,user_id:currentUser.id});
-  if(error)throw error;
- }
+ if(myLike){const {error}=await db.from("reel_likes").delete().eq("reel_id",reelId).eq("user_id",currentUser.id);if(error)throw error}
+ else{const {error}=await db.from("reel_likes").insert({reel_id:reelId,user_id:currentUser.id});if(error)throw error}
  await loadReels();
 }
 async function saveReelComment(reelId,content){
@@ -705,11 +904,9 @@ async function saveReelComment(reelId,content){
  if(error)throw error;await loadReels();
 }
 async function deleteReel(reelId){
- const reel=allReels.find(r=>r.id===reelId);
- if(!reel||reel.user_id!==currentUser.id)return;
+ const reel=allReels.find(r=>r.id===reelId);if(!reel||reel.user_id!==currentUser.id)return;
  if(!confirm("Delete this Reel?"))return;
- const {error}=await db.from("reels").delete().eq("id",reelId);
- if(error)throw error;
+ const {error}=await db.from("reels").delete().eq("id",reelId);if(error)throw error;
  await db.storage.from(BUCKET).remove([reel.video_path]);await loadReels();
 }
 async function shareReel(reelId){
@@ -736,12 +933,10 @@ async function loadHelpPosts(){
  ]);
  if(profilesResult.error)throw profilesResult.error;
  if(responsesResult.error)throw responsesResult.error;
- const responseUsers=[...new Set((responsesResult.data||[]).map(r=>r.user_id))];
- let responseProfiles={};
+ const responseUsers=[...new Set((responsesResult.data||[]).map(r=>r.user_id))];let responseProfiles={};
  if(responseUsers.length){
   const rp=await db.from("profiles").select("id,display_name").in("id",responseUsers);
-  if(rp.error)throw rp.error;
-  (rp.data||[]).forEach(p=>responseProfiles[p.id]=p);
+  if(rp.error)throw rp.error;(rp.data||[]).forEach(p=>responseProfiles[p.id]=p);
  }
  const profiles={};(profilesResult.data||[]).forEach(p=>profiles[p.id]=p);
  allHelpPosts=posts.map(p=>({...p,profile:profiles[p.user_id]||null,responses:(responsesResult.data||[]).filter(r=>r.help_post_id===p.id).map(r=>({...r,profile:responseProfiles[r.user_id]||null}))}));
@@ -750,19 +945,12 @@ async function loadHelpPosts(){
 function renderHelpPosts(){
  $("helpFeed").innerHTML=allHelpPosts.map(p=>{
   const responses=p.responses.map(r=>`<div class="comment"><strong>${escapeHTML(r.profile?.display_name||"User")}:</strong> ${escapeHTML(r.message)}<div class="time">${timeAgo(r.created_at)}</div></div>`).join("");
-  return `<article class="help-card" data-help-card="${escapeHTML(p.id)}">
-  <div class="post-head">${avatarHTML(p.profile)}<div><div class="name">${escapeHTML(p.profile?.display_name||"V WORLD User")}</div><div class="time">${timeAgo(p.created_at)}</div></div></div>
-  <span class="help-tag">${p.post_type==="need"?"🆘 Need Help":"💜 Offering Help"}</span>
-  <span class="help-tag">${escapeHTML(p.category)}</span>
-  <h3>${escapeHTML(p.title)}</h3>
-  <p>${escapeHTML(p.description).replace(/\n/g,"<br>")}</p>
-  ${p.location?`<div class="muted">📍 ${escapeHTML(p.location)}</div>`:""}
+  return `<article class="help-card" data-help-card="${escapeHTML(p.id)}"><div class="post-head">${avatarHTML(p.profile)}<div><div class="name">${escapeHTML(p.profile?.display_name||"V WORLD User")}</div><div class="time">${timeAgo(p.created_at)}</div></div></div>
+  <span class="help-tag">${p.post_type==="need"?"🆘 Need Help":"💜 Offering Help"}</span><span class="help-tag">${escapeHTML(p.category)}</span>
+  <h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.description).replace(/\n/g,"<br>")}</p>${p.location?`<div class="muted">📍 ${escapeHTML(p.location)}</div>`:""}
   <div class="muted" style="margin-top:8px">Status: ${escapeHTML(p.status)}</div>
-  ${p.status==="open"?`<div class="help-response"><strong>Responses (${p.responses.length})</strong>
-  <div class="comment-list">${responses||'<div class="muted">No responses yet.</div>'}</div>
-  <form class="help-response-form" data-help-response="${escapeHTML(p.id)}"><input name="message" maxlength="500" placeholder="Write your response..." required><button type="submit">Send</button></form></div>`:'<div class="muted" style="margin-top:12px">This help request is closed.</div>'}
-  ${p.user_id===currentUser.id?`<div class="help-actions">${p.status==="open"?`<button class="secondary" data-help-close="${escapeHTML(p.id)}">Close Post</button>`:""}<button class="secondary" data-help-delete="${escapeHTML(p.id)}">Delete</button></div>`:""}
-  </article>`;
+  ${p.status==="open"?`<div class="help-response"><strong>Responses (${p.responses.length})</strong><div class="comment-list">${responses||'<div class="muted">No responses yet.</div>'}</div><form class="help-response-form" data-help-response="${escapeHTML(p.id)}"><input name="message" maxlength="500" placeholder="Write your response..." required><button type="submit">Send</button></form></div>`:'<div class="muted" style="margin-top:12px">This help request is closed.</div>'}
+  ${p.user_id===currentUser.id?`<div class="help-actions">${p.status==="open"?`<button class="secondary" data-help-close="${escapeHTML(p.id)}">Close Post</button>`:""}<button class="secondary" data-help-delete="${escapeHTML(p.id)}">Delete</button></div>`:""}</article>`;
  }).join("")||'<div class="message">No help posts yet.</div>';
 }
 async function createHelpPost(){
@@ -782,165 +970,25 @@ async function sendHelpResponse(postId,message){
  if(error)throw error;await loadHelpPosts();
 }
 async function closeHelpPost(postId){
- const post=allHelpPosts.find(p=>p.id===postId);
- if(!post||post.user_id!==currentUser.id)return;
+ const post=allHelpPosts.find(p=>p.id===postId);if(!post||post.user_id!==currentUser.id)return;
  const {error}=await db.from("help_posts").update({status:"closed"}).eq("id",postId).eq("user_id",currentUser.id);
  if(error)throw error;await loadHelpPosts();
 }
 async function deleteHelpPost(postId){
- const post=allHelpPosts.find(p=>p.id===postId);
- if(!post||post.user_id!==currentUser.id)return;
+ const post=allHelpPosts.find(p=>p.id===postId);if(!post||post.user_id!==currentUser.id)return;
  if(!confirm("Delete this Help Circle post?"))return;
  const {error}=await db.from("help_posts").delete().eq("id",postId).eq("user_id",currentUser.id);
  if(error)throw error;await loadHelpPosts();
 }
 
-/* PRIVATE MESSAGES */
-async function loadMessagesPage(){
- if(!currentUser)return;
- $("messagesError").innerHTML="";
- $("messageUsersList").innerHTML='<div class="message">Loading V WORLD users...</div>';
- try{
-  const [profilesResult,messagesResult]=await Promise.all([
-   db.from("profiles").select("id,username,display_name,bio,avatar_path,created_at").neq("id",currentUser.id).order("created_at",{ascending:false}).limit(1000),
-   db.from("messages").select("*").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(2000)
-  ]);
-  if(profilesResult.error)throw profilesResult.error;
-  if(messagesResult.error)throw messagesResult.error;
-  allMessageProfiles=profilesResult.data||[];
-  messageRows=messagesResult.data||[];
-  renderMessageUsers();
-  updateMessageUnread();
- }catch(error){
-  $("messageUsersList").innerHTML=`<div class="message-error">Could not load Messages: ${escapeHTML(error.message)}<br><br>Check the messages table permissions (RLS) in Supabase.</div>`;
-  $("messagesError").innerHTML="";
- }
-}
-function updateMessageUnread(){
- const unread=messageRows.filter(m=>m.receiver_id===currentUser.id&&m.is_read===false).length;
- $("messageUnreadBadge").innerHTML=unread?`<span class="count-badge">${unread}</span>`:"";
-}
-function renderMessageUsers(){
- const term=($("messageSearch").value||"").trim().toLowerCase();
- const conversations={};
- messageRows.forEach(m=>{
-  const partner=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;
-  if(!partner)return;
-  if(!conversations[partner])conversations[partner]={latest:m,unread:0};
-  if(m.receiver_id===currentUser.id&&m.is_read===false)conversations[partner].unread++;
- });
- const people=allMessageProfiles.filter(p=>(p.display_name||"").toLowerCase().includes(term)||(p.username||"").toLowerCase().includes(term));
- if(!people.length){
-  $("messageUsersList").innerHTML='<div class="message">No other V WORLD users found.</div>';
-  return;
- }
- $("messageUsersList").innerHTML=people.map(p=>{
-  const conversation=conversations[p.id],last=conversation?.latest;
-  const preview=last?(last.sender_id===currentUser.id?"You: ":"")+last.content:"Start a new conversation";
-  return `<div class="message-user">
-   ${avatarHTML(p)}
-   <div class="person-info">
-    <div class="name">${escapeHTML(p.display_name||"V WORLD User")}</div>
-    <div class="muted">@${escapeHTML(p.username||"user")}</div>
-    <div class="muted">${escapeHTML(preview||"Message")}</div>
-   </div>
-   ${conversation?.unread?`<span class="count-badge">${conversation.unread}</span>`:""}
-   <button data-open-chat="${escapeHTML(p.id)}">Message</button>
-  </div>`;
- }).join("");
-}
-async function openPrivateChat(userId){
- const person=allMessageProfiles.find(p=>p.id===userId);
- if(!person)return;
- activeChatUser=person;
- $("messagesListPanel").classList.add("hidden");
- $("privateChatPanel").classList.remove("hidden");
- $("chatUserAvatar").innerHTML=avatarHTML(person);
- $("chatUserName").textContent=person.display_name||"V WORLD User";
- $("chatUserStatus").textContent="@"+(person.username||"user");
- $("chatWindow").innerHTML='<div class="message">Loading conversation...</div>';
- await loadPrivateChat();
- $("chatMessageInput").focus();
-}
-async function loadPrivateChat(){
- if(!activeChatUser||!currentUser)return;
- const partnerId=activeChatUser.id;
- const {data,error}=await db.from("messages").select("*")
-  .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${currentUser.id})`)
-  .order("created_at",{ascending:true}).limit(1000);
- if(error){
-  $("chatWindow").innerHTML=`<div class="message-error">Could not load chat: ${escapeHTML(error.message)}</div>`;
-  return;
- }
- privateChatMessages=data||[];
- renderPrivateChat();
- const unreadIds=privateChatMessages.filter(m=>m.receiver_id===currentUser.id&&m.sender_id===partnerId&&m.is_read===false).map(m=>m.id);
- if(unreadIds.length){
-  const {error:updateError}=await db.from("messages").update({is_read:true}).in("id",unreadIds);
-  if(updateError)console.error("Could not mark messages read:",updateError);
-  else{
-   messageRows=messageRows.map(m=>unreadIds.includes(m.id)?{...m,is_read:true}:m);
-   updateMessageUnread();
-  }
- }
-}
-function renderPrivateChat(){
- const html=privateChatMessages.map(m=>{
-  const mine=m.sender_id===currentUser.id;
-  return `<div class="chat-bubble ${mine?"mine":"theirs"}">${escapeHTML(m.content||"")}
-   <div class="chat-time">${timeAgo(m.created_at)}${mine?"":""}</div>
-  </div>`;
- }).join("");
- $("chatWindow").innerHTML=html||'<div class="message">No messages yet. Say hello!</div>';
- $("chatWindow").scrollTop=$("chatWindow").scrollHeight;
-}
-async function sendPrivateMessage(){
- if(!activeChatUser)return;
- const input=$("chatMessageInput"),content=input.value.trim();
- if(!content)return;
- const btn=$("chatSendBtn");btn.disabled=true;btn.textContent="Sending...";
- try{
-  const {data,error}=await db.from("messages").insert({
-   sender_id:currentUser.id,
-   receiver_id:activeChatUser.id,
-   content:content,
-   is_read:false
-  }).select().single();
-  if(error)throw error;
-  input.value="";
-  if(data)privateChatMessages.push(data);
-  renderPrivateChat();
-  await loadMessagesPage();
- }catch(error){
-  alert("Message could not be sent: "+error.message);
- }finally{
-  btn.disabled=false;btn.textContent="Send";
- }
-}
-function closePrivateChat(){
- activeChatUser=null;
- privateChatMessages=[];
- $("privateChatPanel").classList.add("hidden");
- $("messagesListPanel").classList.remove("hidden");
- loadMessagesPage();
-}
-$("chatBackBtn").addEventListener("click",closePrivateChat);
-$("messageSearch").addEventListener("input",renderMessageUsers);
-$("chatForm").addEventListener("submit",e=>{
- e.preventDefault();
- sendPrivateMessage();
-});
-
 /* NAVIGATION */
 function showView(view){
- ["home","explore","reels","help","activity","profile","messages"].forEach(name=>{
-  $(name+"View").classList.toggle("hidden",name!==view);
- });
+ ["home","explore","reels","help","activity","profile"].forEach(name=>$(name+"View").classList.toggle("hidden",name!==view));
  document.querySelectorAll("nav button").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
  if(view==="profile")renderAll();
  if(view==="activity")loadNotifications();
  if(view==="help")loadHelpPosts().catch(e=>{$("helpFeed").innerHTML=`<div class="message">Could not load Help Circle: ${escapeHTML(e.message)}</div>`});
- if(view==="messages")loadMessagesPage();
+ if(view==="home")loadStories().catch(e=>{$("storiesRow").innerHTML=`<div class="message">Could not load Stories: ${escapeHTML(e.message)}</div>`});
  if(view==="reels"){
   if(!allReels.length)loadReels().catch(e=>{$("reelsFeed").innerHTML=`<div class="message">Could not load Reels: ${escapeHTML(e.message)}</div>`});
   else setupReelAutoplay();
@@ -950,47 +998,22 @@ document.querySelector("nav").addEventListener("click",e=>{
  const btn=e.target.closest("button[data-view]");if(!btn)return;
  const view=btn.dataset.view;
  if(view==="create"){showView("home");$("postText").focus();window.scrollTo({top:0,behavior:"smooth"})}
- else{
-  if(view==="explore")closePeopleList();
-  if(view==="messages"){
-   activeChatUser=null;
-   $("privateChatPanel").classList.add("hidden");
-   $("messagesListPanel").classList.remove("hidden");
-  }
-  showView(view);window.scrollTo({top:0,behavior:"smooth"});
- }
+ else{if(view==="explore")closePeopleList();showView(view);window.scrollTo({top:0,behavior:"smooth"})}
 });
 $("searchInput").addEventListener("input",()=>{
- filterPosts();renderSocial();
- if($("searchInput").value.trim())showView("explore");
+ filterPosts();renderSocial();if($("searchInput").value.trim())showView("explore");
 });
-$("mediaInput").addEventListener("change",e=>{
- const file=e.target.files[0];$("fileName").textContent=file?"Selected: "+file.name:"";
-});
-$("reelInput").addEventListener("change",e=>{
- const file=e.target.files[0];$("reelFileName").textContent=file?"Selected: "+file.name:"";
-});
+$("mediaInput").addEventListener("change",e=>{const file=e.target.files[0];$("fileName").textContent=file?"Selected: "+file.name:""});
+$("reelInput").addEventListener("change",e=>{const file=e.target.files[0];$("reelFileName").textContent=file?"Selected: "+file.name:""});
 
 /* CLICK HANDLERS */
 document.addEventListener("click",async e=>{
- const openChat=e.target.closest("[data-open-chat]");
- if(openChat){
-  try{await openPrivateChat(openChat.dataset.openChat)}
-  catch(error){$("messagesError").innerHTML=`<div class="message-error">${escapeHTML(error.message)}</div>`}
-  return;
- }
+ const storyButton=e.target.closest("[data-open-story]");
+ if(storyButton){openStoryGroup(storyButton.dataset.openStory);return}
  const followButton=e.target.closest("[data-follow-user]");
- if(followButton){
-  const userId=followButton.dataset.followUser;followButton.disabled=true;
-  try{await toggleFollow(userId)}catch(error){alert("Follow action failed: "+error.message)}
-  return;
- }
+ if(followButton){const userId=followButton.dataset.followUser;followButton.disabled=true;try{await toggleFollow(userId)}catch(error){alert("Follow action failed: "+error.message)}return}
  const soundButton=e.target.closest("[data-reel-sound]");
- if(soundButton){
-  const video=document.querySelector(`[data-reel-video="${soundButton.dataset.reelSound}"]`);
-  if(video){video.muted=!video.muted;soundButton.textContent=video.muted?"🔇":"🔊";if(video.paused)video.play().catch(()=>{})}
-  return;
- }
+ if(soundButton){const video=document.querySelector(`[data-reel-video="${soundButton.dataset.reelSound}"]`);if(video){video.muted=!video.muted;soundButton.textContent=video.muted?"🔇":"🔊";if(video.paused)video.play().catch(()=>{})}return}
  const reelLike=e.target.closest("[data-reel-like]");
  if(reelLike){reelLike.disabled=true;try{await toggleReelLike(reelLike.dataset.reelLike)}catch(error){alert("Reel Like failed: "+error.message)}return}
  const reelShare=e.target.closest("[data-reel-share]");
@@ -1009,40 +1032,26 @@ document.addEventListener("click",async e=>{
  if(!button)return;
  const article=button.closest("[data-post]");if(!article)return;
  const postId=article.dataset.post,action=button.dataset.action;
- try{
-  if(action==="like")await toggleLike(postId);
-  if(action==="delete")await deletePost(postId);
-  if(action==="comments")article.querySelector('input[name="comment"]').focus();
- }catch(error){alert("Action failed: "+error.message)}
+ try{if(action==="like")await toggleLike(postId);if(action==="delete")await deletePost(postId);if(action==="comments")article.querySelector('input[name="comment"]').focus()}
+ catch(error){alert("Action failed: "+error.message)}
 });
 
 /* FORM SUBMISSIONS */
 document.addEventListener("submit",async e=>{
  if(e.target.matches(".comment-form")){
-  e.preventDefault();
-  const article=e.target.closest("[data-post]"),input=e.target.elements.comment,value=input.value.trim();
-  if(!value)return;
+  e.preventDefault();const article=e.target.closest("[data-post]"),input=e.target.elements.comment,value=input.value.trim();if(!value)return;
   const submit=e.target.querySelector("button");submit.disabled=true;
-  try{await saveComment(article.dataset.post,value)}catch(error){alert("Comment failed: "+error.message)}
-  finally{submit.disabled=false}
-  return;
+  try{await saveComment(article.dataset.post,value)}catch(error){alert("Comment failed: "+error.message)}finally{submit.disabled=false}return;
  }
  if(e.target.matches(".reel-comment-form")){
-  e.preventDefault();
-  const reelId=e.target.dataset.reelCommentForm,input=e.target.elements.comment,value=input.value.trim();
-  if(!value)return;
+  e.preventDefault();const reelId=e.target.dataset.reelCommentForm,input=e.target.elements.comment,value=input.value.trim();if(!value)return;
   const submit=e.target.querySelector("button");submit.disabled=true;
-  try{await saveReelComment(reelId,value)}catch(error){alert("Reel comment failed: "+error.message)}
-  finally{submit.disabled=false}
-  return;
+  try{await saveReelComment(reelId,value)}catch(error){alert("Reel comment failed: "+error.message)}finally{submit.disabled=false}return;
  }
  if(e.target.matches(".help-response-form")){
-  e.preventDefault();
-  const postId=e.target.dataset.helpResponse,input=e.target.elements.message,message=input.value.trim();
-  if(!message)return;
+  e.preventDefault();const postId=e.target.dataset.helpResponse,input=e.target.elements.message,message=input.value.trim();if(!message)return;
   const submit=e.target.querySelector("button");submit.disabled=true;
-  try{await sendHelpResponse(postId,message)}catch(error){alert("Could not send response: "+error.message)}
-  finally{submit.disabled=false}
+  try{await sendHelpResponse(postId,message)}catch(error){alert("Could not send response: "+error.message)}finally{submit.disabled=false}
  }
 });
 
@@ -1062,7 +1071,10 @@ async function startApp(){
   await loadPosts();
   await loadReels();
   await loadHelpPosts();
-  await loadMessagesPage().catch(error=>console.error("Messages load:",error));
+  await loadStories().catch(error=>{
+   console.error("Stories could not load:",error);
+   $("storiesRow").innerHTML=`<div class="message">Could not load Stories: ${escapeHTML(error.message)}</div>`;
+  });
 
   db.channel("v-world-live-feed")
    .on("postgres_changes",{event:"*",schema:"public",table:"posts"},()=>loadPosts())
@@ -1075,22 +1087,8 @@ async function startApp(){
    .on("postgres_changes",{event:"*",schema:"public",table:"reel_comments"},()=>loadReels())
    .on("postgres_changes",{event:"*",schema:"public",table:"help_posts"},()=>loadHelpPosts())
    .on("postgres_changes",{event:"*",schema:"public",table:"help_responses"},()=>loadHelpPosts())
-   .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{
-    const msg=payload.new;
-    if(msg&&(msg.sender_id===currentUser.id||msg.receiver_id===currentUser.id)){
-     if(activeChatUser&&(msg.sender_id===activeChatUser.id||msg.receiver_id===activeChatUser.id)){
-      loadPrivateChat();
-     }else{
-      loadMessagesPage();
-     }
-    }
-   })
-   .on("postgres_changes",{event:"UPDATE",schema:"public",table:"messages"},payload=>{
-    const msg=payload.new;
-    if(msg&&(msg.sender_id===currentUser.id||msg.receiver_id===currentUser.id)){
-     if(!activeChatUser)loadMessagesPage();
-    }
-   })
+   .on("postgres_changes",{event:"*",schema:"public",table:"stories"},()=>loadStories())
+   .on("postgres_changes",{event:"*",schema:"public",table:"story_views"},()=>loadStories())
    .subscribe();
  }catch(error){
   $("connectionStatus").textContent="Connection problem";
