@@ -1,9 +1,0 @@
-{
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "v-world-app",
-  "compatibility_date": "2026-12-06",
-  "assets": {
-    "directory": "./",
-    "not_found_handling": "single-page-application"
-  }
-}
