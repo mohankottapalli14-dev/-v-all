@@ -41,7 +41,7 @@ button:disabled{opacity:.5}
 .comment-form{display:flex;gap:7px}
 .comment-form input{min-width:0;flex:1;border:1px solid #ddd;border-radius:20px;padding:10px}
 .comment-form button{padding:9px 13px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:9px 2px;box-shadow:0 -3px 15px #2222;z-index:10;overflow-x:auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 2px;box-shadow:0 -3px 15px #2222;z-index:10;overflow-x:auto}
 nav button{background:none;color:#5b4eb3;padding:4px 5px;font-size:10px;border-radius:10px;min-width:43px;white-space:nowrap}
 nav button.active{background:#eeeaff;color:#3924a0}
 nav span{display:block;font-size:18px;margin-bottom:3px}
@@ -120,40 +120,25 @@ h3{margin-bottom:13px}
 .help-response-form{display:flex;gap:7px;margin-top:10px}
 .help-response-form input{min-width:0;flex:1;padding:10px;border:1px solid #ddd;border-radius:20px}
 .help-response-form button{padding:9px 12px}
-.help-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
 /* PRIVATE MESSAGES */
-.chat-layout{background:white;border-radius:17px;overflow:hidden;box-shadow:0 4px 15px #2221}
-.chat-toolbar{padding:13px;border-bottom:1px solid #eee;display:flex;gap:8px;align-items:center}
-.chat-toolbar input{min-width:0;flex:1;border:1px solid #ddd;border-radius:20px;padding:11px}
-.chat-user-list{max-height:55vh;overflow-y:auto}
-.chat-user{display:flex;align-items:center;gap:11px;padding:13px;border-bottom:1px solid #f0f0f5;cursor:pointer}
-.chat-user:active{background:#f2efff}
-.chat-user-info{flex:1;min-width:0}
-.chat-user-info .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chat-preview{font-size:12px;color:#888;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chat-unread{background:#7045cf;color:white;border-radius:20px;padding:3px 7px;font-size:11px}
-.chat-window{display:flex;flex-direction:column;min-height:55vh}
-.chat-header{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee}
-.chat-header-info{flex:1;min-width:0}
-.chat-header-info .muted{margin-top:4px}
-.chat-back{background:#eeeaff;color:#5541a8;padding:9px 12px}
-.chat-messages{padding:14px;flex:1;min-height:300px;max-height:55vh;overflow-y:auto;background:#f7f6fc}
-.chat-bubble-row{display:flex;margin:9px 0}
-.chat-bubble-row.mine{justify-content:flex-end}
-.chat-bubble{max-width:82%;padding:10px 12px;border-radius:15px;background:white;box-shadow:0 2px 7px #2221;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
-.chat-bubble-row.mine .chat-bubble{background:#e9e4ff;color:#30245f}
-.chat-bubble-time{font-size:10px;color:#888;text-align:right;margin-top:5px}
-.chat-compose{display:flex;gap:8px;padding:12px;border-top:1px solid #eee;background:white}
-.chat-compose input{min-width:0;flex:1;border:1px solid #ddd;border-radius:22px;padding:12px;font-size:14px}
-.chat-compose button{padding:10px 15px}
-.chat-empty{padding:35px 15px;text-align:center;color:#888;font-size:14px}
-@media(max-width:380px){
- nav button{font-size:9px;min-width:39px;padding:4px 2px}
- .reel-card{height:65vh;min-height:380px}
- nav{justify-content:flex-start}
- nav button{flex:1}
-}
+.messages-toolbar{display:flex;gap:8px;margin:12px 0}
+.messages-toolbar input{flex:1;min-width:0;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:14px}
+.message-user{display:flex;align-items:center;gap:11px;background:white;padding:13px;border-radius:15px;margin-bottom:10px;box-shadow:0 3px 12px #2221}
+.message-user .person-info{flex:1;min-width:0}
+.message-user button{padding:9px 13px;font-size:12px}
+.chat-header{display:flex;align-items:center;gap:10px;background:white;padding:12px;border-radius:15px;margin-bottom:12px}
+.chat-header .person-info{flex:1}
+.chat-window{background:white;border-radius:15px;padding:12px;min-height:260px;max-height:52vh;overflow-y:auto;margin-bottom:12px}
+.chat-bubble{max-width:82%;padding:10px 13px;border-radius:15px;margin:8px 0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.chat-bubble.mine{margin-left:auto;background:#e9e4ff;color:#30245f;border-bottom-right-radius:4px}
+.chat-bubble.theirs{margin-right:auto;background:#f0f1f7;color:#292943;border-bottom-left-radius:4px}
+.chat-time{font-size:10px;color:#888;margin-top:5px;text-align:right}
+.chat-compose{display:flex;gap:8px}
+.chat-compose textarea{flex:1;min-width:0;min-height:44px;max-height:110px;resize:vertical;border:1px solid #ddd;border-radius:13px;padding:12px;font:14px Arial}
+.chat-compose button{align-self:flex-end}
+.message-error{background:#fff0f0;color:#a22;padding:12px;border-radius:12px;font-size:13px;margin-bottom:12px}
+@media(max-width:380px){nav button{font-size:9px;min-width:39px;padding:4px 2px}.reel-card{height:65vh;min-height:380px}.message-user button{padding:8px}}
 </style>
 </head>
 <body>
@@ -171,7 +156,9 @@ h3{margin-bottom:13px}
   <div class="create">
     <textarea id="postText" placeholder="Share something with your world..."></textarea>
     <div class="actions">
-      <label class="file-label">📷 Photo / Video<input type="file" id="mediaInput" accept="image/*,video/*"></label>
+      <label class="file-label">📷 Photo / Video
+        <input type="file" id="mediaInput" accept="image/*,video/*">
+      </label>
       <button id="shareBtn" onclick="addPost()">Share Post</button>
     </div>
     <div id="fileName"></div>
@@ -183,95 +170,133 @@ h3{margin-bottom:13px}
   <div id="exploreMain">
     <div class="welcome">Explore 🌎</div>
     <div class="sub">Discover people and posts from your world.</div>
-    <div class="people-section"><h3>People you may know 👥</h3><div id="peopleList"><div class="message">Loading people...</div></div></div>
-    <h3>Explore Posts</h3><div id="exploreFeed"></div>
+    <div class="people-section">
+      <h3>People you may know 👥</h3>
+      <div id="peopleList"><div class="message">Loading people...</div></div>
+    </div>
+    <h3>Explore Posts</h3>
+    <div id="exploreFeed"></div>
   </div>
   <div id="peopleListPanel" class="hidden">
-    <div class="people-list-title"><button class="secondary" onclick="closePeopleList()">← Back</button><h3 id="peopleListHeading">People</h3></div>
+    <div class="people-list-title">
+      <button class="secondary" onclick="closePeopleList()">← Back</button>
+      <h3 id="peopleListHeading">People</h3>
+    </div>
     <div id="peopleListResults"></div>
   </div>
 </section>
 
 <section id="reelsView" class="hidden">
-  <div class="welcome">V WORLD Reels 🎬</div><div class="sub">Watch, create and share short videos.</div>
+  <div class="welcome">V WORLD Reels 🎬</div>
+  <div class="sub">Watch, create and share short videos.</div>
   <div class="reel-upload">
     <h3>＋ Create a Reel</h3>
     <textarea id="reelCaption" maxlength="500" placeholder="Write a caption for your Reel..."></textarea>
     <div class="reel-upload-row">
-      <label class="reel-file">🎬 Choose Video<input type="file" id="reelInput" accept="video/mp4,video/webm,video/quicktime,video/*"></label>
+      <label class="reel-file">🎬 Choose Video
+        <input type="file" id="reelInput" accept="video/mp4,video/webm,video/quicktime,video/*">
+      </label>
       <button id="uploadReelBtn" onclick="uploadReel()">Upload Reel</button>
     </div>
-    <div id="reelFileName"></div><div class="muted" style="margin-top:8px">Video limit: 50 MB.</div>
+    <div id="reelFileName"></div>
+    <div class="muted" style="margin-top:8px">Video limit: 50 MB.</div>
   </div>
   <div class="reel-hint">⬆️ Swipe up for the next Reel • Videos play automatically</div>
   <div id="reelsFeed" class="reels-feed"><div class="message">Loading Reels...</div></div>
 </section>
 
 <section id="helpView" class="hidden">
-  <div class="welcome">Help Circle 🤝</div><div class="sub">Ask for help. Offer help. Connect with people.</div>
+  <div class="welcome">Help Circle 🤝</div>
+  <div class="sub">Ask for help. Offer help. Connect with people.</div>
   <div class="help-box">
     <h3>Share Your Help</h3>
     <label>What would you like to do?</label>
-    <select id="helpType"><option value="need">నాకు సహాయం కావాలి</option><option value="offer">నేను సహాయం చేయగలను</option></select>
+    <select id="helpType">
+      <option value="need">నాకు సహాయం కావాలి</option>
+      <option value="offer">నేను సహాయం చేయగలను</option>
+    </select>
     <label>Category</label>
-    <select id="helpCategory"><option>Jobs</option><option>Education</option><option>Skills</option><option>Local Help</option><option>Other</option></select>
-    <label>Title</label><input id="helpTitle" maxlength="100" placeholder="What help do you need or offer?">
-    <label>Description</label><textarea id="helpDescription" maxlength="1000" placeholder="Explain more..."></textarea>
-    <label>Location (optional)</label><input id="helpLocation" maxlength="100" placeholder="Village / Town / District">
+    <select id="helpCategory">
+      <option>Jobs</option><option>Education</option><option>Skills</option><option>Local Help</option><option>Other</option>
+    </select>
+    <label>Title</label>
+    <input id="helpTitle" maxlength="100" placeholder="What help do you need or offer?">
+    <label>Description</label>
+    <textarea id="helpDescription" maxlength="1000" placeholder="Explain more..."></textarea>
+    <label>Location (optional)</label>
+    <input id="helpLocation" maxlength="100" placeholder="Village / Town / District">
     <button id="helpSubmitBtn" onclick="createHelpPost()">Share with Help Circle</button>
   </div>
-  <h3>Community Help Posts 🌍</h3><div id="helpFeed"><div class="message">Loading Help Circle...</div></div>
+  <h3>Community Help Posts 🌍</h3>
+  <div id="helpFeed"><div class="message">Loading Help Circle...</div></div>
 </section>
 
 <section id="activityView" class="hidden">
-  <div class="welcome">Your Activity 🔔 <span id="unreadCount"></span></div><div class="sub">Likes and comments on your posts.</div>
-  <div class="activity-heading"><strong>Notifications</strong><button class="secondary" id="markAllBtn">Mark all as read</button></div>
+  <div class="welcome">Your Activity 🔔 <span id="unreadCount"></span></div>
+  <div class="sub">Likes and comments on your posts.</div>
+  <div class="activity-heading">
+    <strong>Notifications</strong>
+    <button class="secondary" id="markAllBtn">Mark all as read</button>
+  </div>
   <div id="notificationsList"><div class="message">Loading notifications...</div></div>
-  <h3 style="margin-top:22px">Your Recent Posts</h3><div id="activityPosts"></div>
+  <h3 style="margin-top:22px">Your Recent Posts</h3>
+  <div id="activityPosts"></div>
 </section>
 
 <section id="profileView" class="hidden">
   <div class="welcome">My Profile 👤</div>
   <div class="panel">
     <div class="profile-top">
-      <div class="avatar" id="profileAvatar">V</div><div class="name" id="profileTitle">V WORLD User</div><div class="muted" id="profileUsername"></div>
+      <div class="avatar" id="profileAvatar">V</div>
+      <div class="name" id="profileTitle">V WORLD User</div>
+      <div class="muted" id="profileUsername"></div>
       <div class="social-stats">
         <button class="stat-button" onclick="showPeopleList('followers',currentUser.id)"><strong id="followerCount">0</strong><span>Followers</span></button>
         <button class="stat-button" onclick="showPeopleList('following',currentUser.id)"><strong id="followingCount">0</strong><span>Following</span></button>
       </div>
     </div>
-    <label>Display Name</label><input class="field" id="displayName" maxlength="40" placeholder="Your name">
-    <label>Bio</label><textarea class="field" id="bio" maxlength="160" placeholder="Tell people about yourself"></textarea>
-    <label>Profile Photo</label><input class="field" type="file" id="avatarInput" accept="image/*">
-    <button onclick="saveProfile()">Save Profile</button><div id="profileMessage" class="muted"></div>
+    <label>Display Name</label>
+    <input class="field" id="displayName" maxlength="40" placeholder="Your name">
+    <label>Bio</label>
+    <textarea class="field" id="bio" maxlength="160" placeholder="Tell people about yourself"></textarea>
+    <label>Profile Photo</label>
+    <input class="field" type="file" id="avatarInput" accept="image/*">
+    <button onclick="saveProfile()">Save Profile</button>
+    <div id="profileMessage" class="muted"></div>
   </div>
-  <h3>My Posts</h3><div id="myPosts"></div>
+  <h3>My Posts</h3>
+  <div id="myPosts"></div>
 </section>
 
-<!-- PRIVATE MESSAGES -->
 <section id="messagesView" class="hidden">
-  <div class="welcome">Private Messages 💬</div>
-  <div class="sub">Send private messages to people on V WORLD.</div>
-  <div id="chatListPanel" class="chat-layout">
-    <div class="chat-toolbar">
-      <input id="chatSearchInput" placeholder="Search people...">
-      <button onclick="loadChatUsers()">Refresh</button>
+  <div class="welcome">Messages 💬 <span id="messageUnreadBadge"></span></div>
+  <div class="sub">Find people and start a private conversation.</div>
+  <div id="messagesError"></div>
+  <div id="messagesListPanel">
+    <div class="messages-toolbar">
+      <input id="messageSearch" placeholder="Search people..." autocomplete="off">
+      <button onclick="loadMessagesPage()">↻</button>
     </div>
-    <div id="chatUserList" class="chat-user-list"><div class="message">Loading people...</div></div>
+    <h3>People on V WORLD</h3>
+    <div id="messageUsersList"><div class="message">Loading users...</div></div>
   </div>
-  <div id="chatWindowPanel" class="chat-layout hidden">
+  <div id="privateChatPanel" class="hidden">
     <div class="chat-header">
-      <button class="chat-back" onclick="backToChatList()">←</button>
-      <div id="chatHeaderAvatar"></div>
-      <div class="chat-header-info"><div class="name" id="chatHeaderName">Chat</div><div class="muted" id="chatHeaderUsername"></div></div>
+      <button class="secondary" id="chatBackBtn">←</button>
+      <div id="chatUserAvatar"></div>
+      <div class="person-info">
+        <div class="name" id="chatUserName">User</div>
+        <div class="muted" id="chatUserStatus">Private chat</div>
+      </div>
     </div>
-    <div id="chatMessages" class="chat-messages"><div class="chat-empty">Loading messages...</div></div>
-    <form id="chatComposeForm" class="chat-compose">
-      <input id="chatMessageInput" maxlength="5000" placeholder="Write a private message..." autocomplete="off" required>
+    <div id="chatWindow" class="chat-window"><div class="message">Loading messages...</div></div>
+    <form id="chatForm" class="chat-compose">
+      <textarea id="chatMessageInput" maxlength="2000" placeholder="Write a message..." required></textarea>
       <button id="chatSendBtn" type="submit">Send</button>
     </form>
   </div>
 </section>
+
 <footer></footer>
 </main>
 
@@ -287,13 +312,13 @@ h3{margin-bottom:13px}
 </nav>
 
 <script>
-const SUPABASE_URL="https://jelejfcgevnltktbxqos.supabase.co";
+  const SUPABASE_URL="https://jelejfcgevnltktbxqos.supabase.co";
 const SUPABASE_KEY="sb_publishable_KqxC_VQQ7wZ6sRKBFlGE7g_QJfdVbU6";
 const BUCKET="v-world-media";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,myProfile=null,allPosts=[],allNotifications=[],socialProfiles=[],allFollows=[],peopleListMode=null,allReels=[],reelObserver=null,allHelpPosts=[];
-let chatUsers=[],activeChatUser=null,chatRealtimeChannel=null,chatRefreshTimer=null;
+let allMessageProfiles=[],messageRows=[],activeChatUser=null,privateChatMessages=[];
 const $=id=>document.getElementById(id);
 
 function escapeHTML(value){
@@ -347,7 +372,9 @@ async function loadSocialData(){
  ]);
  if(profileResult.error)throw profileResult.error;
  if(followResult.error)throw followResult.error;
- socialProfiles=profileResult.data||[];allFollows=followResult.data||[];renderSocial();
+ socialProfiles=profileResult.data||[];
+ allFollows=followResult.data||[];
+ renderSocial();
 }
 function isFollowing(userId){return allFollows.some(f=>f.follower_id===currentUser.id&&f.following_id===userId)}
 function getFollowerCount(userId){return allFollows.filter(f=>f.following_id===userId).length}
@@ -359,13 +386,19 @@ function followButtonHTML(userId){
 }
 function personCardHTML(profile){
  if(!profile)return "";
- return `<div class="person-card">${avatarHTML(profile)}<div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div><div class="muted">@${escapeHTML(profile.username||"user")}</div><div class="muted">${getFollowerCount(profile.id)} followers</div></div>${followButtonHTML(profile.id)}</div>`;
+ return `<div class="person-card">${avatarHTML(profile)}
+ <div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div>
+ <div class="muted">@${escapeHTML(profile.username||"user")}</div>
+ <div class="muted">${getFollowerCount(profile.id)} followers</div></div>${followButtonHTML(profile.id)}</div>`;
 }
 function renderSocial(){
  const term=$("searchInput").value.trim().toLowerCase();
  const people=socialProfiles.filter(p=>(p.display_name||"").toLowerCase().includes(term)||(p.username||"").toLowerCase().includes(term));
  $("peopleList").innerHTML=people.length?people.map(personCardHTML).join(""):'<div class="message">No people found.</div>';
- if(myProfile){$("followerCount").textContent=getFollowerCount(currentUser.id);$("followingCount").textContent=getFollowingCount(currentUser.id)}
+ if(myProfile){
+  $("followerCount").textContent=getFollowerCount(currentUser.id);
+  $("followingCount").textContent=getFollowingCount(currentUser.id);
+ }
  if(peopleListMode)renderPeopleList();
 }
 async function toggleFollow(userId){
@@ -382,7 +415,11 @@ async function toggleFollow(userId){
 }
 function showPeopleList(type,userId){
  if(!currentUser)return;
- peopleListMode={type,userId};$("exploreMain").classList.add("hidden");$("peopleListPanel").classList.remove("hidden");showView("explore");renderPeopleList();
+ peopleListMode={type,userId};
+ $("exploreMain").classList.add("hidden");
+ $("peopleListPanel").classList.remove("hidden");
+ showView("explore");
+ renderPeopleList();
 }
 function renderPeopleList(){
  if(!peopleListMode)return;
@@ -392,7 +429,12 @@ function renderPeopleList(){
  $("peopleListHeading").textContent=type==="followers"?"Followers":"Following";
  $("peopleListResults").innerHTML=people.length?people.map(personCardHTML).join(""):`<div class="message">No ${type} yet.</div>`;
 }
-function closePeopleList(){peopleListMode=null;$("peopleListPanel").classList.add("hidden");$("exploreMain").classList.remove("hidden");renderSocial()}
+function closePeopleList(){
+ peopleListMode=null;
+ $("peopleListPanel").classList.add("hidden");
+ $("exploreMain").classList.remove("hidden");
+ renderSocial();
+}
 
 /* POSTS */
 async function loadPosts(){
@@ -446,7 +488,8 @@ function renderAll(){
  if(myProfile){
   $("profileTitle").textContent=myProfile.display_name||"V WORLD User";
   $("profileUsername").textContent="@"+myProfile.username;
-  $("displayName").value=myProfile.display_name||"";$("bio").value=myProfile.bio||"";
+  $("displayName").value=myProfile.display_name||"";
+  $("bio").value=myProfile.bio||"";
   $("profileAvatar").innerHTML=myProfile.avatar_path?`<img src="${escapeHTML(myProfile.avatar_path)}" alt="Profile">`:escapeHTML((myProfile.display_name||"V").charAt(0).toUpperCase());
  }
  filterPosts();renderSocial();
@@ -461,25 +504,35 @@ function filterPosts(){
 async function loadNotifications(){
  const {data,error}=await db.from("notifications").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
  if(error){console.error(error);$("notificationsList").innerHTML=`<div class="message">Could not load notifications: ${escapeHTML(error.message)}</div>`;return}
- const notifications=data||[],actorIds=[...new Set(notifications.map(n=>n.actor_id).filter(Boolean))];let profiles={};
- if(actorIds.length){const result=await db.from("profiles").select("id,display_name,username").in("id",actorIds);if(!result.error)(result.data||[]).forEach(p=>profiles[p.id]=p)}
- allNotifications=notifications.map(n=>({...n,actorProfile:profiles[n.actor_id]||null}));renderNotifications();
+ const notifications=data||[],actorIds=[...new Set(notifications.map(n=>n.actor_id).filter(Boolean))];
+ let profiles={};
+ if(actorIds.length){
+  const result=await db.from("profiles").select("id,display_name,username").in("id",actorIds);
+  if(!result.error)(result.data||[]).forEach(p=>profiles[p.id]=p);
+ }
+ allNotifications=notifications.map(n=>({...n,actorProfile:profiles[n.actor_id]||null}));
+ renderNotifications();
 }
 function renderNotifications(){
  const unread=allNotifications.filter(n=>!n.is_read).length;
  $("unreadCount").innerHTML=unread?`<span class="count-badge">${unread} new</span>`:"";
  $("notificationsList").innerHTML=allNotifications.length?allNotifications.map(n=>{
   const actor=n.actorProfile?.display_name||"V WORLD User",icon=n.type==="like"?"❤️":"💬";
-  return `<div class="notification ${n.is_read?"":"unread"}" data-notification-id="${escapeHTML(n.id)}"><div class="notification-icon">${icon}</div><div class="notification-text"><strong>${escapeHTML(actor)}</strong> ${escapeHTML(n.message||(n.type==="like"?"liked your post":"commented on your post"))}<div class="notification-time">${timeAgo(n.created_at)}</div></div>${n.is_read?"":'<div class="unread-dot"></div>'}</div>`;
- }).join(""):'<div class="message">No notifications yet. 🔔</div>';
+  return `<div class="notification ${n.is_read?"":"unread"}" data-notification-id="${escapeHTML(n.id)}">
+  <div class="notification-icon">${icon}</div><div class="notification-text"><strong>${escapeHTML(actor)}</strong>
+  ${escapeHTML(n.message||(n.type==="like"?"liked your post":"commented on your post"))}
+  <div class="notification-time">${timeAgo(n.created_at)}</div></div>${n.is_read?"":'<div class="unread-dot"></div>'}</div>`;
+ }).join(""):'<div class="message">No notifications yet. When someone likes or comments on your post, it will appear here. 🔔</div>';
 }
 async function markNotificationRead(id){
  const {error}=await db.from("notifications").update({is_read:true}).eq("id",id).eq("user_id",currentUser.id);
- if(error){alert("Could not update notification: "+error.message);return}await loadNotifications();
+ if(error){alert("Could not update notification: "+error.message);return}
+ await loadNotifications();
 }
 async function markAllNotificationsRead(){
  const {error}=await db.from("notifications").update({is_read:true}).eq("user_id",currentUser.id).eq("is_read",false);
- if(error){alert("Could not update notifications: "+error.message);return}await loadNotifications();
+ if(error){alert("Could not update notifications: "+error.message);return}
+ await loadNotifications();
 }
 $("markAllBtn").addEventListener("click",markAllNotificationsRead);
 
@@ -502,7 +555,7 @@ async function addPost(){
   const result=await db.from("posts").insert({user_id:currentUser.id,content:content||null,media_path:mediaPath,media_type:mediaType});
   if(result.error){if(mediaPath)await db.storage.from(BUCKET).remove([mediaPath]);throw result.error}
   $("postText").value="";$("mediaInput").value="";$("fileName").textContent="";
-  alert("Your post was shared successfully!");await loadPosts();
+  alert("Your post was shared successfully! 🎉");await loadPosts();
  }catch(error){alert("Could not share post: "+error.message)}
  finally{$("shareBtn").disabled=false;$("shareBtn").textContent="Share Post"}
 }
@@ -518,11 +571,13 @@ async function toggleLike(postId){
  await loadPosts();
 }
 async function deletePost(postId){
- const post=allPosts.find(p=>p.id===postId);if(!post||post.user_id!==currentUser.id)return;
+ const post=allPosts.find(p=>p.id===postId);
+ if(!post||post.user_id!==currentUser.id)return;
  if(!confirm("Delete this post?"))return;
  const {error}=await db.from("posts").delete().eq("id",postId);
  if(error){alert(error.message);return}
- if(post.media_path)await db.storage.from(BUCKET).remove([post.media_path]);await loadPosts();
+ if(post.media_path)await db.storage.from(BUCKET).remove([post.media_path]);
+ await loadPosts();
 }
 
 /* PROFILE */
@@ -541,11 +596,12 @@ async function saveProfile(){
    avatarPath=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
   }
   const {data,error}=await db.from("profiles").update({display_name:displayName,bio,avatar_path:avatarPath,updated_at:new Date().toISOString()}).eq("id",currentUser.id).select().single();
-  if(error)throw error;myProfile=data;$("profileMessage").textContent="Profile updated successfully!";renderAll();await loadSocialData();
+  if(error)throw error;
+  myProfile=data;$("profileMessage").textContent="Profile updated successfully!";
+  renderAll();await loadSocialData();await loadMessagesPage();
  }catch(error){$("profileMessage").textContent="Error: "+error.message}
 }
-</script>
-<script>
+
 /* REELS */
 async function loadReels(){
  const oldFeed=$("reelsFeed"),oldScroll=oldFeed.scrollTop;
@@ -627,7 +683,8 @@ async function uploadReel(){
   const result=await db.from("reels").insert({user_id:currentUser.id,video_path:videoPath,caption});
   if(result.error){await db.storage.from(BUCKET).remove([videoPath]);throw result.error}
   $("reelInput").value="";$("reelCaption").value="";$("reelFileName").textContent="";
-  alert("Your Reel was uploaded successfully!");await loadReels();showView("reels");window.scrollTo({top:0,behavior:"smooth"});
+  alert("Your Reel was uploaded successfully! 🎉");
+  await loadReels();showView("reels");window.scrollTo({top:0,behavior:"smooth"});
  }catch(error){alert("Could not upload Reel: "+error.message)}
  finally{btn.disabled=false;btn.textContent="Upload Reel"}
 }
@@ -679,10 +736,12 @@ async function loadHelpPosts(){
  ]);
  if(profilesResult.error)throw profilesResult.error;
  if(responsesResult.error)throw responsesResult.error;
- const responseUsers=[...new Set((responsesResult.data||[]).map(r=>r.user_id))];let responseProfiles={};
+ const responseUsers=[...new Set((responsesResult.data||[]).map(r=>r.user_id))];
+ let responseProfiles={};
  if(responseUsers.length){
   const rp=await db.from("profiles").select("id,display_name").in("id",responseUsers);
-  if(rp.error)throw rp.error;(rp.data||[]).forEach(p=>responseProfiles[p.id]=p);
+  if(rp.error)throw rp.error;
+  (rp.data||[]).forEach(p=>responseProfiles[p.id]=p);
  }
  const profiles={};(profilesResult.data||[]).forEach(p=>profiles[p.id]=p);
  allHelpPosts=posts.map(p=>({...p,profile:profiles[p.user_id]||null,responses:(responsesResult.data||[]).filter(r=>r.help_post_id===p.id).map(r=>({...r,profile:responseProfiles[r.user_id]||null}))}));
@@ -693,11 +752,14 @@ function renderHelpPosts(){
   const responses=p.responses.map(r=>`<div class="comment"><strong>${escapeHTML(r.profile?.display_name||"User")}:</strong> ${escapeHTML(r.message)}<div class="time">${timeAgo(r.created_at)}</div></div>`).join("");
   return `<article class="help-card" data-help-card="${escapeHTML(p.id)}">
   <div class="post-head">${avatarHTML(p.profile)}<div><div class="name">${escapeHTML(p.profile?.display_name||"V WORLD User")}</div><div class="time">${timeAgo(p.created_at)}</div></div></div>
-  <span class="help-tag">${p.post_type==="need"?"🆘 Need Help":"💜 Offering Help"}</span><span class="help-tag">${escapeHTML(p.category)}</span>
-  <h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.description).replace(/\n/g,"<br>")}</p>
+  <span class="help-tag">${p.post_type==="need"?"🆘 Need Help":"💜 Offering Help"}</span>
+  <span class="help-tag">${escapeHTML(p.category)}</span>
+  <h3>${escapeHTML(p.title)}</h3>
+  <p>${escapeHTML(p.description).replace(/\n/g,"<br>")}</p>
   ${p.location?`<div class="muted">📍 ${escapeHTML(p.location)}</div>`:""}
   <div class="muted" style="margin-top:8px">Status: ${escapeHTML(p.status)}</div>
-  ${p.status==="open"?`<div class="help-response"><strong>Responses (${p.responses.length})</strong><div class="comment-list">${responses||'<div class="muted">No responses yet.</div>'}</div>
+  ${p.status==="open"?`<div class="help-response"><strong>Responses (${p.responses.length})</strong>
+  <div class="comment-list">${responses||'<div class="muted">No responses yet.</div>'}</div>
   <form class="help-response-form" data-help-response="${escapeHTML(p.id)}"><input name="message" maxlength="500" placeholder="Write your response..." required><button type="submit">Send</button></form></div>`:'<div class="muted" style="margin-top:12px">This help request is closed.</div>'}
   ${p.user_id===currentUser.id?`<div class="help-actions">${p.status==="open"?`<button class="secondary" data-help-close="${escapeHTML(p.id)}">Close Post</button>`:""}<button class="secondary" data-help-delete="${escapeHTML(p.id)}">Delete</button></div>`:""}
   </article>`;
@@ -733,138 +795,141 @@ async function deleteHelpPost(postId){
  if(error)throw error;await loadHelpPosts();
 }
 
-/* PRIVATE CHAT - uses existing sender_id / receiver_id columns */
-function getChatProfile(userId){
- return userId===currentUser.id?myProfile:socialProfiles.find(p=>p.id===userId);
-}
-function chatPairFilter(otherId){
- return `and(sender_id.eq.${currentUser.id},receiver_id.eq.${otherId}),and(sender_id.eq.${otherId},receiver_id.eq.${currentUser.id})`;
-}
-async function loadChatUsers(){
+/* PRIVATE MESSAGES */
+async function loadMessagesPage(){
  if(!currentUser)return;
- const box=$("chatUserList");
- box.innerHTML='<div class="message">Loading people...</div>';
+ $("messagesError").innerHTML="";
+ $("messageUsersList").innerHTML='<div class="message">Loading V WORLD users...</div>';
  try{
-  const term=$("chatSearchInput").value.trim().toLowerCase();
-  const {data,error}=await db.from("profiles").select("id,username,display_name,avatar_path").neq("id",currentUser.id).order("created_at",{ascending:false}).limit(200);
-  if(error)throw error;
-  chatUsers=data||[];
-  const {data:messages,error:messageError}=await db.from("messages").select("id,sender_id,receiver_id,content,created_at,is_read").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(500);
-  if(messageError)throw messageError;
-  const latest={};
-  (messages||[]).forEach(m=>{
-   const peer=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;
-   if(!latest[peer])latest[peer]=m;
-  });
-  chatUsers=chatUsers.filter(p=>(p.display_name||"").toLowerCase().includes(term)||(p.username||"").toLowerCase().includes(term));
-  chatUsers.sort((a,b)=>{
-   const at=latest[a.id]?.created_at||"";
-   const bt=latest[b.id]?.created_at||"";
-   return bt.localeCompare(at);
-  });
-  if(!chatUsers.length){box.innerHTML='<div class="chat-empty">No people found. Other V WORLD users will appear here.</div>';return}
-  box.innerHTML=chatUsers.map(p=>{
-   const last=latest[p.id];
-   const unread=(messages||[]).filter(m=>m.sender_id===p.id&&m.receiver_id===currentUser.id&&!m.is_read).length;
-   const preview=last?(last.sender_id===currentUser.id?"You: ":"")+last.content:"Start a conversation";
-   return `<div class="chat-user" data-open-chat="${escapeHTML(p.id)}">
-    ${avatarHTML(p)}
-    <div class="chat-user-info"><div class="name">${escapeHTML(p.display_name||"V WORLD User")}</div>
-    <div class="muted">@${escapeHTML(p.username||"user")}</div>
-    <div class="chat-preview">${escapeHTML(preview)}</div></div>
-    ${unread?`<span class="chat-unread">${unread}</span>`:""}
-   </div>`;
-  }).join("");
+  const [profilesResult,messagesResult]=await Promise.all([
+   db.from("profiles").select("id,username,display_name,bio,avatar_path,created_at").neq("id",currentUser.id).order("created_at",{ascending:false}).limit(1000),
+   db.from("messages").select("*").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(2000)
+  ]);
+  if(profilesResult.error)throw profilesResult.error;
+  if(messagesResult.error)throw messagesResult.error;
+  allMessageProfiles=profilesResult.data||[];
+  messageRows=messagesResult.data||[];
+  renderMessageUsers();
+  updateMessageUnread();
  }catch(error){
-  box.innerHTML=`<div class="chat-empty">Could not load messages: ${escapeHTML(error.message)}</div>`;
+  $("messageUsersList").innerHTML=`<div class="message-error">Could not load Messages: ${escapeHTML(error.message)}<br><br>Check the messages table permissions (RLS) in Supabase.</div>`;
+  $("messagesError").innerHTML="";
  }
 }
-async function openChat(userId){
- if(!userId||userId===currentUser.id)return;
- let peer=chatUsers.find(p=>p.id===userId)||socialProfiles.find(p=>p.id===userId);
- if(!peer){
-  const {data,error}=await db.from("profiles").select("id,username,display_name,avatar_path").eq("id",userId).maybeSingle();
-  if(error)throw error;peer=data;
- }
- if(!peer)return;
- activeChatUser=peer;
- $("chatListPanel").classList.add("hidden");
- $("chatWindowPanel").classList.remove("hidden");
- $("chatHeaderAvatar").innerHTML=avatarHTML(peer);
- $("chatHeaderName").textContent=peer.display_name||"V WORLD User";
- $("chatHeaderUsername").textContent="@"+(peer.username||"user");
- $("chatMessages").innerHTML='<div class="chat-empty">Loading messages...</div>';
- await loadChatMessages();
- subscribeToActiveChat();
+function updateMessageUnread(){
+ const unread=messageRows.filter(m=>m.receiver_id===currentUser.id&&m.is_read===false).length;
+ $("messageUnreadBadge").innerHTML=unread?`<span class="count-badge">${unread}</span>`:"";
 }
-async function loadChatMessages(){
- if(!activeChatUser)return;
- const peerId=activeChatUser.id;
- const {data,error}=await db.from("messages").select("id,sender_id,receiver_id,content,created_at,read_at,is_read,media_url,media_type").or(chatPairFilter(peerId)).order("created_at",{ascending:true}).limit(300);
- if(error)throw error;
- const messages=data||[];
- $("chatMessages").innerHTML=messages.length?messages.map(m=>{
-  const mine=m.sender_id===currentUser.id;
-  let body=escapeHTML(m.content||"").replace(/\n/g,"<br>");
-  if(m.media_url){
-   const url=escapeHTML(m.media_url);
-   if(m.media_type==="image")body+=`<br><img src="${url}" alt="Shared image" style="max-width:190px;border-radius:10px;margin-top:7px">`;
-   else if(m.media_type==="video")body+=`<br><video controls playsinline src="${url}" style="max-width:190px;border-radius:10px;margin-top:7px"></video>`;
-   else body+=`<br><a href="${url}" target="_blank" rel="noopener">Open attachment</a>`;
+function renderMessageUsers(){
+ const term=($("messageSearch").value||"").trim().toLowerCase();
+ const conversations={};
+ messageRows.forEach(m=>{
+  const partner=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;
+  if(!partner)return;
+  if(!conversations[partner])conversations[partner]={latest:m,unread:0};
+  if(m.receiver_id===currentUser.id&&m.is_read===false)conversations[partner].unread++;
+ });
+ const people=allMessageProfiles.filter(p=>(p.display_name||"").toLowerCase().includes(term)||(p.username||"").toLowerCase().includes(term));
+ if(!people.length){
+  $("messageUsersList").innerHTML='<div class="message">No other V WORLD users found.</div>';
+  return;
+ }
+ $("messageUsersList").innerHTML=people.map(p=>{
+  const conversation=conversations[p.id],last=conversation?.latest;
+  const preview=last?(last.sender_id===currentUser.id?"You: ":"")+last.content:"Start a new conversation";
+  return `<div class="message-user">
+   ${avatarHTML(p)}
+   <div class="person-info">
+    <div class="name">${escapeHTML(p.display_name||"V WORLD User")}</div>
+    <div class="muted">@${escapeHTML(p.username||"user")}</div>
+    <div class="muted">${escapeHTML(preview||"Message")}</div>
+   </div>
+   ${conversation?.unread?`<span class="count-badge">${conversation.unread}</span>`:""}
+   <button data-open-chat="${escapeHTML(p.id)}">Message</button>
+  </div>`;
+ }).join("");
+}
+async function openPrivateChat(userId){
+ const person=allMessageProfiles.find(p=>p.id===userId);
+ if(!person)return;
+ activeChatUser=person;
+ $("messagesListPanel").classList.add("hidden");
+ $("privateChatPanel").classList.remove("hidden");
+ $("chatUserAvatar").innerHTML=avatarHTML(person);
+ $("chatUserName").textContent=person.display_name||"V WORLD User";
+ $("chatUserStatus").textContent="@"+(person.username||"user");
+ $("chatWindow").innerHTML='<div class="message">Loading conversation...</div>';
+ await loadPrivateChat();
+ $("chatMessageInput").focus();
+}
+async function loadPrivateChat(){
+ if(!activeChatUser||!currentUser)return;
+ const partnerId=activeChatUser.id;
+ const {data,error}=await db.from("messages").select("*")
+  .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${currentUser.id})`)
+  .order("created_at",{ascending:true}).limit(1000);
+ if(error){
+  $("chatWindow").innerHTML=`<div class="message-error">Could not load chat: ${escapeHTML(error.message)}</div>`;
+  return;
+ }
+ privateChatMessages=data||[];
+ renderPrivateChat();
+ const unreadIds=privateChatMessages.filter(m=>m.receiver_id===currentUser.id&&m.sender_id===partnerId&&m.is_read===false).map(m=>m.id);
+ if(unreadIds.length){
+  const {error:updateError}=await db.from("messages").update({is_read:true}).in("id",unreadIds);
+  if(updateError)console.error("Could not mark messages read:",updateError);
+  else{
+   messageRows=messageRows.map(m=>unreadIds.includes(m.id)?{...m,is_read:true}:m);
+   updateMessageUnread();
   }
-  return `<div class="chat-bubble-row ${mine?"mine":""}"><div class="chat-bubble">${body}<div class="chat-bubble-time">${new Date(m.created_at).toLocaleString()}${mine?(m.is_read?" · Read":" · Sent"):""}</div></div></div>`;
- }).join(""):'<div class="chat-empty">No messages yet. Say hello!</div>';
- $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
- await markChatMessagesRead(peerId);
+ }
 }
-async function markChatMessagesRead(peerId){
- const {error}=await db.from("messages").update({is_read:true,read_at:new Date().toISOString()})
-  .eq("sender_id",peerId).eq("receiver_id",currentUser.id).eq("is_read",false);
- if(error)console.warn("Could not mark messages read:",error.message);
+function renderPrivateChat(){
+ const html=privateChatMessages.map(m=>{
+  const mine=m.sender_id===currentUser.id;
+  return `<div class="chat-bubble ${mine?"mine":"theirs"}">${escapeHTML(m.content||"")}
+   <div class="chat-time">${timeAgo(m.created_at)}${mine?"":""}</div>
+  </div>`;
+ }).join("");
+ $("chatWindow").innerHTML=html||'<div class="message">No messages yet. Say hello!</div>';
+ $("chatWindow").scrollTop=$("chatWindow").scrollHeight;
 }
-async function sendPrivateMessage(event){
- event.preventDefault();
+async function sendPrivateMessage(){
  if(!activeChatUser)return;
  const input=$("chatMessageInput"),content=input.value.trim();
  if(!content)return;
- const btn=$("chatSendBtn");btn.disabled=true;
+ const btn=$("chatSendBtn");btn.disabled=true;btn.textContent="Sending...";
  try{
-  const {error}=await db.from("messages").insert({
+  const {data,error}=await db.from("messages").insert({
    sender_id:currentUser.id,
    receiver_id:activeChatUser.id,
    content:content,
    is_read:false
-  });
+  }).select().single();
   if(error)throw error;
   input.value="";
-  await loadChatMessages();
-  await loadChatUsers();
- }catch(error){alert("Could not send message: "+error.message)}
- finally{btn.disabled=false;input.focus()}
+  if(data)privateChatMessages.push(data);
+  renderPrivateChat();
+  await loadMessagesPage();
+ }catch(error){
+  alert("Message could not be sent: "+error.message);
+ }finally{
+  btn.disabled=false;btn.textContent="Send";
+ }
 }
-function backToChatList(){
+function closePrivateChat(){
  activeChatUser=null;
- if(chatRealtimeChannel){db.removeChannel(chatRealtimeChannel);chatRealtimeChannel=null}
- $("chatWindowPanel").classList.add("hidden");
- $("chatListPanel").classList.remove("hidden");
- loadChatUsers();
+ privateChatMessages=[];
+ $("privateChatPanel").classList.add("hidden");
+ $("messagesListPanel").classList.remove("hidden");
+ loadMessagesPage();
 }
-function subscribeToActiveChat(){
- if(chatRealtimeChannel){db.removeChannel(chatRealtimeChannel);chatRealtimeChannel=null}
- if(!activeChatUser)return;
- const peerId=activeChatUser.id;
- chatRealtimeChannel=db.channel("private-chat-"+currentUser.id+"-"+peerId)
-  .on("postgres_changes",{event:"*",schema:"public",table:"messages"},payload=>{
-   const row=payload.new||payload.old;
-   if(row&&(row.sender_id===peerId||row.sender_id===currentUser.id)&&
-      (row.receiver_id===peerId||row.receiver_id===currentUser.id)){
-    loadChatMessages().catch(e=>console.warn(e.message));
-    loadChatUsers();
-   }
-  }).subscribe();
-}
-$("chatComposeForm").addEventListener("submit",sendPrivateMessage);
-$("chatSearchInput").addEventListener("input",loadChatUsers);
+$("chatBackBtn").addEventListener("click",closePrivateChat);
+$("messageSearch").addEventListener("input",renderMessageUsers);
+$("chatForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ sendPrivateMessage();
+});
 
 /* NAVIGATION */
 function showView(view){
@@ -875,11 +940,11 @@ function showView(view){
  if(view==="profile")renderAll();
  if(view==="activity")loadNotifications();
  if(view==="help")loadHelpPosts().catch(e=>{$("helpFeed").innerHTML=`<div class="message">Could not load Help Circle: ${escapeHTML(e.message)}</div>`});
+ if(view==="messages")loadMessagesPage();
  if(view==="reels"){
   if(!allReels.length)loadReels().catch(e=>{$("reelsFeed").innerHTML=`<div class="message">Could not load Reels: ${escapeHTML(e.message)}</div>`});
   else setupReelAutoplay();
  }else document.querySelectorAll("[data-reel-video]").forEach(v=>v.pause());
- if(view==="messages")loadChatUsers();
 }
 document.querySelector("nav").addEventListener("click",e=>{
  const btn=e.target.closest("button[data-view]");if(!btn)return;
@@ -887,6 +952,11 @@ document.querySelector("nav").addEventListener("click",e=>{
  if(view==="create"){showView("home");$("postText").focus();window.scrollTo({top:0,behavior:"smooth"})}
  else{
   if(view==="explore")closePeopleList();
+  if(view==="messages"){
+   activeChatUser=null;
+   $("privateChatPanel").classList.add("hidden");
+   $("messagesListPanel").classList.remove("hidden");
+  }
   showView(view);window.scrollTo({top:0,behavior:"smooth"});
  }
 });
@@ -903,10 +973,10 @@ $("reelInput").addEventListener("change",e=>{
 
 /* CLICK HANDLERS */
 document.addEventListener("click",async e=>{
- const openChatButton=e.target.closest("[data-open-chat]");
- if(openChatButton){
-  try{await openChat(openChatButton.dataset.openChat)}
-  catch(error){alert("Could not open chat: "+error.message)}
+ const openChat=e.target.closest("[data-open-chat]");
+ if(openChat){
+  try{await openPrivateChat(openChat.dataset.openChat)}
+  catch(error){$("messagesError").innerHTML=`<div class="message-error">${escapeHTML(error.message)}</div>`}
   return;
  }
  const followButton=e.target.closest("[data-follow-user]");
@@ -992,6 +1062,7 @@ async function startApp(){
   await loadPosts();
   await loadReels();
   await loadHelpPosts();
+  await loadMessagesPage().catch(error=>console.error("Messages load:",error));
 
   db.channel("v-world-live-feed")
    .on("postgres_changes",{event:"*",schema:"public",table:"posts"},()=>loadPosts())
@@ -1004,14 +1075,23 @@ async function startApp(){
    .on("postgres_changes",{event:"*",schema:"public",table:"reel_comments"},()=>loadReels())
    .on("postgres_changes",{event:"*",schema:"public",table:"help_posts"},()=>loadHelpPosts())
    .on("postgres_changes",{event:"*",schema:"public",table:"help_responses"},()=>loadHelpPosts())
+   .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{
+    const msg=payload.new;
+    if(msg&&(msg.sender_id===currentUser.id||msg.receiver_id===currentUser.id)){
+     if(activeChatUser&&(msg.sender_id===activeChatUser.id||msg.receiver_id===activeChatUser.id)){
+      loadPrivateChat();
+     }else{
+      loadMessagesPage();
+     }
+    }
+   })
+   .on("postgres_changes",{event:"UPDATE",schema:"public",table:"messages"},payload=>{
+    const msg=payload.new;
+    if(msg&&(msg.sender_id===currentUser.id||msg.receiver_id===currentUser.id)){
+     if(!activeChatUser)loadMessagesPage();
+    }
+   })
    .subscribe();
-
-  // Polling fallback: refresh incoming chats even if Realtime is not enabled.
-  chatRefreshTimer=setInterval(()=>{
-   if(document.visibilityState==="visible"&&activeChatUser){
-    loadChatMessages().catch(e=>console.warn("Chat refresh:",e.message));
-   }
-  },7000);
  }catch(error){
   $("connectionStatus").textContent="Connection problem";
   $("feed").innerHTML=`<div class="message">Could not connect to V WORLD.<br><br>${escapeHTML(error.message)}<br><br>Please check your internet and Supabase settings.</div>`;
@@ -1020,8 +1100,5 @@ async function startApp(){
 }
 startApp();
 </script>
-</body>
-</html>
- 2 CONTINUES HERE -->
 </body>
 </html>
