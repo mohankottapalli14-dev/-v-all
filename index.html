@@ -31,10 +31,9 @@ button:disabled{opacity:.5}
 .time{font-size:11px;color:#999;margin-top:4px}
 .post p{font-size:14px;line-height:1.6;margin:10px 0 15px;overflow-wrap:anywhere}
 .post-media{width:100%;max-height:420px;object-fit:contain;border-radius:13px;background:#f0eff8;margin:8px 0}
-.post-actions{display:flex;align-items:center;gap:18px;color:#6250b7;font-size:14px;margin-top:13px;flex-wrap:wrap}
-.action-btn{background:#f2efff;color:#6250b7;padding:0;width:38px;height:38px;border-radius:50%;font-size:20px;display:inline-flex;align-items:center;justify-content:center;position:relative}
-.action-btn.liked{color:#e33c78;background:#ffeaf2}
-.action-count{font-size:12px;color:#777;margin-left:-13px}
+.post-actions{display:flex;gap:22px;color:#6250b7;font-size:14px;margin-top:13px;flex-wrap:wrap}
+.action-btn{background:none;color:#6250b7;padding:5px 0;border-radius:0;font-size:14px}
+.action-btn.liked{color:#e33c78}
 .comment-area{border-top:1px solid #eee;margin-top:12px;padding-top:12px}
 .comment-list{font-size:13px;color:#555;margin-bottom:10px}
 .comment{padding:7px 0;border-bottom:1px solid #f1f1f5}
@@ -79,11 +78,9 @@ h3{margin-bottom:13px}
 .person-info .name{overflow-wrap:anywhere}
 .person-info .muted{margin-top:4px}
 .person-card button{padding:9px 13px;font-size:12px;white-space:nowrap}
-.person-avatar-wrap{position:relative;flex-shrink:0}
-.person-avatar-wrap .avatar{margin:0}
-.online-dot{position:absolute;width:13px;height:13px;background:#20c767;border:2px solid white;border-radius:50%;right:0;bottom:1px}
-.person-online-status{font-size:11px;color:#20a45b;margin-top:4px}
 .people-list-title{display:flex;align-items:center;gap:10px;margin:8px 0 18px}
+
+/* REELS */
 .reel-upload{background:white;padding:16px;border-radius:17px;margin-bottom:16px;box-shadow:0 4px 15px #2221}
 .reel-upload textarea{width:100%;min-height:55px;border:1px solid #ddd;border-radius:10px;padding:12px;font:14px Arial;resize:vertical}
 .reel-upload-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -112,6 +109,8 @@ h3{margin-bottom:13px}
 .reel-comment-form input{min-width:0;flex:1;border:1px solid #ddd;border-radius:20px;padding:10px}
 .reel-comment-form button{padding:9px 13px}
 .reel-hint{text-align:center;color:#888;font-size:12px;margin:10px 0 18px}
+
+/* HELP CIRCLE */
 .help-box input,.help-box textarea,.help-box select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:7px 0 12px;font-size:14px;font-family:Arial}
 .help-box textarea{min-height:85px;resize:vertical}
 .help-tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#eeeaff;color:#5541a8;font-size:12px;margin:3px 4px 8px 0}
@@ -121,234 +120,394 @@ h3{margin-bottom:13px}
 .help-response-form{display:flex;gap:7px;margin-top:10px}
 .help-response-form input{min-width:0;flex:1;padding:10px;border:1px solid #ddd;border-radius:20px}
 .help-response-form button{padding:9px 12px}
-#cameraView{position:fixed!important;inset:0!important;z-index:9999!important;width:100%!important;height:100dvh!important;background:#080812!important;color:white!important;padding:0!important;margin:0!important;overflow:hidden!important;display:flex;flex-direction:column}
-#cameraView.hidden{display:none!important}
-.camera-top{height:55px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 17px;background:#080812}
-.camera-top button{background:#ffffff20;color:white;padding:9px 13px;border-radius:50%;font-size:18px}
-.camera-screen{flex:1;min-height:0;position:relative;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#cameraPreview{width:100%;height:100%;object-fit:cover;background:#000}
-.camera-filter-title{color:#ddd;font-size:11px;text-align:center;padding:9px 0 5px;background:#080812}
-.camera-filters{display:flex;gap:10px;overflow-x:auto;padding:9px 13px 13px;background:#080812;flex-shrink:0;scrollbar-width:none}
-.camera-filters::-webkit-scrollbar{display:none}
-.camera-filter{min-width:62px;padding:7px 5px!important;border:1px solid #555!important;border-radius:12px!important;background:#242436!important;color:white!important;font-size:11px!important;display:flex;flex-direction:column;align-items:center;gap:5px}
-.camera-filter.active{border:2px solid #a98aff!important;background:#49318c!important}
-.filter-preview{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#e6b99c,#684bba);border:2px solid #ffffff70}
-.camera-controls{display:flex;align-items:center;justify-content:space-around;padding:13px 12px 22px;background:#080812;flex-shrink:0}
-.camera-controls button{background:#ffffff20;color:white;width:48px;height:48px;border-radius:50%;padding:0;font-size:21px}
-.camera-capture{width:68px!important;height:68px!important;border:5px solid white!important;background:white!important;border-radius:50%!important}
-.camera-record{background:#e52c52!important}
-.camera-message{color:#ddd;font-size:12px;text-align:center;padding:5px 10px 10px;background:#080812}
-body.camera-open{padding-bottom:0!important;overflow:hidden!important}
-body.camera-open>header,body.camera-open>main,body.camera-open>nav{visibility:hidden!important}
-body.camera-open #cameraView{visibility:visible!important}
 
-/* STORIES */
-.stories-section{margin:0 0 17px}
-.stories-heading{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}
-.stories-row{display:flex;gap:12px;overflow-x:auto;padding:5px 2px 12px;scrollbar-width:none}
-.stories-row::-webkit-scrollbar{display:none}
-.story-item{flex:0 0 76px;text-align:center;cursor:pointer}
-.story-ring{width:66px;height:66px;margin:auto;border-radius:50%;padding:3px;background:linear-gradient(135deg,#f6a12b,#e52e91,#7545dc)}
-.story-ring.seen{background:#bbb}
-.story-avatar{width:100%;height:100%;border:3px solid white;border-radius:50%;overflow:hidden;background:#eee;display:grid;place-items:center}
-.story-avatar img{width:100%;height:100%;object-fit:cover}
-.story-avatar .avatar{width:100%;height:100%;border:0}
-.story-item small{display:block;font-size:11px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.story-add{font-size:25px;color:#6545c4;font-weight:bold}
-.story-viewer{position:fixed;inset:0;background:#080812;z-index:10001;display:flex;flex-direction:column;color:white}
-.story-viewer.hidden{display:none}
-.story-viewer-top{display:flex;align-items:center;gap:10px;padding:15px}
-.story-progress{height:3px;background:#ffffff55;margin:0 12px}
-.story-progress span{display:block;height:3px;background:white;width:100%}
-.story-viewer-media{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.story-viewer-media img,.story-viewer-media video{max-width:100%;max-height:100%;object-fit:contain}
-.story-viewer-caption{padding:12px 16px;font-size:14px}
-.story-viewer-footer{padding:10px 14px 20px;display:flex;gap:8px;align-items:center}
-.story-viewer-footer input{flex:1;min-width:0;padding:12px;border:1px solid #777;border-radius:22px;background:#222;color:white}
-.story-viewer-footer button{padding:10px 13px}
-.story-meta{font-size:11px;color:#ddd;margin-left:auto}
-@media(max-width:430px){nav button{font-size:9px;min-width:36px;padding:4px 2px}nav span{font-size:17px}.reel-card{height:65vh;min-height:380px}}
+/* FULL SCREEN CAMERA */
+#cameraScreen{
+ position:fixed;inset:0;z-index:9999;background:#050509;
+ display:none;flex-direction:column;color:white;
+ height:100dvh;overflow:hidden;
+}
+#cameraScreen.open{display:flex}
+.camera-header{
+ height:58px;flex-shrink:0;display:flex;align-items:center;
+ justify-content:space-between;padding:0 16px;background:#101018;
+}
+.camera-header button,.camera-control{
+ background:#ffffff20;color:white;border:1px solid #ffffff35;
+ border-radius:50%;width:44px;height:44px;padding:0;font-size:20px;
+}
+.camera-preview{
+ flex:1;min-height:0;position:relative;background:#000;
+ display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+#cameraVideo{
+ width:100%;height:100%;object-fit:cover;transition:filter .15s ease;
+}
+.camera-filter-natural{filter:none}
+.camera-filter-warm{filter:sepia(.25) saturate(1.35) brightness(1.06)}
+.camera-filter-vintage{filter:sepia(.55) contrast(.9) saturate(.8)}
+.camera-filter-bw{filter:grayscale(1)}
+.camera-filter-soft{filter:brightness(1.1) saturate(.8) contrast(.85)}
+.camera-filter-cool{filter:saturate(1.1) hue-rotate(12deg) brightness(1.03)}
+.camera-preview-label{
+ position:absolute;top:14px;left:50%;transform:translateX(-50%);
+ background:#0008;padding:7px 13px;border-radius:20px;
+ font-size:12px;white-space:nowrap;
+}
+.camera-filters{
+ flex-shrink:0;display:flex;gap:10px;overflow-x:auto;
+ padding:14px 12px;background:#101018;scrollbar-width:none;
+}
+.camera-filters button{
+ flex:0 0 auto;background:#292938;color:white;
+ border:1px solid #ffffff30;border-radius:14px;padding:10px 14px;font-size:12px;
+}
+.camera-filters button.selected{background:#7045cf;border:2px solid white}
+.camera-mode{
+ display:flex;justify-content:center;gap:12px;background:#101018;padding:8px 0 12px;
+}
+.camera-mode button{background:none;color:#bbb;padding:7px 15px;font-size:13px}
+.camera-mode button.selected{color:#fff;background:#7045cf}
+.camera-controls{
+ flex-shrink:0;background:#101018;padding:12px 18px 22px;
+ display:flex;align-items:center;justify-content:space-around;gap:12px;
+}
+.camera-control{
+ display:grid;place-items:center;cursor:pointer;
+}
+#cameraCapture{
+ width:72px;height:72px;border-radius:50%;background:white;
+ border:6px solid #aaa;color:#222;padding:0;font-size:25px;
+}
+#cameraCapture.recording{background:#f23d58;border-color:#ffb0bc;color:white}
+#cameraStatus{
+ background:#101018;color:#ddd;text-align:center;
+ font-size:12px;padding:0 10px 12px;min-height:25px;
+}
+#cameraGalleryInput{display:none}
+@media(max-width:380px){
+ nav button{font-size:9px;min-width:39px;padding:4px 2px}
+ .reel-card{height:65vh;min-height:380px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">V WORLD 🌍</div>
-<div class="tag">A NEW WAY TO CONNECT</div>
-<div class="search">⌕ <input id="searchInput" placeholder="Explore posts and people..."></div>
-<div class="status" id="connectionStatus">Connecting...</div>
+  <div class="logo">V WORLD 🌍</div>
+  <div class="tag">A NEW WAY TO CONNECT</div>
+  <div class="search">⌕ <input id="searchInput" placeholder="Explore posts and people..."></div>
+  <div class="status" id="connectionStatus">Connecting...</div>
 </header>
+
 <main>
 <section id="homeView">
-<div class="welcome">Welcome to V WORLD!</div>
-<div class="sub">Your world. Your people. Your space.</div>
-<div class="stories-section">
- <div class="stories-heading"><strong>Stories</strong><span class="muted">24 hours</span></div>
- <div id="storiesRow" class="stories-row"><div class="muted">Loading Stories...</div></div>
-</div>
-<div class="create">
-<textarea id="postText" placeholder="Share something with your world..."></textarea>
-<div class="actions">
-<label class="file-label">📷 Photo / Video<input type="file" id="mediaInput" accept="image/*,video/*"></label>
-<button id="shareBtn" onclick="addPost()">Share Post</button>
-</div>
-<div id="fileName"></div>
-</div>
-<div id="feed"><div class="message">Loading posts...</div></div>
+  <div class="welcome">Welcome to V WORLD!</div>
+  <div class="sub">Your world. Your people. Your space.</div>
+  <div class="create">
+    <textarea id="postText" placeholder="Share something with your world..."></textarea>
+    <div class="actions">
+      <label class="file-label">📷 Photo / Video
+        <input type="file" id="mediaInput" accept="image/*,video/*">
+      </label>
+      <button id="shareBtn" onclick="addPost()">Share Post</button>
+    </div>
+    <div id="fileName"></div>
+  </div>
+  <div id="feed"><div class="message">Loading posts...</div></div>
 </section>
+
 <section id="exploreView" class="hidden">
-<div id="exploreMain">
-<div class="welcome">Explore 🌎</div><div class="sub">Discover people and posts from your world.</div>
-<div class="people-section"><h3>People you may know 👥</h3><div id="peopleList"><div class="message">Loading people...</div></div></div>
-<h3>Explore Posts</h3><div id="exploreFeed"></div>
-</div>
-<div id="peopleListPanel" class="hidden"><div class="people-list-title"><button class="secondary" onclick="closePeopleList()">← Back</button><h3 id="peopleListHeading">People</h3></div><div id="peopleListResults"></div></div>
+  <div id="exploreMain">
+    <div class="welcome">Explore 🌎</div>
+    <div class="sub">Discover people and posts from your world.</div>
+    <div class="people-section">
+      <h3>People you may know 👥</h3>
+      <div id="peopleList"><div class="message">Loading people...</div></div>
+    </div>
+    <h3>Explore Posts</h3>
+    <div id="exploreFeed"></div>
+  </div>
+  <div id="peopleListPanel" class="hidden">
+    <div class="people-list-title">
+      <button class="secondary" onclick="closePeopleList()">← Back</button>
+      <h3 id="peopleListHeading">People</h3>
+    </div>
+    <div id="peopleListResults"></div>
+  </div>
 </section>
+
 <section id="reelsView" class="hidden">
-<div class="welcome">V WORLD Reels 🎬</div><div class="sub">Watch, create and share short videos.</div>
-<div class="reel-upload"><h3>＋ Create a Reel</h3><textarea id="reelCaption" maxlength="500" placeholder="Write a caption for your Reel..."></textarea>
-<div class="reel-upload-row"><label class="reel-file">🎬 Choose Video<input type="file" id="reelInput" accept="video/mp4,video/webm,video/quicktime,video/*"></label><button id="uploadReelBtn" onclick="uploadReel()">Upload Reel</button></div>
-<div id="reelFileName"></div><div class="muted" style="margin-top:8px">Video limit: 50 MB.</div></div>
-<div class="reel-hint">⬆️ Swipe up for the next Reel • Videos play automatically</div>
-<div id="reelsFeed" class="reels-feed"><div class="message">Loading Reels...</div></div>
+  <div class="welcome">V WORLD Reels 🎬</div>
+  <div class="sub">Watch, create and share short videos.</div>
+  <div class="reel-upload">
+    <h3>＋ Create a Reel</h3>
+    <textarea id="reelCaption" maxlength="500" placeholder="Write a caption for your Reel..."></textarea>
+    <div class="reel-upload-row">
+      <label class="reel-file">🎬 Choose Video
+        <input type="file" id="reelInput" accept="video/mp4,video/webm,video/quicktime,video/*">
+      </label>
+      <button id="uploadReelBtn" onclick="uploadReel()">Upload Reel</button>
+    </div>
+    <div id="reelFileName"></div>
+    <div class="muted" style="margin-top:8px">Video limit: 50 MB.</div>
+  </div>
+  <div class="reel-hint">⬆️ Swipe up for the next Reel • Videos play automatically</div>
+  <div id="reelsFeed" class="reels-feed"><div class="message">Loading Reels...</div></div>
 </section>
+
 <section id="helpView" class="hidden">
-<div class="welcome">Help Circle 🤝</div><div class="sub">Ask for help. Offer help. Connect with people.</div>
-<div class="help-box"><h3>Share Your Help</h3><label>What would you like to do?</label>
-<select id="helpType"><option value="need">నాకు సహాయం కావాలి</option><option value="offer">నేను సహాయం చేయగలను</option></select>
-<label>Category</label><select id="helpCategory"><option>Jobs</option><option>Education</option><option>Skills</option><option>Local Help</option><option>Other</option></select>
-<label>Title</label><input id="helpTitle" maxlength="100" placeholder="What help do you need or offer?">
-<label>Description</label><textarea id="helpDescription" maxlength="1000" placeholder="Explain more..."></textarea>
-<label>Location (optional)</label><input id="helpLocation" maxlength="100" placeholder="Village / Town / District">
-<button id="helpSubmitBtn" onclick="createHelpPost()">Share with Help Circle</button></div>
-<h3>Community Help Posts 🌍</h3><div id="helpFeed"><div class="message">Loading Help Circle...</div></div>
+  <div class="welcome">Help Circle 🤝</div>
+  <div class="sub">Ask for help. Offer help. Connect with people.</div>
+  <div class="help-box">
+    <h3>Share Your Help</h3>
+    <label>What would you like to do?</label>
+    <select id="helpType">
+      <option value="need">నాకు సహాయం కావాలి</option>
+      <option value="offer">నేను సహాయం చేయగలను</option>
+    </select>
+    <label>Category</label>
+    <select id="helpCategory">
+      <option>Jobs</option><option>Education</option><option>Skills</option>
+      <option>Local Help</option><option>Other</option>
+    </select>
+    <label>Title</label>
+    <input id="helpTitle" maxlength="100" placeholder="What help do you need or offer?">
+    <label>Description</label>
+    <textarea id="helpDescription" maxlength="1000" placeholder="Explain more..."></textarea>
+    <label>Location (optional)</label>
+    <input id="helpLocation" maxlength="100" placeholder="Village / Town / District">
+    <button id="helpSubmitBtn" onclick="createHelpPost()">Share with Help Circle</button>
+  </div>
+  <h3>Community Help Posts 🌍</h3>
+  <div id="helpFeed"><div class="message">Loading Help Circle...</div></div>
 </section>
+
 <section id="activityView" class="hidden">
-<div class="welcome">Your Activity 🔔 <span id="unreadCount"></span></div><div class="sub">Likes and comments on your posts.</div>
-<div class="activity-heading"><strong>Notifications</strong><button class="secondary" id="markAllBtn">Mark all as read</button></div>
-<div id="notificationsList"><div class="message">Loading notifications...</div></div>
-<h3 style="margin-top:22px">Your Recent Posts</h3><div id="activityPosts"></div>
+  <div class="welcome">Your Activity 🔔 <span id="unreadCount"></span></div>
+  <div class="sub">Likes and comments on your posts.</div>
+  <div class="activity-heading">
+    <strong>Notifications</strong>
+    <button class="secondary" id="markAllBtn">Mark all as read</button>
+  </div>
+  <div id="notificationsList"><div class="message">Loading notifications...</div></div>
+  <h3 style="margin-top:22px">Your Recent Posts</h3>
+  <div id="activityPosts"></div>
 </section>
+
 <section id="profileView" class="hidden">
-<div class="welcome">My Profile 👤</div><div class="panel"><div class="profile-top">
-<div class="avatar" id="profileAvatar">V</div><div class="name" id="profileTitle">V WORLD User</div><div class="muted" id="profileUsername"></div>
-<div class="social-stats">
-<button class="stat-button" onclick="showPeopleList('followers',currentUser.id)"><strong id="followerCount">0</strong><span>Followers</span></button>
-<button class="stat-button" onclick="showPeopleList('following',currentUser.id)"><strong id="followingCount">0</strong><span>Following</span></button>
-</div></div>
-<label>Display Name</label><input class="field" id="displayName" maxlength="40" placeholder="Your name">
-<label>Bio</label><textarea class="field" id="bio" maxlength="160" placeholder="Tell people about yourself"></textarea>
-<label>Profile Photo</label><input class="field" type="file" id="avatarInput" accept="image/*">
-<button onclick="saveProfile()">Save Profile</button><div id="profileMessage" class="muted"></div></div>
-<h3>My Posts</h3><div id="myPosts"></div>
+  <div class="welcome">My Profile 👤</div>
+  <div class="panel">
+    <div class="profile-top">
+      <div class="avatar" id="profileAvatar">V</div>
+      <div class="name" id="profileTitle">V WORLD User</div>
+      <div class="muted" id="profileUsername"></div>
+      <div class="social-stats">
+        <button class="stat-button" onclick="showPeopleList('followers',currentUser.id)">
+          <strong id="followerCount">0</strong><span>Followers</span>
+        </button>
+        <button class="stat-button" onclick="showPeopleList('following',currentUser.id)">
+          <strong id="followingCount">0</strong><span>Following</span>
+        </button>
+      </div>
+    </div>
+    <label>Display Name</label>
+    <input class="field" id="displayName" maxlength="40" placeholder="Your name">
+    <label>Bio</label>
+    <textarea class="field" id="bio" maxlength="160" placeholder="Tell people about yourself"></textarea>
+    <label>Profile Photo</label>
+    <input class="field" type="file" id="avatarInput" accept="image/*">
+    <button onclick="saveProfile()">Save Profile</button>
+    <div id="profileMessage" class="muted"></div>
+  </div>
+  <h3>My Posts</h3>
+  <div id="myPosts"></div>
 </section>
 <footer></footer>
 </main>
+
+<!-- FULL SCREEN CAMERA -->
+<section id="cameraScreen">
+ <div class="camera-header">
+  <button type="button" onclick="closeCamera()">✕</button>
+  <strong>V WORLD CAMERA</strong>
+  <button type="button" onclick="switchCamera()">🔄</button>
+ </div>
+ <div class="camera-preview">
+  <video id="cameraVideo" autoplay muted playsinline></video>
+  <div class="camera-preview-label">LIVE CAMERA</div>
+ </div>
+ <div class="camera-filters">
+  <button class="selected" data-camera-filter="natural">Natural</button>
+  <button data-camera-filter="warm">Warm</button>
+  <button data-camera-filter="vintage">Vintage</button>
+  <button data-camera-filter="bw">B&W</button>
+  <button data-camera-filter="soft">Soft</button>
+  <button data-camera-filter="cool">Cool</button>
+ </div>
+ <div class="camera-mode">
+  <button class="selected" id="photoMode" onclick="setCameraMode('photo')">PHOTO</button>
+  <button id="videoMode" onclick="setCameraMode('video')">VIDEO</button>
+ </div>
+ <div class="camera-controls">
+  <label class="camera-control" for="cameraGalleryInput">▧</label>
+  <input id="cameraGalleryInput" type="file" accept="image/*,video/*">
+  <button id="cameraCapture" onclick="captureCamera()">●</button>
+  <button class="camera-control" onclick="switchCamera()">🔄</button>
+ </div>
+ <div id="cameraStatus">Starting camera...</div>
+</section>
+
 <nav>
-<button class="active" data-view="home"><span>🏠</span>Home</button>
-<button data-view="explore"><span>🌎</span>Explore</button>
-<button data-view="camera"><span>📷</span>Camera</button>
-<button data-view="reels"><span>🎬</span>Reels</button>
-<button data-view="help"><span>🤝</span>Help</button>
-<button data-view="create"><span>＋</span>Create</button>
-<button data-view="activity"><span>🔔</span>Activity</button>
-<button data-view="profile"><span>👤</span>Profile</button>
+  <button class="active" data-view="home"><span>🏠</span>Home</button>
+  <button data-view="explore"><span>🌎</span>Explore</button>
+  <button data-view="reels"><span>🎬</span>Reels</button>
+  <button data-view="help"><span>🤝</span>Help</button>
+  <button data-camera-open="true"><span>📸</span>Camera</button>
+  <button data-view="create"><span>＋</span>Create</button>
+  <button data-view="activity"><span>🔔</span>Activity</button>
+  <button data-view="profile"><span>👤</span>Profile</button>
 </nav>
-<div id="storyViewer" class="story-viewer hidden">
- <div class="story-progress"><span></span></div>
- <div class="story-viewer-top"><button class="secondary" id="storyClose">✕</button><div id="storyOwner"></div><div class="story-meta" id="storyViews"></div></div>
- <div class="story-viewer-media" id="storyMedia"></div>
- <div class="story-viewer-caption" id="storyCaption"></div>
- <div id="storyReplies" style="padding:0 14px;max-height:90px;overflow:auto"></div>
- <form class="story-viewer-footer" id="storyReplyForm"><input id="storyReplyInput" maxlength="500" placeholder="Reply to story..." required><button type="submit">Send</button></form>
-</div>
-<div class="hidden"><input type="file" id="storyFileInput" accept="image/*,video/*"></div>
+
 <script>
 const SUPABASE_URL="https://jelejfcgevnltktbxqos.supabase.co";
 const SUPABASE_KEY="sb_publishable_KqxC_VQQ7wZ6sRKBFlGE7g_QJfdVbU6";
 const BUCKET="v-world-media";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let currentUser=null,myProfile=null,allPosts=[],allNotifications=[],socialProfiles=[],allFollows=[],peopleListMode=null,allReels=[],reelObserver=null,allHelpPosts=[];
 const $=id=>document.getElementById(id);
-function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function timeAgo(date){const seconds=Math.floor((Date.now()-new Date(date).getTime())/1000);if(!Number.isFinite(seconds)||seconds<0)return "Just now";if(seconds<60)return "Just now";if(seconds<3600)return Math.floor(seconds/60)+"m ago";if(seconds<86400)return Math.floor(seconds/3600)+"h ago";return Math.floor(seconds/86400)+"d ago";}
-function avatarHTML(profile){const photo=profile?.avatar_path;if(photo)return `<div class="avatar"><img src="${escapeHTML(photo)}" alt="Profile"></div>`;const letter=(profile?.display_name||"V").trim().charAt(0)||"V";return `<div class="avatar">${escapeHTML(letter.toUpperCase())}</div>`;}
-async function ensureAccount(){
- $("connectionStatus").textContent="Connecting to V WORLD...";
- let {data:{session},error}=await db.auth.getSession();if(error)throw error;
- if(session?.user)currentUser=session.user;else{const result=await db.auth.signInAnonymously();if(result.error)throw result.error;currentUser=result.data.user;}
- await ensureProfile();$("connectionStatus").textContent="● Connected to V WORLD";
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-async function ensureProfile(){
- let {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();if(error)throw error;
- if(!data){const username="user_"+currentUser.id.slice(0,8);const result=await db.from("profiles").insert({id:currentUser.id,username,display_name:"V WORLD User",bio:""}).select().single();if(result.error)throw result.error;data=result.data;}
- myProfile=data;
+function timeAgo(date){
+ const seconds=Math.floor((Date.now()-new Date(date).getTime())/1000);
+ if(!Number.isFinite(seconds)||seconds<0)return "Just now";
+ if(seconds<60)return "Just now";
+ if(seconds<3600)return Math.floor(seconds/60)+"m ago";
+ if(seconds<86400)return Math.floor(seconds/3600)+"h ago";
+ return Math.floor(seconds/86400)+"d ago";
+}
+function avatarHTML(profile){
+ const photo=profile?.avatar_path;
+ if(photo)return `<div class="avatar"><img src="${escapeHTML(photo)}" alt="Profile"></div>`;
+ const letter=(profile?.display_name||"V").trim().charAt(0)||"V";
+ return `<div class="avatar">${escapeHTML(letter.toUpperCase())}</div>`;
 }
 
-/* ONLINE NOW */
-let onlineRefreshTimer=null,presenceVisibilityHandler=null,presencePageHideHandler=null;
-async function updateMyPresence(){
- if(!currentUser)return;
- const {data,error}=await db.from("profiles").update({last_seen:new Date().toISOString()}).eq("id",currentUser.id).select("id,last_seen").maybeSingle();
- if(error)console.error("Online status update:",error.message);else if(data&&myProfile)myProfile.last_seen=data.last_seen;
+async function ensureAccount(){
+ $("connectionStatus").textContent="Connecting to V WORLD...";
+ let {data:{session},error}=await db.auth.getSession();
+ if(error)throw error;
+ if(session?.user)currentUser=session.user;
+ else{
+  const result=await db.auth.signInAnonymously();
+  if(result.error)throw result.error;
+  currentUser=result.data.user;
+ }
+ await ensureProfile();
+ $("connectionStatus").textContent="● Connected to V WORLD";
 }
-async function startOnlinePresence(){
- await updateMyPresence();if(onlineRefreshTimer)clearInterval(onlineRefreshTimer);
- onlineRefreshTimer=setInterval(async()=>{if(document.hidden)return;await updateMyPresence();await loadSocialData()},25000);
- if(!presenceVisibilityHandler){presenceVisibilityHandler=()=>{if(!document.hidden){updateMyPresence();loadSocialData()}};document.addEventListener("visibilitychange",presenceVisibilityHandler)}
- if(!presencePageHideHandler){presencePageHideHandler=()=>{if(onlineRefreshTimer)clearInterval(onlineRefreshTimer);db.from("profiles").update({last_seen:new Date(Date.now()-120000).toISOString()}).eq("id",currentUser.id)};window.addEventListener("pagehide",presencePageHideHandler)}
+async function ensureProfile(){
+ let {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
+ if(error)throw error;
+ if(!data){
+  const username="user_"+currentUser.id.slice(0,8);
+  const result=await db.from("profiles").insert({id:currentUser.id,username,display_name:"V WORLD User",bio:""}).select().single();
+  if(result.error)throw result.error;
+  data=result.data;
+ }
+ myProfile=data;
 }
 
 /* FOLLOW */
 async function loadSocialData(){
  const [profileResult,followResult]=await Promise.all([
- db.from("profiles").select("*").neq("id",currentUser.id).order("created_at",{ascending:false}).limit(200),
- db.from("follows").select("id,follower_id,following_id,created_at").limit(2000)]);
- if(profileResult.error)throw profileResult.error;if(followResult.error)throw followResult.error;
- socialProfiles=profileResult.data||[];allFollows=followResult.data||[];renderSocial();
+  db.from("profiles").select("*").neq("id",currentUser.id).order("created_at",{ascending:false}).limit(200),
+  db.from("follows").select("id,follower_id,following_id,created_at").limit(2000)
+ ]);
+ if(profileResult.error)throw profileResult.error;
+ if(followResult.error)throw followResult.error;
+ socialProfiles=profileResult.data||[];
+ allFollows=followResult.data||[];
+ renderSocial();
 }
-function isUserOnline(profile){if(!profile?.last_seen)return false;const seconds=(Date.now()-new Date(profile.last_seen).getTime())/1000;return Number.isFinite(seconds)&&seconds>=0&&seconds<=75;}
 function isFollowing(userId){return allFollows.some(f=>f.follower_id===currentUser.id&&f.following_id===userId)}
 function getFollowerCount(userId){return allFollows.filter(f=>f.following_id===userId).length}
 function getFollowingCount(userId){return allFollows.filter(f=>f.follower_id===userId).length}
-function followButtonHTML(userId){if(!userId||userId===currentUser?.id)return "";const following=isFollowing(userId);return `<button class="${following?"secondary":""}" data-follow-user="${escapeHTML(userId)}">${following?"✓ Following":"+ Follow"}</button>`;}
+function followButtonHTML(userId){
+ if(!userId||userId===currentUser?.id)return "";
+ const following=isFollowing(userId);
+ return `<button class="${following?"secondary":""}" data-follow-user="${escapeHTML(userId)}">${following?"✓ Following":"+ Follow"}</button>`;
+}
 function personCardHTML(profile){
- if(!profile)return "";const online=isUserOnline(profile);
- return `<div class="person-card"><div class="person-avatar-wrap">${avatarHTML(profile)}${online?'<span class="online-dot"></span>':""}</div><div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div><div class="muted">@${escapeHTML(profile.username||"user")}</div><div class="muted">${getFollowerCount(profile.id)} followers</div><div class="person-online-status">${online?"🟢 Online":"Offline"}</div></div>${followButtonHTML(profile.id)}</div>`;
+ if(!profile)return "";
+ return `<div class="person-card">${avatarHTML(profile)}
+ <div class="person-info"><div class="name">${escapeHTML(profile.display_name||"V WORLD User")}</div>
+ <div class="muted">@${escapeHTML(profile.username||"user")}</div>
+ <div class="muted">${getFollowerCount(profile.id)} followers</div></div>${followButtonHTML(profile.id)}</div>`;
 }
 function renderSocial(){
- const term=$("searchInput").value.trim().toLowerCase(),people=socialProfiles.filter(p=>(p.display_name||"").toLowerCase().includes(term)||(p.username||"").toLowerCase().includes(term));
+ const term=$("searchInput").value.trim().toLowerCase();
+ const people=socialProfiles.filter(p=>(p.display_name||"").toLowerCase().includes(term)||(p.username||"").toLowerCase().includes(term));
  $("peopleList").innerHTML=people.length?people.map(personCardHTML).join(""):'<div class="message">No people found.</div>';
- if(myProfile){$("followerCount").textContent=getFollowerCount(currentUser.id);$("followingCount").textContent=getFollowingCount(currentUser.id)}
+ if(myProfile){
+  $("followerCount").textContent=getFollowerCount(currentUser.id);
+  $("followingCount").textContent=getFollowingCount(currentUser.id);
+ }
  if(peopleListMode)renderPeopleList();
 }
 async function toggleFollow(userId){
  if(!userId||userId===currentUser.id)return;
  const existing=allFollows.find(f=>f.follower_id===currentUser.id&&f.following_id===userId);
- if(existing){const {error}=await db.from("follows").delete().eq("follower_id",currentUser.id).eq("following_id",userId);if(error)throw error}
- else{const {error}=await db.from("follows").insert({follower_id:currentUser.id,following_id:userId});if(error){if(error.code==="23505"){await loadSocialData();return}throw error}}
+ if(existing){
+  const {error}=await db.from("follows").delete().eq("follower_id",currentUser.id).eq("following_id",userId);
+  if(error)throw error;
+ }else{
+  const {error}=await db.from("follows").insert({follower_id:currentUser.id,following_id:userId});
+  if(error){if(error.code==="23505"){await loadSocialData();return}throw error}
+ }
  await loadSocialData();
 }
 function showPeopleList(type,userId){
- if(!currentUser)return;peopleListMode={type,userId};$("exploreMain").classList.add("hidden");$("peopleListPanel").classList.remove("hidden");showView("explore");renderPeopleList();
+ if(!currentUser)return;
+ peopleListMode={type,userId};
+ $("exploreMain").classList.add("hidden");
+ $("peopleListPanel").classList.remove("hidden");
+ showView("explore");
+ renderPeopleList();
 }
 function renderPeopleList(){
- if(!peopleListMode)return;const {type,userId}=peopleListMode;
+ if(!peopleListMode)return;
+ const {type,userId}=peopleListMode;
  const ids=allFollows.filter(f=>type==="followers"?f.following_id===userId:f.follower_id===userId).map(f=>type==="followers"?f.follower_id:f.following_id);
  const people=ids.map(id=>id===currentUser.id?myProfile:socialProfiles.find(p=>p.id===id)).filter(Boolean);
  $("peopleListHeading").textContent=type==="followers"?"Followers":"Following";
  $("peopleListResults").innerHTML=people.length?people.map(personCardHTML).join(""):`<div class="message">No ${type} yet.</div>`;
 }
-function closePeopleList(){peopleListMode=null;$("peopleListPanel").classList.add("hidden");$("exploreMain").classList.remove("hidden");}
+function closePeopleList(){
+ peopleListMode=null;
+ $("peopleListPanel").classList.add("hidden");
+ $("exploreMain").classList.remove("hidden");
+ renderSocial();
+}
 
 /* POSTS */
 async function loadPosts(){
- const {data,error}=await db.from("posts").select("*").order("created_at",{ascending:false}).limit(50);if(error)throw error;
- const posts=data||[];if(!posts.length){allPosts=[];renderAll();await loadNotifications();return}
+ const {data,error}=await db.from("posts").select("*").order("created_at",{ascending:false}).limit(50);
+ if(error)throw error;
+ const posts=data||[];
+ if(!posts.length){allPosts=[];renderAll();await loadNotifications();return}
  const userIds=[...new Set(posts.map(p=>p.user_id))],postIds=posts.map(p=>p.id);
  const [profileResult,likeResult,commentResult]=await Promise.all([
- db.from("profiles").select("*").in("id",userIds),db.from("likes").select("id,post_id,user_id").in("post_id",postIds),
- db.from("comments").select("id,post_id,user_id,content,created_at").in("post_id",postIds).order("created_at",{ascending:true})]);
- if(profileResult.error)throw profileResult.error;if(likeResult.error)throw likeResult.error;if(commentResult.error)throw commentResult.error;
+  db.from("profiles").select("*").in("id",userIds),
+  db.from("likes").select("id,post_id,user_id").in("post_id",postIds),
+  db.from("comments").select("id,post_id,user_id,content,created_at").in("post_id",postIds).order("created_at",{ascending:true})
+ ]);
+ if(profileResult.error)throw profileResult.error;
+ if(likeResult.error)throw likeResult.error;
+ if(commentResult.error)throw commentResult.error;
  const profiles={};(profileResult.data||[]).forEach(p=>profiles[p.id]=p);
  const likes=likeResult.data||[],comments=commentResult.data||[];
  allPosts=posts.map(post=>({...post,profile:profiles[post.user_id]||null,likes:likes.filter(l=>l.post_id===post.id),comments:comments.filter(c=>c.post_id===post.id)}));
@@ -356,17 +515,26 @@ async function loadPosts(){
 }
 function postHTML(post){
  const profile=post.profile,name=profile?.display_name||"V WORLD User",liked=post.likes.some(l=>l.user_id===currentUser?.id);
- const mediaURL=post.media_path?db.storage.from(BUCKET).getPublicUrl(post.media_path).data.publicUrl:"";let media="";
+ const mediaURL=post.media_path?db.storage.from(BUCKET).getPublicUrl(post.media_path).data.publicUrl:"";
+ let media="";
  if(mediaURL&&post.media_type==="image")media=`<img class="post-media" src="${escapeHTML(mediaURL)}" alt="Post image" loading="lazy">`;
  else if(mediaURL&&post.media_type==="video")media=`<video class="post-media" controls playsinline preload="metadata" src="${escapeHTML(mediaURL)}"></video>`;
- const commentHTML=post.comments.slice(-3).map(c=>{const cp=allPosts.find(p=>p.user_id===c.user_id)?.profile;const cn=cp?.display_name||(c.user_id===currentUser?.id?myProfile?.display_name:"User");return `<div class="comment"><strong>${escapeHTML(cn)}:</strong> ${escapeHTML(c.content)}</div>`}).join("");
- return `<article class="post" data-post="${escapeHTML(post.id)}"><div class="post-head">${avatarHTML(profile)}<div style="flex:1;min-width:0"><div class="name">${escapeHTML(name)}</div><div class="time">${timeAgo(post.created_at)}</div></div>${followButtonHTML(post.user_id)}</div>
+ const commentHTML=post.comments.slice(-3).map(c=>{
+  const cp=allPosts.find(p=>p.user_id===c.user_id)?.profile;
+  const cn=cp?.display_name||(c.user_id===currentUser?.id?myProfile?.display_name:"User");
+  return `<div class="comment"><strong>${escapeHTML(cn)}:</strong> ${escapeHTML(c.content)}</div>`;
+ }).join("");
+ return `<article class="post" data-post="${escapeHTML(post.id)}">
+ <div class="post-head">${avatarHTML(profile)}<div style="flex:1;min-width:0"><div class="name">${escapeHTML(name)}</div><div class="time">${timeAgo(post.created_at)}</div></div>${followButtonHTML(post.user_id)}</div>
  ${post.content?`<p>${escapeHTML(post.content).replace(/\n/g,"<br>")}</p>`:""}${media}
- <div class="post-actions"><button class="action-btn ${liked?"liked":""}" data-action="like" aria-label="Like" title="Like">${liked?"♥":"♡"}</button><span class="action-count">${post.likes.length}</span>
- <button class="action-btn" data-action="comments" aria-label="Comment" title="Comment">💬</button><span class="action-count">${post.comments.length}</span>
- <button class="action-btn" data-action="share" aria-label="Share" title="Share">↗</button>
- ${post.user_id===currentUser?.id?'<button class="action-btn" data-action="delete" aria-label="Delete" title="Delete">🗑</button>':""}</div>
- <div class="comment-area"><div class="comment-list">${commentHTML||'<span class="muted">No comments yet.</span>'}</div><form class="comment-form"><input name="comment" maxlength="500" placeholder="Write a comment..." required><button type="submit">Send</button></form></div></article>`;
+ <div class="post-actions">
+ <button class="action-btn ${liked?"liked":""}" data-action="like">${liked?"♥":"♡"} Like (${post.likes.length})</button>
+ <button class="action-btn" data-action="comments">💬 Comment (${post.comments.length})</button>
+ ${post.user_id===currentUser?.id?'<button class="action-btn" data-action="delete">🗑 Delete</button>':""}
+ </div>
+ <div class="comment-area"><div class="comment-list">${commentHTML||'<span class="muted">No comments yet.</span>'}</div>
+ <form class="comment-form"><input name="comment" maxlength="500" placeholder="Write a comment..." required><button type="submit">Send</button></form></div>
+ </article>`;
 }
 function renderAll(){
  const html=allPosts.map(postHTML).join("")||'<div class="message">No posts yet. Be the first to share something! 🌍</div>';
@@ -374,7 +542,13 @@ function renderAll(){
  const mine=allPosts.filter(p=>p.user_id===currentUser?.id);
  $("myPosts").innerHTML=mine.map(postHTML).join("")||'<div class="message">You have not shared any posts yet.</div>';
  $("activityPosts").innerHTML=mine.map(postHTML).join("")||'<div class="message">Your posts will appear here.</div>';
- if(myProfile){$("profileTitle").textContent=myProfile.display_name||"V WORLD User";$("profileUsername").textContent="@"+myProfile.username;$("displayName").value=myProfile.display_name||"";$("bio").value=myProfile.bio||"";$("profileAvatar").innerHTML=myProfile.avatar_path?`<img src="${escapeHTML(myProfile.avatar_path)}" alt="Profile">`:escapeHTML((myProfile.display_name||"V").charAt(0).toUpperCase())}
+ if(myProfile){
+  $("profileTitle").textContent=myProfile.display_name||"V WORLD User";
+  $("profileUsername").textContent="@"+myProfile.username;
+  $("displayName").value=myProfile.display_name||"";
+  $("bio").value=myProfile.bio||"";
+  $("profileAvatar").innerHTML=myProfile.avatar_path?`<img src="${escapeHTML(myProfile.avatar_path)}" alt="Profile">`:escapeHTML((myProfile.display_name||"V").charAt(0).toUpperCase());
+ }
  filterPosts();renderSocial();
 }
 function filterPosts(){
@@ -387,18 +561,36 @@ function filterPosts(){
 async function loadNotifications(){
  const {data,error}=await db.from("notifications").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
  if(error){console.error(error);$("notificationsList").innerHTML=`<div class="message">Could not load notifications: ${escapeHTML(error.message)}</div>`;return}
- const notifications=data||[],actorIds=[...new Set(notifications.map(n=>n.actor_id).filter(Boolean))];let profiles={};
- if(actorIds.length){const result=await db.from("profiles").select("id,display_name,username").in("id",actorIds);if(!result.error)(result.data||[]).forEach(p=>profiles[p.id]=p)}
- allNotifications=notifications.map(n=>({...n,actorProfile:profiles[n.actor_id]||null}));renderNotifications();
+ const notifications=data||[],actorIds=[...new Set(notifications.map(n=>n.actor_id).filter(Boolean))];
+ let profiles={};
+ if(actorIds.length){
+  const result=await db.from("profiles").select("id,display_name,username").in("id",actorIds);
+  if(!result.error)(result.data||[]).forEach(p=>profiles[p.id]=p);
+ }
+ allNotifications=notifications.map(n=>({...n,actorProfile:profiles[n.actor_id]||null}));
+ renderNotifications();
 }
 function renderNotifications(){
- const unread=allNotifications.filter(n=>!n.is_read).length;$("unreadCount").innerHTML=unread?`<span class="count-badge">${unread} new</span>`:"";
+ const unread=allNotifications.filter(n=>!n.is_read).length;
+ $("unreadCount").innerHTML=unread?`<span class="count-badge">${unread} new</span>`:"";
  $("notificationsList").innerHTML=allNotifications.length?allNotifications.map(n=>{
- const actor=n.actorProfile?.display_name||"V WORLD User",icon=n.type==="like"?"❤️":"💬";
- return `<div class="notification ${n.is_read?"":"unread"}" data-notification-id="${escapeHTML(n.id)}"><div class="notification-icon">${icon}</div><div class="notification-text"><strong>${escapeHTML(actor)}</strong> ${escapeHTML(n.message||(n.type==="like"?"liked your post":"commented on your post"))}<div class="notification-time">${timeAgo(n.created_at)}</div></div>${n.is_read?"":'<div class="unread-dot"></div>'}</div>`}).join(""):'<div class="message">No notifications yet. When someone likes or comments on your post, it will appear here. 🔔</div>';
+  const actor=n.actorProfile?.display_name||"V WORLD User",icon=n.type==="like"?"❤️":"💬";
+  return `<div class="notification ${n.is_read?"":"unread"}" data-notification-id="${escapeHTML(n.id)}">
+  <div class="notification-icon">${icon}</div><div class="notification-text"><strong>${escapeHTML(actor)}</strong>
+  ${escapeHTML(n.message||(n.type==="like"?"liked your post":"commented on your post"))}
+  <div class="notification-time">${timeAgo(n.created_at)}</div></div>${n.is_read?"":'<div class="unread-dot"></div>'}</div>`;
+ }).join(""):'<div class="message">No notifications yet. When someone likes or comments on your post, it will appear here. 🔔</div>';
 }
-async function markNotificationRead(id){const {error}=await db.from("notifications").update({is_read:true}).eq("id",id).eq("user_id",currentUser.id);if(error){alert("Could not update notification: "+error.message);return}await loadNotifications()}
-async function markAllNotificationsRead(){const {error}=await db.from("notifications").update({is_read:true}).eq("user_id",currentUser.id).eq("is_read",false);if(error){alert("Could not update notifications: "+error.message);return}await loadNotifications()}
+async function markNotificationRead(id){
+ const {error}=await db.from("notifications").update({is_read:true}).eq("id",id).eq("user_id",currentUser.id);
+ if(error){alert("Could not update notification: "+error.message);return}
+ await loadNotifications();
+}
+async function markAllNotificationsRead(){
+ const {error}=await db.from("notifications").update({is_read:true}).eq("user_id",currentUser.id).eq("is_read",false);
+ if(error){alert("Could not update notifications: "+error.message);return}
+ await loadNotifications();
+}
 $("markAllBtn").addEventListener("click",markAllNotificationsRead);
 
 /* CREATE POST */
@@ -408,61 +600,85 @@ async function addPost(){
  if(file&&file.size>50*1024*1024){alert("File is too large. Please select a file under 50 MB.");return}
  $("shareBtn").disabled=true;$("shareBtn").textContent="Sharing...";
  try{
- let mediaPath=null,mediaType=null;
- if(file){if(!file.type.startsWith("image/")&&!file.type.startsWith("video/"))throw new Error("Please select an image or video file.");mediaType=file.type.startsWith("image/")?"image":"video";const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");mediaPath=`${currentUser.id}/posts/${Date.now()}_${safeName}`;const upload=await db.storage.from(BUCKET).upload(mediaPath,file,{contentType:file.type,upsert:false});if(upload.error)throw upload.error}
- const result=await db.from("posts").insert({user_id:currentUser.id,content:content||null,media_path:mediaPath,media_type:mediaType});
- if(result.error){if(mediaPath)await db.storage.from(BUCKET).remove([mediaPath]);throw result.error}
- $("postText").value="";$("mediaInput").value="";$("fileName").textContent="";alert("Your post was shared successfully!");await loadPosts();
- }catch(error){alert("Could not share post: "+error.message)}finally{$("shareBtn").disabled=false;$("shareBtn").textContent="Share Post"}
+  let mediaPath=null,mediaType=null;
+  if(file){
+   if(!file.type.startsWith("image/")&&!file.type.startsWith("video/"))throw new Error("Please select an image or video file.");
+   mediaType=file.type.startsWith("image/")?"image":"video";
+   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+   mediaPath=`${currentUser.id}/posts/${Date.now()}_${safeName}`;
+   const upload=await db.storage.from(BUCKET).upload(mediaPath,file,{contentType:file.type,upsert:false});
+   if(upload.error)throw upload.error;
+  }
+  const result=await db.from("posts").insert({user_id:currentUser.id,content:content||null,media_path:mediaPath,media_type:mediaType});
+  if(result.error){if(mediaPath)await db.storage.from(BUCKET).remove([mediaPath]);throw result.error}
+  $("postText").value="";$("mediaInput").value="";$("fileName").textContent="";
+  alert("Your post was shared successfully!");await loadPosts();
+ }catch(error){alert("Could not share post: "+error.message)}
+ finally{$("shareBtn").disabled=false;$("shareBtn").textContent="Share Post"}
 }
-async function saveComment(postId,content){const {error}=await db.from("comments").insert({post_id:postId,user_id:currentUser.id,content});if(error)throw error;await loadPosts()}
+async function saveComment(postId,content){
+ const {error}=await db.from("comments").insert({post_id:postId,user_id:currentUser.id,content});
+ if(error)throw error;await loadPosts();
+}
 async function toggleLike(postId){
- const {data,error}=await db.from("likes").select("id").eq("post_id",postId).eq("user_id",currentUser.id).maybeSingle();if(error)throw error;
+ const {data,error}=await db.from("likes").select("id").eq("post_id",postId).eq("user_id",currentUser.id).maybeSingle();
+ if(error)throw error;
  if(data){const result=await db.from("likes").delete().eq("id",data.id);if(result.error)throw result.error}
  else{const result=await db.from("likes").insert({post_id:postId,user_id:currentUser.id});if(result.error)throw result.error}
  await loadPosts();
 }
 async function deletePost(postId){
- const post=allPosts.find(p=>p.id===postId);if(!post||post.user_id!==currentUser.id)return;if(!confirm("Delete this post?"))return;
- const {error}=await db.from("posts").delete().eq("id",postId);if(error){alert(error.message);return}
- if(post.media_path)await db.storage.from(BUCKET).remove([post.media_path]);await loadPosts();
-}
-async function sharePost(postId){
- const post=allPosts.find(p=>p.id===postId);if(!post)return;
- let url=window.location.href.split("#")[0]+"#post-"+encodeURIComponent(postId);
- if(post.media_path)url=db.storage.from(BUCKET).getPublicUrl(post.media_path).data.publicUrl;
- const shareText=post.content||"Check out this post on V WORLD";
- try{if(navigator.share)await navigator.share({title:"V WORLD Post",text:shareText,url});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);alert("Post link copied!")}else prompt("Copy this post link:",url)}
- catch(error){if(error.name!=="AbortError")alert("Could not share post: "+error.message)}
+ const post=allPosts.find(p=>p.id===postId);
+ if(!post||post.user_id!==currentUser.id)return;
+ if(!confirm("Delete this post?"))return;
+ const {error}=await db.from("posts").delete().eq("id",postId);
+ if(error){alert(error.message);return}
+ if(post.media_path)await db.storage.from(BUCKET).remove([post.media_path]);
+ await loadPosts();
 }
 
 /* PROFILE */
 async function saveProfile(){
  const displayName=$("displayName").value.trim(),bio=$("bio").value.trim(),file=$("avatarInput").files[0];
- if(!displayName){alert("Please enter your display name.");return}$("profileMessage").textContent="Saving...";
+ if(!displayName){alert("Please enter your display name.");return}
+ $("profileMessage").textContent="Saving...";
  try{
- let avatarPath=myProfile.avatar_path;
- if(file){if(!file.type.startsWith("image/"))throw new Error("Please select an image.");if(file.size>5*1024*1024)throw new Error("Profile photo must be under 5 MB.");
- const path=`${currentUser.id}/avatar/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
- const upload=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});if(upload.error)throw upload.error;
- avatarPath=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
- const {data,error}=await db.from("profiles").update({display_name:displayName,bio,avatar_path:avatarPath,updated_at:new Date().toISOString()}).eq("id",currentUser.id).select().single();
- if(error)throw error;myProfile=data;$("profileMessage").textContent="Profile updated successfully!";renderAll();await loadSocialData();
+  let avatarPath=myProfile.avatar_path;
+  if(file){
+   if(!file.type.startsWith("image/"))throw new Error("Please select an image.");
+   if(file.size>5*1024*1024)throw new Error("Profile photo must be under 5 MB.");
+   const path=`${currentUser.id}/avatar/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
+   const upload=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
+   if(upload.error)throw upload.error;
+   avatarPath=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  }
+  const {data,error}=await db.from("profiles").update({display_name:displayName,bio,avatar_path:avatarPath,updated_at:new Date().toISOString()}).eq("id",currentUser.id).select().single();
+  if(error)throw error;
+  myProfile=data;$("profileMessage").textContent="Profile updated successfully!";
+  renderAll();await loadSocialData();
  }catch(error){$("profileMessage").textContent="Error: "+error.message}
 }
- /* REELS */
+  /* REELS */
 async function loadReels(){
  const oldFeed=$("reelsFeed"),oldScroll=oldFeed.scrollTop;
  const {data,error}=await db.from("reels").select("*").order("created_at",{ascending:false}).limit(50);
  if(error)throw error;
  const reels=data||[];
- if(!reels.length){allReels=[];if(reelObserver)reelObserver.disconnect();oldFeed.innerHTML='<div class="message">No Reels yet. Be the first to upload a video! 🎬</div>';return}
+ if(!reels.length){
+  allReels=[];
+  if(reelObserver)reelObserver.disconnect();
+  oldFeed.innerHTML='<div class="message">No Reels yet. Be the first to upload a video! 🎬</div>';
+  return;
+ }
  const reelIds=reels.map(r=>r.id),userIds=[...new Set(reels.map(r=>r.user_id))];
  const [profilesResult,likesResult,commentsResult]=await Promise.all([
- db.from("profiles").select("*").in("id",userIds),
- db.from("reel_likes").select("id,reel_id,user_id").in("reel_id",reelIds),
- db.from("reel_comments").select("id,reel_id,user_id,content,created_at").in("reel_id",reelIds).order("created_at",{ascending:true})]);
- if(profilesResult.error)throw profilesResult.error;if(likesResult.error)throw likesResult.error;if(commentsResult.error)throw commentsResult.error;
+  db.from("profiles").select("*").in("id",userIds),
+  db.from("reel_likes").select("id,reel_id,user_id").in("reel_id",reelIds),
+  db.from("reel_comments").select("id,reel_id,user_id,content,created_at").in("reel_id",reelIds).order("created_at",{ascending:true})
+ ]);
+ if(profilesResult.error)throw profilesResult.error;
+ if(likesResult.error)throw likesResult.error;
+ if(commentsResult.error)throw commentsResult.error;
  const profileMap={};(profilesResult.data||[]).forEach(p=>profileMap[p.id]=p);
  const likes=likesResult.data||[],comments=commentsResult.data||[];
  allReels=reels.map(reel=>({...reel,profile:profileMap[reel.user_id]||null,likes:likes.filter(l=>l.reel_id===reel.id),comments:comments.filter(c=>c.reel_id===reel.id)}));
@@ -471,381 +687,659 @@ async function loadReels(){
 function reelHTML(reel){
  const profile=reel.profile,name=profile?.display_name||"V WORLD User",liked=reel.likes.some(l=>l.user_id===currentUser.id);
  const videoURL=db.storage.from(BUCKET).getPublicUrl(reel.video_path).data.publicUrl;
- const comments=reel.comments.slice(-3).map(c=>{const cp=allReels.find(r=>r.user_id===c.user_id)?.profile;const cn=cp?.display_name||(c.user_id===currentUser.id?myProfile?.display_name:"User");return `<div class="comment"><strong>${escapeHTML(cn)}:</strong> ${escapeHTML(c.content)}</div>`}).join("");
- return `<div class="reel-wrap" data-reel-wrap="${escapeHTML(reel.id)}"><article class="reel-card" data-reel="${escapeHTML(reel.id)}">
- <video class="reel-video" data-reel-video="${escapeHTML(reel.id)}" src="${escapeHTML(videoURL)}" playsinline muted preload="metadata"></video><div class="reel-shade"></div>
- <div class="reel-top">${avatarHTML(profile)}<div><div class="name">${escapeHTML(name)}</div><div class="time">${timeAgo(reel.created_at)}</div></div>${followButtonHTML(reel.user_id).replace('<button','<button class="reel-follow"')}</div>
+ const comments=reel.comments.slice(-3).map(c=>{
+  const cp=allReels.find(r=>r.user_id===c.user_id)?.profile;
+  const cn=cp?.display_name||(c.user_id===currentUser.id?myProfile?.display_name:"User");
+  return `<div class="comment"><strong>${escapeHTML(cn)}:</strong> ${escapeHTML(c.content)}</div>`;
+ }).join("");
+ return `<div class="reel-wrap" data-reel-wrap="${escapeHTML(reel.id)}">
+ <article class="reel-card" data-reel="${escapeHTML(reel.id)}">
+ <video class="reel-video" data-reel-video="${escapeHTML(reel.id)}" src="${escapeHTML(videoURL)}" playsinline muted preload="metadata"></video>
+ <div class="reel-shade"></div><div class="reel-top">${avatarHTML(profile)}<div><div class="name">${escapeHTML(name)}</div><div class="time">${timeAgo(reel.created_at)}</div></div>
+ ${followButtonHTML(reel.user_id).replace('<button','<button class="reel-follow"')}</div>
  <button class="reel-sound" data-reel-sound="${escapeHTML(reel.id)}">🔇</button>
  <div class="reel-bottom"><div class="reel-caption">${escapeHTML(reel.caption||"")}</div></div>
  <div class="reel-side">
- <div><button class="${liked?"liked":""}" data-reel-like="${escapeHTML(reel.id)}" aria-label="Like" title="Like">${liked?"♥":"♡"}</button><small>${reel.likes.length}</small></div>
- <div><button data-reel-comment-focus="${escapeHTML(reel.id)}" aria-label="Comment" title="Comment">💬</button><small>${reel.comments.length}</small></div>
- <div><button data-reel-share="${escapeHTML(reel.id)}" aria-label="Share" title="Share">↗</button></div>
- ${reel.user_id===currentUser.id?`<div><button data-reel-delete="${escapeHTML(reel.id)}" aria-label="Delete" title="Delete">🗑</button></div>`:""}
+ <div><button class="${liked?"liked":""}" data-reel-like="${escapeHTML(reel.id)}">${liked?"♥":"♡"}</button><small>${reel.likes.length} Likes</small></div>
+ <div><button data-reel-comment-focus="${escapeHTML(reel.id)}">💬</button><small>${reel.comments.length} Comments</small></div>
+ <div><button data-reel-share="${escapeHTML(reel.id)}">↗</button><small>Share</small></div>
+ ${reel.user_id===currentUser.id?`<div><button data-reel-delete="${escapeHTML(reel.id)}">🗑</button><small>Delete</small></div>`:""}
  </div></article>
  <div class="reel-comments"><div class="comment-list">${comments||'<span class="muted">No comments yet.</span>'}</div>
- <form class="reel-comment-form" data-reel-comment-form="${escapeHTML(reel.id)}"><input name="comment" maxlength="500" placeholder="Comment on this Reel..." required><button type="submit">Send</button></form></div></div>`;
+ <form class="reel-comment-form" data-reel-comment-form="${escapeHTML(reel.id)}"><input name="comment" maxlength="500" placeholder="Comment on this Reel..." required><button type="submit">Send</button></form></div>
+ </div>`;
 }
-function renderReels(){if(reelObserver)reelObserver.disconnect();$("reelsFeed").innerHTML=allReels.length?allReels.map(reelHTML).join(""):'<div class="message">No Reels yet. Be the first to upload a video! 🎬</div>';setupReelAutoplay()}
+function renderReels(){
+ if(reelObserver)reelObserver.disconnect();
+ $("reelsFeed").innerHTML=allReels.length?allReels.map(reelHTML).join(""):'<div class="message">No Reels yet. Be the first to upload a video! 🎬</div>';
+ setupReelAutoplay();
+}
 function setupReelAutoplay(){
- const videos=document.querySelectorAll("[data-reel-video]");if(!videos.length)return;
- if(!("IntersectionObserver" in window)){videos[0].muted=true;videos[0].play().catch(()=>{});return}
- reelObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{const video=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>=0.65){document.querySelectorAll("[data-reel-video]").forEach(other=>{if(other!==video)other.pause()});video.play().catch(()=>{})}else video.pause()})},{threshold:[0,0.65,1]});
+ const videos=document.querySelectorAll("[data-reel-video]");
+ if(!videos.length)return;
+ if(!("IntersectionObserver" in window)){
+  videos[0].muted=true;videos[0].play().catch(()=>{});return;
+ }
+ reelObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   const video=entry.target;
+   if(entry.isIntersecting&&entry.intersectionRatio>=0.65){
+    document.querySelectorAll("[data-reel-video]").forEach(other=>{if(other!==video)other.pause()});
+    video.play().catch(()=>{});
+   }else video.pause();
+  });
+ },{threshold:[0,0.65,1]});
  videos.forEach(video=>reelObserver.observe(video));
 }
 async function uploadReel(){
  const file=$("reelInput").files[0],caption=$("reelCaption").value.trim();
- if(!file){alert("Please choose a video first.");return}if(!file.type.startsWith("video/")){alert("Please select a video file.");return}
+ if(!file){alert("Please choose a video first.");return}
+ if(!file.type.startsWith("video/")){alert("Please select a video file.");return}
  if(file.size>50*1024*1024){alert("Video is too large. Please select a video under 50 MB.");return}
- const btn=$("uploadReelBtn");btn.disabled=true;btn.textContent="Uploading...";let videoPath=null;
+ const btn=$("uploadReelBtn");btn.disabled=true;btn.textContent="Uploading...";
+ let videoPath=null;
  try{
- const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");videoPath=`${currentUser.id}/reels/${Date.now()}_${safeName}`;
- const upload=await db.storage.from(BUCKET).upload(videoPath,file,{contentType:file.type,upsert:false});if(upload.error)throw upload.error;
- const result=await db.from("reels").insert({user_id:currentUser.id,video_path:videoPath,caption});
- if(result.error){await db.storage.from(BUCKET).remove([videoPath]);throw result.error}
- $("reelInput").value="";$("reelCaption").value="";$("reelFileName").textContent="";alert("Your Reel was uploaded successfully!");
- await loadReels();showView("reels");window.scrollTo({top:0,behavior:"smooth"});
- }catch(error){alert("Could not upload Reel: "+error.message)}finally{btn.disabled=false;btn.textContent="Upload Reel"}
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  videoPath=`${currentUser.id}/reels/${Date.now()}_${safeName}`;
+  const upload=await db.storage.from(BUCKET).upload(videoPath,file,{contentType:file.type,upsert:false});
+  if(upload.error)throw upload.error;
+  const result=await db.from("reels").insert({user_id:currentUser.id,video_path:videoPath,caption});
+  if(result.error){await db.storage.from(BUCKET).remove([videoPath]);throw result.error}
+  $("reelInput").value="";$("reelCaption").value="";$("reelFileName").textContent="";
+  alert("Your Reel was uploaded successfully!");
+  await loadReels();showView("reels");window.scrollTo({top:0,behavior:"smooth"});
+ }catch(error){alert("Could not upload Reel: "+error.message)}
+ finally{btn.disabled=false;btn.textContent="Upload Reel"}
 }
 async function toggleReelLike(reelId){
  const existing=allReels.find(r=>r.id===reelId);if(!existing)return;
  const myLike=existing.likes.find(l=>l.user_id===currentUser.id);
- if(myLike){const {error}=await db.from("reel_likes").delete().eq("reel_id",reelId).eq("user_id",currentUser.id);if(error)throw error}
- else{const {error}=await db.from("reel_likes").insert({reel_id:reelId,user_id:currentUser.id});if(error)throw error}
+ if(myLike){
+  const {error}=await db.from("reel_likes").delete().eq("reel_id",reelId).eq("user_id",currentUser.id);
+  if(error)throw error;
+ }else{
+  const {error}=await db.from("reel_likes").insert({reel_id:reelId,user_id:currentUser.id});
+  if(error)throw error;
+ }
  await loadReels();
 }
-async function saveReelComment(reelId,content){const {error}=await db.from("reel_comments").insert({reel_id:reelId,user_id:currentUser.id,content});if(error)throw error;await loadReels()}
+async function saveReelComment(reelId,content){
+ const {error}=await db.from("reel_comments").insert({reel_id:reelId,user_id:currentUser.id,content});
+ if(error)throw error;await loadReels();
+}
 async function deleteReel(reelId){
- const reel=allReels.find(r=>r.id===reelId);if(!reel||reel.user_id!==currentUser.id)return;if(!confirm("Delete this Reel?"))return;
- const {error}=await db.from("reels").delete().eq("id",reelId);if(error)throw error;
+ const reel=allReels.find(r=>r.id===reelId);
+ if(!reel||reel.user_id!==currentUser.id)return;
+ if(!confirm("Delete this Reel?"))return;
+ const {error}=await db.from("reels").delete().eq("id",reelId);
+ if(error)throw error;
  await db.storage.from(BUCKET).remove([reel.video_path]);await loadReels();
 }
 async function shareReel(reelId){
  const reel=allReels.find(r=>r.id===reelId);if(!reel)return;
  const url=db.storage.from(BUCKET).getPublicUrl(reel.video_path).data.publicUrl;
- try{if(navigator.share)await navigator.share({title:"V WORLD Reel",text:reel.caption||"Watch this Reel on V WORLD",url});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);alert("Reel link copied!")}else prompt("Copy this Reel link:",url)}
- catch(error){if(error.name!=="AbortError")alert("Could not share Reel: "+error.message)}
+ try{
+  if(navigator.share)await navigator.share({title:"V WORLD Reel",text:reel.caption||"Watch this Reel on V WORLD",url});
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);alert("Reel link copied!")}
+  else prompt("Copy this Reel link:",url);
+ }catch(error){if(error.name!=="AbortError")alert("Could not share Reel: "+error.message)}
 }
 
 /* HELP CIRCLE */
 async function loadHelpPosts(){
  $("helpFeed").innerHTML='<div class="message">Loading Help Circle...</div>';
- const {data,error}=await db.from("help_posts").select("*").order("created_at",{ascending:false}).limit(100);if(error)throw error;
- const posts=data||[];if(!posts.length){allHelpPosts=[];$("helpFeed").innerHTML='<div class="message">No help posts yet. Be the first to share! 🤝</div>';return}
+ const {data,error}=await db.from("help_posts").select("*").order("created_at",{ascending:false}).limit(100);
+ if(error)throw error;
+ const posts=data||[];
+ if(!posts.length){allHelpPosts=[];$("helpFeed").innerHTML='<div class="message">No help posts yet. Be the first to share!</div>';return}
  const userIds=[...new Set(posts.map(p=>p.user_id))],postIds=posts.map(p=>p.id);
  const [profilesResult,responsesResult]=await Promise.all([
- db.from("profiles").select("id,display_name,username,avatar_path").in("id",userIds),
- db.from("help_responses").select("*").in("help_post_id",postIds).order("created_at",{ascending:true})]);
- if(profilesResult.error)throw profilesResult.error;if(responsesResult.error)throw responsesResult.error;
- const responseUsers=[...new Set((responsesResult.data||[]).map(r=>r.user_id))];let responseProfiles={};
- if(responseUsers.length){const rp=await db.from("profiles").select("id,display_name").in("id",responseUsers);if(rp.error)throw rp.error;(rp.data||[]).forEach(p=>responseProfiles[p.id]=p)}
+  db.from("profiles").select("id,display_name,username,avatar_path").in("id",userIds),
+  db.from("help_responses").select("*").in("help_post_id",postIds).order("created_at",{ascending:true})
+ ]);
+ if(profilesResult.error)throw profilesResult.error;
+ if(responsesResult.error)throw responsesResult.error;
+ const responseUsers=[...new Set((responsesResult.data||[]).map(r=>r.user_id))];
+ let responseProfiles={};
+ if(responseUsers.length){
+  const rp=await db.from("profiles").select("id,display_name").in("id",responseUsers);
+  if(rp.error)throw rp.error;
+  (rp.data||[]).forEach(p=>responseProfiles[p.id]=p);
+ }
  const profiles={};(profilesResult.data||[]).forEach(p=>profiles[p.id]=p);
  allHelpPosts=posts.map(p=>({...p,profile:profiles[p.user_id]||null,responses:(responsesResult.data||[]).filter(r=>r.help_post_id===p.id).map(r=>({...r,profile:responseProfiles[r.user_id]||null}))}));
  renderHelpPosts();
 }
 function renderHelpPosts(){
  $("helpFeed").innerHTML=allHelpPosts.map(p=>{
- const responses=p.responses.map(r=>`<div class="comment"><strong>${escapeHTML(r.profile?.display_name||"User")}:</strong> ${escapeHTML(r.message)}<div class="time">${timeAgo(r.created_at)}</div></div>`).join("");
- return `<article class="help-card" data-help-card="${escapeHTML(p.id)}"><div class="post-head">${avatarHTML(p.profile)}<div><div class="name">${escapeHTML(p.profile?.display_name||"V WORLD User")}</div><div class="time">${timeAgo(p.created_at)}</div></div></div>
- <span class="help-tag">${p.post_type==="need"?"🆘 Need Help":"💜 Offering Help"}</span><span class="help-tag">${escapeHTML(p.category)}</span>
- <h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.description).replace(/\n/g,"<br>")}</p>${p.location?`<div class="muted">📍 ${escapeHTML(p.location)}</div>`:""}
- <div class="muted" style="margin-top:8px">Status: ${escapeHTML(p.status)}</div>
- ${p.status==="open"?`<div class="help-response"><strong>Responses (${p.responses.length})</strong><div class="comment-list">${responses||'<div class="muted">No responses yet.</div>'}</div><form class="help-response-form" data-help-response="${escapeHTML(p.id)}"><input name="message" maxlength="500" placeholder="Write your response..." required><button type="submit">Send</button></form></div>`:'<div class="muted" style="margin-top:12px">This help request is closed.</div>'}
- ${p.user_id===currentUser.id?`<div class="help-actions">${p.status==="open"?`<button class="secondary" data-help-close="${escapeHTML(p.id)}">Close Post</button>`:""}<button class="secondary" data-help-delete="${escapeHTML(p.id)}">Delete</button></div>`:""}</article>`;
+  const responses=p.responses.map(r=>`<div class="comment"><strong>${escapeHTML(r.profile?.display_name||"User")}:</strong> ${escapeHTML(r.message)}<div class="time">${timeAgo(r.created_at)}</div></div>`).join("");
+  return `<article class="help-card" data-help-card="${escapeHTML(p.id)}">
+  <div class="post-head">${avatarHTML(p.profile)}<div><div class="name">${escapeHTML(p.profile?.display_name||"V WORLD User")}</div><div class="time">${timeAgo(p.created_at)}</div></div></div>
+  <span class="help-tag">${p.post_type==="need"?"🆘 Need Help":"💜 Offering Help"}</span>
+  <span class="help-tag">${escapeHTML(p.category)}</span>
+  <h3>${escapeHTML(p.title)}</h3>
+  <p>${escapeHTML(p.description).replace(/\n/g,"<br>")}</p>
+  ${p.location?`<div class="muted">📍 ${escapeHTML(p.location)}</div>`:""}
+  <div class="muted" style="margin-top:8px">Status: ${escapeHTML(p.status)}</div>
+  ${p.status==="open"?`<div class="help-response"><strong>Responses (${p.responses.length})</strong>
+  <div class="comment-list">${responses||'<div class="muted">No responses yet.</div>'}</div>
+  <form class="help-response-form" data-help-response="${escapeHTML(p.id)}"><input name="message" maxlength="500" placeholder="Write your response..." required><button type="submit">Send</button></form></div>`:'<div class="muted" style="margin-top:12px">This help request is closed.</div>'}
+  ${p.user_id===currentUser.id?`<div class="help-actions">${p.status==="open"?`<button class="secondary" data-help-close="${escapeHTML(p.id)}">Close Post</button>`:""}<button class="secondary" data-help-delete="${escapeHTML(p.id)}">Delete</button></div>`:""}
+  </article>`;
  }).join("")||'<div class="message">No help posts yet.</div>';
 }
 async function createHelpPost(){
  const type=$("helpType").value,category=$("helpCategory").value,title=$("helpTitle").value.trim(),description=$("helpDescription").value.trim(),location=$("helpLocation").value.trim();
  if(!title||!description){alert("Please enter title and description.");return}
  const btn=$("helpSubmitBtn");btn.disabled=true;btn.textContent="Sharing...";
- try{const {error}=await db.from("help_posts").insert({user_id:currentUser.id,post_type:type,category,title,description,location:location||null});if(error)throw error;
- $("helpTitle").value="";$("helpDescription").value="";$("helpLocation").value="";await loadHelpPosts();alert("Your Help Circle post was shared!");
- }catch(error){alert("Could not share: "+error.message)}finally{btn.disabled=false;btn.textContent="Share with Help Circle"}
+ try{
+  const {error}=await db.from("help_posts").insert({user_id:currentUser.id,post_type:type,category,title,description,location:location||null});
+  if(error)throw error;
+  $("helpTitle").value="";$("helpDescription").value="";$("helpLocation").value="";
+  await loadHelpPosts();alert("Your Help Circle post was shared!");
+ }catch(error){alert("Could not share: "+error.message)}
+ finally{btn.disabled=false;btn.textContent="Share with Help Circle"}
 }
-async function sendHelpResponse(postId,message){const {error}=await db.from("help_responses").insert({help_post_id:postId,user_id:currentUser.id,message});if(error)throw error;await loadHelpPosts()}
+async function sendHelpResponse(postId,message){
+ const {error}=await db.from("help_responses").insert({help_post_id:postId,user_id:currentUser.id,message});
+ if(error)throw error;await loadHelpPosts();
+}
 async function closeHelpPost(postId){
- const post=allHelpPosts.find(p=>p.id===postId);if(!post||post.user_id!==currentUser.id)return;
- const {error}=await db.from("help_posts").update({status:"closed"}).eq("id",postId).eq("user_id",currentUser.id);if(error)throw error;await loadHelpPosts();
+ const post=allHelpPosts.find(p=>p.id===postId);
+ if(!post||post.user_id!==currentUser.id)return;
+ const {error}=await db.from("help_posts").update({status:"closed"}).eq("id",postId).eq("user_id",currentUser.id);
+ if(error)throw error;await loadHelpPosts();
 }
 async function deleteHelpPost(postId){
- const post=allHelpPosts.find(p=>p.id===postId);if(!post||post.user_id!==currentUser.id)return;if(!confirm("Delete this Help Circle post?"))return;
- const {error}=await db.from("help_posts").delete().eq("id",postId).eq("user_id",currentUser.id);if(error)throw error;await loadHelpPosts();
+ const post=allHelpPosts.find(p=>p.id===postId);
+ if(!post||post.user_id!==currentUser.id)return;
+ if(!confirm("Delete this Help Circle post?"))return;
+ const {error}=await db.from("help_posts").delete().eq("id",postId).eq("user_id",currentUser.id);
+ if(error)throw error;await loadHelpPosts();
 }
 
-/* STORIES - 24 HOUR PHOTO / VIDEO */
-let allStories=[],activeStory=null,storyExpiryTimer=null;
-function storyProfile(story){return story.profile||{display_name:"V WORLD User"}}
-function storyAvatarHTML(story){
- const profile=storyProfile(story);
- if(profile.avatar_path)return `<img src="${escapeHTML(profile.avatar_path)}" alt="Story">`;
- return `<div class="avatar">${escapeHTML((profile.display_name||"V").charAt(0).toUpperCase())}</div>`;
-}
-async function loadStories(){
- if(!currentUser)return;
- const now=new Date().toISOString();
- const {data,error}=await db.from("stories").select("*").gt("expires_at",now).order("created_at",{ascending:false}).limit(100);
- if(error){console.error("Stories load:",error.message);$("storiesRow").innerHTML='<div class="muted">Stories could not load.</div>';return}
- const rows=data||[];
- if(!rows.length){allStories=[];renderStories();return}
- const ids=[...new Set(rows.map(s=>s.user_id))],storyIds=rows.map(s=>s.id);
- const [profileResult,viewResult,replyResult]=await Promise.all([
- db.from("profiles").select("id,display_name,username,avatar_path").in("id",ids),
- db.from("story_views").select("story_id,user_id").in("story_id",storyIds),
- db.from("story_replies").select("id,story_id,user_id,message,created_at").in("story_id",storyIds).order("created_at",{ascending:true})
- ]);
- if(profileResult.error){console.error(profileResult.error);return}
- if(viewResult.error){console.error("Story views:",viewResult.error.message)}
- if(replyResult.error){console.error("Story replies:",replyResult.error.message)}
- const profiles={};(profileResult.data||[]).forEach(p=>profiles[p.id]=p);
- const views=viewResult.data||[],replies=replyResult.data||[];
- allStories=rows.map(s=>({...s,profile:profiles[s.user_id]||null,views:views.filter(v=>v.story_id===s.id),replies:replies.filter(r=>r.story_id===s.id)}));
- renderStories();
-}
-function renderStories(){
- const own=allStories.filter(s=>s.user_id===currentUser?.id);
- const others=allStories.filter(s=>s.user_id!==currentUser?.id);
- const latestByUser=new Map();
- others.forEach(s=>{if(!latestByUser.has(s.user_id))latestByUser.set(s.user_id,s)});
- const latest=[...latestByUser.values()];
- let html=`<div class="story-item" id="storyAddShortcut"><div class="story-ring seen"><div class="story-avatar"><div class="story-add">＋</div></div></div><small>Your Story</small></div>`;
- if(own.length){
- const s=own[0];
- html+=`<div class="story-item" data-open-story="${escapeHTML(s.id)}"><div class="story-ring"><div class="story-avatar">${storyAvatarHTML(s)}</div></div><small>Your Story (${own.length})</small></div>`;
- }
- html+=latest.map(s=>`<div class="story-item" data-open-story="${escapeHTML(s.id)}"><div class="story-ring"><div class="story-avatar">${storyAvatarHTML(s)}</div></div><small>${escapeHTML(storyProfile(s).display_name||"User")}</small></div>`).join("");
- $("storiesRow").innerHTML=html;
-}
-async function uploadStory(){
- const file=$("storyFileInput").files[0];if(!file)return;
- if(!file.type.startsWith("image/")&&!file.type.startsWith("video/")){alert("Select an image or video.");return}
- if(file.size>50*1024*1024){alert("Story must be under 50 MB.");return}
- const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),path=`${currentUser.id}/stories/${Date.now()}_${safeName}`;
- const caption=prompt("Add a caption (optional):")||"";
- try{
- const upload=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});if(upload.error)throw upload.error;
- const mediaURL=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl,now=new Date();
- const {error}=await db.from("stories").insert({user_id:currentUser.id,media_url:mediaURL,media_type:file.type.startsWith("video/")?"video":"image",caption,created_at:now.toISOString(),expires_at:new Date(now.getTime()+24*60*60*1000).toISOString()});
- if(error){await db.storage.from(BUCKET).remove([path]);throw error}
- $("storyFileInput").value="";alert("Story uploaded successfully.");await loadStories();
- }catch(error){alert("Could not upload Story: "+error.message)}
-}
-async function openStory(story){
- activeStory=story;
- const profile=storyProfile(story);
- $("storyOwner").innerHTML=`<strong>${escapeHTML(profile.display_name||"V WORLD User")}</strong><div class="time">${timeAgo(story.created_at)}</div>`;
- $("storyViews").textContent=`${story.views?.length||0} views`;
- $("storyCaption").textContent=story.caption||"";
- $("storyMedia").innerHTML=story.media_type==="video"
- ?`<video src="${escapeHTML(story.media_url)}" controls autoplay playsinline></video>`
- :`<img src="${escapeHTML(story.media_url)}" alt="Story">`;
- const replies=story.replies||[];
- $("storyReplies").innerHTML=replies.slice(-4).map(r=>`<div class="comment" style="color:white;border-color:#444">${escapeHTML(r.message)}</div>`).join("");
- $("storyReplyForm").style.display=story.user_id===currentUser.id?"none":"flex";
- $("storyViewer").classList.remove("hidden");
- if(story.user_id!==currentUser.id){
- const {error}=await db.from("story_views").upsert({story_id:story.id,user_id:currentUser.id},{onConflict:"story_id,user_id",ignoreDuplicates:true});
- if(error)console.error("Story view save:",error.message);
- else{story.views=story.views||[];if(!story.views.some(v=>v.user_id===currentUser.id))story.views.push({user_id:currentUser.id});$("storyViews").textContent=`${story.views.length} views`;}
- }
-}
-function closeStory(){const video=$("storyMedia").querySelector("video");if(video)video.pause();$("storyViewer").classList.add("hidden");activeStory=null}
-async function deleteStory(story){
- if(story.user_id!==currentUser.id)return;
- if(!confirm("Delete your Story?"))return;
- const {error}=await db.from("stories").delete().eq("id",story.id).eq("user_id",currentUser.id);
- if(error){alert("Could not delete Story: "+error.message);return}
- closeStory();await loadStories();
-}
-$("storyClose").addEventListener("click",closeStory);
-$("storyFileInput").addEventListener("change",uploadStory);
-$("storiesRow").addEventListener("click",e=>{
- if(e.target.closest("#storyAddShortcut")){$("storyFileInput").click();return}
- const item=e.target.closest("[data-open-story]");if(!item)return;
- const story=allStories.find(s=>s.id===item.dataset.openStory);if(story)openStory(story);
-});
-$("storyViewer").addEventListener("dblclick",()=>{
- if(activeStory?.user_id===currentUser.id)deleteStory(activeStory);
-});
-$("storyReplyForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!activeStory)return;
- const input=$("storyReplyInput"),message=input.value.trim();if(!message)return;
- const btn=e.target.querySelector("button");btn.disabled=true;
- try{
- const {error}=await db.from("story_replies").insert({story_id:activeStory.id,user_id:currentUser.id,message});
- if(error)throw error;input.value="";await loadStories();
- const updated=allStories.find(s=>s.id===activeStory?.id);if(updated)await openStory(updated);
- }catch(error){alert("Could not send Story reply: "+error.message)}
- finally{btn.disabled=false}
-});
-if(storyExpiryTimer)clearInterval(storyExpiryTimer);
-storyExpiryTimer=setInterval(loadStories,60000);
+/* FULL SCREEN CAMERA */
+let cameraStream=null;
+let cameraFacing="environment";
+let cameraMode="photo";
+let cameraFilter="natural";
+let cameraRecorder=null;
+let cameraChunks=[];
+let cameraCanvasStream=null;
+let cameraDrawFrame=null;
+let cameraDiscardRecording=false;
 
-/* NAVIGATION */
+const cameraFilters={
+ natural:"none",
+ warm:"sepia(.25) saturate(1.35) brightness(1.06)",
+ vintage:"sepia(.55) contrast(.9) saturate(.8)",
+ bw:"grayscale(1)",
+ soft:"brightness(1.1) saturate(.8) contrast(.85)",
+ cool:"saturate(1.1) hue-rotate(12deg) brightness(1.03)"
+};
+
+async function openCamera(){
+ $("cameraScreen").classList.add("open");
+ $("cameraStatus").textContent="Opening camera...";
+ if(!navigator.mediaDevices?.getUserMedia){
+  $("cameraStatus").textContent="Camera not supported. Open the app using HTTPS.";
+  return;
+ }
+ try{
+  await startCameraStream();
+ }catch(error){
+  $("cameraStatus").textContent="Camera error: "+error.message;
+  alert("Camera could not open. Allow Camera and Microphone permissions in Chrome. Use the HTTPS app URL.");
+ }
+}
+
+async function startCameraStream(){
+ if(cameraStream){
+  cameraStream.getTracks().forEach(track=>track.stop());
+  cameraStream=null;
+ }
+ const constraints={
+  audio:true,
+  video:{
+   facingMode:{ideal:cameraFacing},
+   width:{ideal:1920},
+   height:{ideal:1080}
+  }
+ };
+ cameraStream=await navigator.mediaDevices.getUserMedia(constraints);
+ $("cameraVideo").srcObject=cameraStream;
+ $("cameraVideo").className="camera-filter-"+cameraFilter;
+ await $("cameraVideo").play();
+ $("cameraStatus").textContent="Camera ready";
+}
+
+async function switchCamera(){
+ if(!cameraStream)return;
+ const oldFacing=cameraFacing;
+ cameraFacing=cameraFacing==="environment"?"user":"environment";
+ try{
+  await startCameraStream();
+ }catch(error){
+  cameraFacing=oldFacing;
+  $("cameraStatus").textContent="Camera switch failed: "+error.message;
+ }
+}
+
+function closeCamera(){
+ cameraDiscardRecording=true;
+ if(cameraRecorder&&cameraRecorder.state!=="inactive"){
+  cameraRecorder.stop();
+ }
+ if(cameraStream){
+  cameraStream.getTracks().forEach(track=>track.stop());
+  cameraStream=null;
+ }
+ if(cameraCanvasStream){
+  cameraCanvasStream.getTracks().forEach(track=>track.stop());
+  cameraCanvasStream=null;
+ }
+ if(cameraDrawFrame)cancelAnimationFrame(cameraDrawFrame);
+ $("cameraVideo").srcObject=null;
+ $("cameraScreen").classList.remove("open");
+ $("cameraCapture").classList.remove("recording");
+ $("cameraCapture").textContent=cameraMode==="photo"?"●":"▶";
+}
+
+function setCameraMode(mode){
+ if(cameraRecorder&&cameraRecorder.state==="recording"){
+  alert("Stop the video recording before changing mode.");
+  return;
+ }
+ cameraMode=mode;
+ $("photoMode").classList.toggle("selected",mode==="photo");
+ $("videoMode").classList.toggle("selected",mode==="video");
+ $("cameraCapture").textContent=mode==="photo"?"●":"▶";
+ $("cameraCapture").classList.remove("recording");
+ $("cameraStatus").textContent=mode==="photo"?"Photo mode":"Video mode";
+}
+
+document.querySelectorAll("[data-camera-filter]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  cameraFilter=button.dataset.cameraFilter;
+  $("cameraVideo").className="camera-filter-"+cameraFilter;
+  document.querySelectorAll("[data-camera-filter]").forEach(b=>
+   b.classList.toggle("selected",b===button)
+  );
+  $("cameraStatus").textContent=button.textContent+" filter selected";
+ });
+});
+
+async function captureCamera(){
+ if(!cameraStream){alert("Camera is not ready.");return}
+ if(cameraMode==="photo"){
+  captureCameraPhoto();
+ }else{
+  if(cameraRecorder&&cameraRecorder.state==="recording"){
+   cameraRecorder.stop();
+  }else{
+   startCameraRecording();
+  }
+ }
+}
+
+function captureCameraPhoto(){
+ const video=$("cameraVideo");
+ if(!video.videoWidth){alert("Camera preview is not ready.");return}
+ const canvas=document.createElement("canvas");
+ canvas.width=video.videoWidth;
+ canvas.height=video.videoHeight;
+ const ctx=canvas.getContext("2d");
+ ctx.filter=cameraFilters[cameraFilter]||"none";
+ ctx.drawImage(video,0,0,canvas.width,canvas.height);
+ ctx.filter="none";
+
+ canvas.toBlob(blob=>{
+  if(!blob){alert("Could not capture photo.");return}
+  const file=new File([blob],"v-world-photo-"+Date.now()+".jpg",{type:"image/jpeg"});
+  const transfer=new DataTransfer();
+  transfer.items.add(file);
+  $("mediaInput").files=transfer.files;
+  $("fileName").textContent="Camera photo selected: "+file.name;
+  closeCamera();
+  showView("home");
+  window.scrollTo({top:0,behavior:"smooth"});
+  $("postText").focus();
+  alert("Photo captured. Add a caption and tap Share Post.");
+ }, "image/jpeg",.92);
+}
+
+function startCameraRecording(){
+ try{
+  if(!window.MediaRecorder)throw new Error("Video recording is not supported by this browser.");
+  const video=$("cameraVideo");
+  const canvas=document.createElement("canvas");
+  const width=video.videoWidth||1280;
+  const height=video.videoHeight||720;
+  canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext("2d");
+
+  cameraDiscardRecording=false;
+
+  function drawFrame(){
+   if(!cameraRecorder||cameraRecorder.state==="inactive")return;
+   ctx.filter=cameraFilters[cameraFilter]||"none";
+   ctx.drawImage(video,0,0,width,height);
+   ctx.filter="none";
+   cameraDrawFrame=requestAnimationFrame(drawFrame);
+  }
+
+  cameraCanvasStream=canvas.captureStream(30);
+
+  cameraStream.getAudioTracks().forEach(track=>{
+   cameraCanvasStream.addTrack(track);
+  });
+
+  const mimeTypes=[
+   "video/webm;codecs=vp9,opus",
+   "video/webm;codecs=vp8,opus",
+   "video/webm"
+  ];
+  const mimeType=mimeTypes.find(type=>MediaRecorder.isTypeSupported(type));
+  cameraChunks=[];
+  cameraRecorder=new MediaRecorder(cameraCanvasStream,mimeType?{mimeType}:undefined);
+
+  cameraRecorder.ondataavailable=event=>{
+   if(event.data&&event.data.size)cameraChunks.push(event.data);
+  };
+
+  cameraRecorder.onstop=()=>{
+   if(cameraDrawFrame)cancelAnimationFrame(cameraDrawFrame);
+   const discard=cameraDiscardRecording;
+   const type=cameraRecorder.mimeType||"video/webm";
+   const blob=new Blob(cameraChunks,{type});
+
+   if(cameraCanvasStream){
+    cameraCanvasStream.getTracks().forEach(track=>track.stop());
+    cameraCanvasStream=null;
+   }
+
+   $("cameraCapture").classList.remove("recording");
+   $("cameraCapture").textContent="▶";
+
+   if(discard){
+    cameraChunks=[];
+    cameraRecorder=null;
+    return;
+   }
+
+   if(!blob.size){
+    alert("Video recording is empty. Please try again.");
+    cameraRecorder=null;
+    return;
+   }
+
+   const extension=type.includes("mp4")?"mp4":"webm";
+   const file=new File([blob],"v-world-video-"+Date.now()+"."+extension,{type});
+   const transfer=new DataTransfer();
+   transfer.items.add(file);
+   $("reelInput").files=transfer.files;
+   $("reelFileName").textContent="Camera video selected: "+file.name;
+
+   cameraRecorder=null;
+   closeCamera();
+   showView("reels");
+   window.scrollTo({top:0,behavior:"smooth"});
+   alert("Video recorded. Add a caption and tap Upload Reel.");
+  };
+
+  cameraRecorder.start();
+  drawFrame();
+  $("cameraCapture").classList.add("recording");
+  $("cameraCapture").textContent="■";
+  $("cameraStatus").textContent="Recording... Tap ■ to stop";
+ }catch(error){
+  $("cameraStatus").textContent="Recording failed: "+error.message;
+  alert("Could not record video: "+error.message);
+ }
+}
+
+/* CAMERA GALLERY */
+$("cameraGalleryInput").addEventListener("change",event=>{
+ const file=event.target.files[0];
+ if(!file)return;
+
+ if(file.type.startsWith("image/")){
+  const transfer=new DataTransfer();
+  transfer.items.add(file);
+  $("mediaInput").files=transfer.files;
+  $("fileName").textContent="Gallery photo selected: "+file.name;
+  closeCamera();
+  showView("home");
+  alert("Photo selected. Add a caption and tap Share Post.");
+ }else if(file.type.startsWith("video/")){
+  const transfer=new DataTransfer();
+  transfer.items.add(file);
+  $("reelInput").files=transfer.files;
+  $("reelFileName").textContent="Gallery video selected: "+file.name;
+  closeCamera();
+  showView("reels");
+  alert("Video selected. Add a caption and tap Upload Reel.");
+ }else{
+  alert("Please select a photo or video.");
+ }
+ event.target.value="";
+});
+  /* NAVIGATION */
 function showView(view){
- ["home","explore","reels","help","activity","profile"].forEach(name=>$(name+"View").classList.toggle("hidden",name!==view));
- document.querySelectorAll("nav button").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
+ // Camera నుంచి బయటకు వెళ్తే camera మరియు recording‌ను సురక్షితంగా ఆపాలి
+ if(view!=="camera"&&$("cameraScreen").classList.contains("open")){
+  closeCamera();
+ }
+
+ ["home","explore","reels","help","activity","profile"].forEach(name=>{
+  $(name+"View").classList.toggle("hidden",name!==view);
+ });
+ document.querySelectorAll("nav button[data-view]").forEach(btn=>
+  btn.classList.toggle("active",btn.dataset.view===view)
+ );
  if(view==="profile")renderAll();
  if(view==="activity")loadNotifications();
- if(view==="help")loadHelpPosts().catch(e=>{$("helpFeed").innerHTML=`<div class="message">Could not load Help Circle: ${escapeHTML(e.message)}</div>`});
- if(view==="reels"){if(!allReels.length)loadReels().catch(e=>{$("reelsFeed").innerHTML=`<div class="message">Could not load Reels: ${escapeHTML(e.message)}</div>`});else setupReelAutoplay()}
- else document.querySelectorAll("[data-reel-video]").forEach(v=>v.pause());
+ if(view==="help")loadHelpPosts().catch(e=>{
+  $("helpFeed").innerHTML=`<div class="message">Could not load Help Circle: ${escapeHTML(e.message)}</div>`;
+ });
+ if(view==="reels"){
+  if(!allReels.length)loadReels().catch(e=>{
+   $("reelsFeed").innerHTML=`<div class="message">Could not load Reels: ${escapeHTML(e.message)}</div>`;
+  });
+  else setupReelAutoplay();
+ }else document.querySelectorAll("[data-reel-video]").forEach(v=>v.pause());
 }
+
 document.querySelector("nav").addEventListener("click",e=>{
- const btn=e.target.closest("button[data-view]");if(!btn)return;const view=btn.dataset.view;
- if(view==="create"){showView("home");$("postText").focus();window.scrollTo({top:0,behavior:"smooth"})}
- else{if(view==="explore")closePeopleList();showView(view);window.scrollTo({top:0,behavior:"smooth"})}
+ const cameraButton=e.target.closest("button[data-camera-open]");
+ if(cameraButton){
+  openCamera();
+  return;
+ }
+
+ const btn=e.target.closest("button[data-view]");
+ if(!btn)return;
+ const view=btn.dataset.view;
+ if(view==="create"){
+  showView("home");
+  $("postText").focus();
+  window.scrollTo({top:0,behavior:"smooth"});
+ }else{
+  if(view==="explore")closePeopleList();
+  showView(view);
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
 });
-$("searchInput").addEventListener("input",()=>{filterPosts();renderSocial();if($("searchInput").value.trim())showView("explore")});
-$("mediaInput").addEventListener("change",e=>{const file=e.target.files[0];$("fileName").textContent=file?"Selected: "+file.name:""});
-$("reelInput").addEventListener("change",e=>{const file=e.target.files[0];$("reelFileName").textContent=file?"Selected: "+file.name:""});
+
+$("searchInput").addEventListener("input",()=>{
+ filterPosts();renderSocial();
+ if($("searchInput").value.trim())showView("explore");
+});
+$("mediaInput").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ $("fileName").textContent=file?"Selected: "+file.name:"";
+});
+$("reelInput").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ $("reelFileName").textContent=file?"Selected: "+file.name:"";
+});
 
 /* CLICK HANDLERS */
 document.addEventListener("click",async e=>{
  const followButton=e.target.closest("[data-follow-user]");
- if(followButton){const userId=followButton.dataset.followUser;followButton.disabled=true;try{await toggleFollow(userId)}catch(error){alert("Follow action failed: "+error.message)}return}
+ if(followButton){
+  const userId=followButton.dataset.followUser;
+  followButton.disabled=true;
+  try{await toggleFollow(userId)}
+  catch(error){alert("Follow action failed: "+error.message)}
+  return;
+ }
+
  const soundButton=e.target.closest("[data-reel-sound]");
- if(soundButton){const video=document.querySelector(`[data-reel-video="${soundButton.dataset.reelSound}"]`);if(video){video.muted=!video.muted;soundButton.textContent=video.muted?"🔇":"🔊";if(video.paused)video.play().catch(()=>{})}return}
+ if(soundButton){
+  const video=document.querySelector(`[data-reel-video="${soundButton.dataset.reelSound}"]`);
+  if(video){
+   video.muted=!video.muted;
+   soundButton.textContent=video.muted?"🔇":"🔊";
+   if(video.paused)video.play().catch(()=>{});
+  }
+  return;
+ }
+
  const reelLike=e.target.closest("[data-reel-like]");
- if(reelLike){reelLike.disabled=true;try{await toggleReelLike(reelLike.dataset.reelLike)}catch(error){alert("Reel Like failed: "+error.message)}return}
- const reelShare=e.target.closest("[data-reel-share]");if(reelShare){await shareReel(reelShare.dataset.reelShare);return}
- const reelDelete=e.target.closest("[data-reel-delete]");if(reelDelete){try{await deleteReel(reelDelete.dataset.reelDelete)}catch(error){alert("Could not delete Reel: "+error.message)}return}
- const reelCommentFocus=e.target.closest("[data-reel-comment-focus]");if(reelCommentFocus){reelCommentFocus.closest(".reel-wrap")?.querySelector('input[name="comment"]')?.focus();return}
+ if(reelLike){
+  reelLike.disabled=true;
+  try{await toggleReelLike(reelLike.dataset.reelLike)}
+  catch(error){alert("Reel Like failed: "+error.message)}
+  return;
+ }
+
+ const reelShare=e.target.closest("[data-reel-share]");
+ if(reelShare){await shareReel(reelShare.dataset.reelShare);return}
+
+ const reelDelete=e.target.closest("[data-reel-delete]");
+ if(reelDelete){
+  try{await deleteReel(reelDelete.dataset.reelDelete)}
+  catch(error){alert("Could not delete Reel: "+error.message)}
+  return;
+ }
+
+ const reelCommentFocus=e.target.closest("[data-reel-comment-focus]");
+ if(reelCommentFocus){
+  reelCommentFocus.closest(".reel-wrap")?.querySelector('input[name="comment"]')?.focus();
+  return;
+ }
+
  const notification=e.target.closest("[data-notification-id]");
- if(notification){const item=allNotifications.find(n=>n.id===notification.dataset.notificationId);if(item&&!item.is_read)await markNotificationRead(item.id);return}
- const helpClose=e.target.closest("[data-help-close]");if(helpClose){try{await closeHelpPost(helpClose.dataset.helpClose)}catch(error){alert(error.message)}return}
- const helpDelete=e.target.closest("[data-help-delete]");if(helpDelete){try{await deleteHelpPost(helpDelete.dataset.helpDelete)}catch(error){alert(error.message)}return}
- const button=e.target.closest("[data-action]");if(!button)return;
- const article=button.closest("[data-post]");if(!article)return;
+ if(notification){
+  const item=allNotifications.find(n=>n.id===notification.dataset.notificationId);
+  if(item&&!item.is_read)await markNotificationRead(item.id);
+  return;
+ }
+
+ const helpClose=e.target.closest("[data-help-close]");
+ if(helpClose){
+  try{await closeHelpPost(helpClose.dataset.helpClose)}
+  catch(error){alert(error.message)}
+  return;
+ }
+
+ const helpDelete=e.target.closest("[data-help-delete]");
+ if(helpDelete){
+  try{await deleteHelpPost(helpDelete.dataset.helpDelete)}
+  catch(error){alert(error.message)}
+  return;
+ }
+
+ const button=e.target.closest("[data-action]");
+ if(!button)return;
+ const article=button.closest("[data-post]");
+ if(!article)return;
  const postId=article.dataset.post,action=button.dataset.action;
- try{if(action==="like")await toggleLike(postId);if(action==="delete")await deletePost(postId);if(action==="share")await sharePost(postId);if(action==="comments")article.querySelector('input[name="comment"]').focus()}
- catch(error){alert("Action failed: "+error.message)}
+ try{
+  if(action==="like")await toggleLike(postId);
+  if(action==="delete")await deletePost(postId);
+  if(action==="comments")article.querySelector('input[name="comment"]').focus();
+ }catch(error){alert("Action failed: "+error.message)}
 });
 
 /* FORM SUBMISSIONS */
 document.addEventListener("submit",async e=>{
  if(e.target.matches(".comment-form")){
- e.preventDefault();const article=e.target.closest("[data-post]"),input=e.target.elements.comment,value=input.value.trim();if(!value)return;
- const submit=e.target.querySelector("button");submit.disabled=true;try{await saveComment(article.dataset.post,value)}catch(error){alert("Comment failed: "+error.message)}finally{submit.disabled=false}return;
+  e.preventDefault();
+  const article=e.target.closest("[data-post]");
+  const input=e.target.elements.comment,value=input.value.trim();
+  if(!value)return;
+  const submit=e.target.querySelector("button");
+  submit.disabled=true;
+  try{await saveComment(article.dataset.post,value)}
+  catch(error){alert("Comment failed: "+error.message)}
+  finally{submit.disabled=false}
+  return;
  }
+
  if(e.target.matches(".reel-comment-form")){
- e.preventDefault();const reelId=e.target.dataset.reelCommentForm,input=e.target.elements.comment,value=input.value.trim();if(!value)return;
- const submit=e.target.querySelector("button");submit.disabled=true;try{await saveReelComment(reelId,value)}catch(error){alert("Reel comment failed: "+error.message)}finally{submit.disabled=false}return;
+  e.preventDefault();
+  const reelId=e.target.dataset.reelCommentForm;
+  const input=e.target.elements.comment,value=input.value.trim();
+  if(!value)return;
+  const submit=e.target.querySelector("button");
+  submit.disabled=true;
+  try{await saveReelComment(reelId,value)}
+  catch(error){alert("Reel comment failed: "+error.message)}
+  finally{submit.disabled=false}
+  return;
  }
+
  if(e.target.matches(".help-response-form")){
- e.preventDefault();const postId=e.target.dataset.helpResponse,input=e.target.elements.message,message=input.value.trim();if(!message)return;
- const submit=e.target.querySelector("button");submit.disabled=true;try{await sendHelpResponse(postId,message)}catch(error){alert("Could not send response: "+error.message)}finally{submit.disabled=false}
+  e.preventDefault();
+  const postId=e.target.dataset.helpResponse;
+  const input=e.target.elements.message,message=input.value.trim();
+  if(!message)return;
+  const submit=e.target.querySelector("button");
+  submit.disabled=true;
+  try{await sendHelpResponse(postId,message)}
+  catch(error){alert("Could not send response: "+error.message)}
+  finally{submit.disabled=false}
  }
 });
+
+/* REEL AUTOPLAY NEXT */
 document.addEventListener("ended",e=>{
  if(!e.target.matches("[data-reel-video]"))return;
- const nextCard=e.target.closest(".reel-wrap")?.nextElementSibling;if(nextCard)nextCard.scrollIntoView({behavior:"smooth",block:"start"});
+ const nextCard=e.target.closest(".reel-wrap")?.nextElementSibling;
+ if(nextCard)nextCard.scrollIntoView({behavior:"smooth",block:"start"});
 },true);
 
-/* START APP */
+/* START */
 async function startApp(){
  try{
- if(!window.supabase)throw new Error("Supabase library did not load.");
- await ensureAccount();await startOnlinePresence();await loadSocialData();await loadPosts();await loadReels();await loadHelpPosts();await loadStories();
- db.channel("v-world-live-feed")
- .on("postgres_changes",{event:"*",schema:"public",table:"posts"},()=>loadPosts())
- .on("postgres_changes",{event:"*",schema:"public",table:"likes"},()=>loadPosts())
- .on("postgres_changes",{event:"*",schema:"public",table:"comments"},()=>loadPosts())
- .on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:`user_id=eq.${currentUser.id}`},()=>loadNotifications())
- .on("postgres_changes",{event:"*",schema:"public",table:"follows"},()=>loadSocialData())
- .on("postgres_changes",{event:"*",schema:"public",table:"reels"},()=>loadReels())
- .on("postgres_changes",{event:"*",schema:"public",table:"reel_likes"},()=>loadReels())
- .on("postgres_changes",{event:"*",schema:"public",table:"reel_comments"},()=>loadReels())
- .on("postgres_changes",{event:"*",schema:"public",table:"help_posts"},()=>loadHelpPosts())
- .on("postgres_changes",{event:"*",schema:"public",table:"help_responses"},()=>loadHelpPosts())
- .on("postgres_changes",{event:"*",schema:"public",table:"stories"},()=>loadStories())
- .on("postgres_changes",{event:"*",schema:"public",table:"story_views"},()=>loadStories())
- .on("postgres_changes",{event:"*",schema:"public",table:"story_replies"},()=>loadStories())
- .subscribe();
- }catch(error){$("connectionStatus").textContent="Connection problem";$("feed").innerHTML=`<div class="message">Could not connect to V WORLD.<br><br>${escapeHTML(error.message)}<br><br>Please check your internet and Supabase settings.</div>`;console.error(error)}
+  if(!window.supabase)throw new Error("Supabase library did not load.");
+  await ensureAccount();
+  await loadSocialData();
+  await loadPosts();
+  await loadReels();
+  await loadHelpPosts();
+
+  db.channel("v-world-live-feed")
+   .on("postgres_changes",{event:"*",schema:"public",table:"posts"},()=>loadPosts())
+   .on("postgres_changes",{event:"*",schema:"public",table:"likes"},()=>loadPosts())
+   .on("postgres_changes",{event:"*",schema:"public",table:"comments"},()=>loadPosts())
+   .on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:`user_id=eq.${currentUser.id}`},()=>loadNotifications())
+   .on("postgres_changes",{event:"*",schema:"public",table:"follows"},()=>loadSocialData())
+   .on("postgres_changes",{event:"*",schema:"public",table:"reels"},()=>loadReels())
+   .on("postgres_changes",{event:"*",schema:"public",table:"reel_likes"},()=>loadReels())
+   .on("postgres_changes",{event:"*",schema:"public",table:"reel_comments"},()=>loadReels())
+   .on("postgres_changes",{event:"*",schema:"public",table:"help_posts"},()=>loadHelpPosts())
+   .on("postgres_changes",{event:"*",schema:"public",table:"help_responses"},()=>loadHelpPosts())
+   .subscribe();
+ }catch(error){
+  $("connectionStatus").textContent="Connection problem";
+  $("feed").innerHTML=`<div class="message">Could not connect to V WORLD.<br><br>${escapeHTML(error.message)}<br><br>Please check your internet and Supabase settings.</div>`;
+  console.error(error);
+ }
 }
 startApp();
-
-/* V WORLD FULL SCREEN CAMERA */
-(function(){
- const main=document.querySelector("main");if(!main)return;
- const cameraSection=document.createElement("section");cameraSection.id="cameraView";cameraSection.className="hidden";
- cameraSection.innerHTML=`
- <div class="camera-top"><button id="closeCameraBtn" title="Close">✕</button><strong>V WORLD CAMERA</strong><button id="switchCameraBtn" title="Switch camera">🔄</button></div>
- <div class="camera-screen"><video id="cameraPreview" autoplay muted playsinline></video></div>
- <div class="camera-filter-title">CHOOSE YOUR FILTER</div>
- <div class="camera-filters">
- <button class="camera-filter active" data-filter="none"><span class="filter-preview"></span>Natural</button>
- <button class="camera-filter" data-filter="warm"><span class="filter-preview" style="filter:sepia(.35) saturate(1.4)"></span>Warm</button>
- <button class="camera-filter" data-filter="vintage"><span class="filter-preview" style="filter:sepia(.7) contrast(.85)"></span>Vintage</button>
- <button class="camera-filter" data-filter="bw"><span class="filter-preview" style="filter:grayscale(1)"></span>B&W</button>
- <button class="camera-filter" data-filter="soft"><span class="filter-preview" style="filter:brightness(1.15) saturate(.75)"></span>Soft</button></div>
- <div class="camera-message" id="cameraMessage">Starting camera...</div>
- <div class="camera-controls"><button id="cameraGalleryBtn" title="Gallery">▧</button><button id="capturePhotoBtn" class="camera-capture" title="Take photo"></button><button id="recordVideoBtn" class="camera-record" title="Record video">●</button></div>
- <canvas id="cameraCanvas" class="hidden"></canvas>`;
- main.appendChild(cameraSection);
-
- let cameraStream=null,cameraFacing="user",mediaRecorder=null,recordedChunks=[],isRecording=false,selectedFilter="none",recordingStream=null,recordingCanvas=null,recordingContext=null,recordingFrame=0,recordingFailed=false;
- const $c=id=>document.getElementById(id),video=$c("cameraPreview"),message=$c("cameraMessage"),photoBtn=$c("capturePhotoBtn"),recordBtn=$c("recordVideoBtn"),switchBtn=$c("switchCameraBtn");
- const filters={none:"none",warm:"sepia(.35) saturate(1.4)",vintage:"sepia(.65) contrast(.9) brightness(.95)",bw:"grayscale(1)",soft:"brightness(1.15) saturate(.75)"};
- function applyFilter(){video.style.filter=filters[selectedFilter]||"none";document.querySelectorAll(".camera-filter").forEach(btn=>btn.classList.toggle("active",btn.dataset.filter===selectedFilter))}
- document.querySelectorAll(".camera-filter").forEach(btn=>btn.addEventListener("click",()=>{selectedFilter=btn.dataset.filter;applyFilter();if(isRecording)message.textContent="Recording with "+btn.textContent.trim()+" filter..."}));
- function stopRecordingAnimation(){if(recordingFrame){cancelAnimationFrame(recordingFrame);recordingFrame=0}}
- function stopRecordingStream(){stopRecordingAnimation();if(recordingStream){recordingStream.getTracks().forEach(track=>{try{track.stop()}catch(e){}});recordingStream=null}recordingCanvas=null;recordingContext=null}
- function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(track=>{try{track.stop()}catch(e){}});cameraStream=null}video.pause();video.srcObject=null;photoBtn.disabled=true;switchBtn.disabled=true}
- async function startCamera(){
- if(!navigator.mediaDevices?.getUserMedia){message.textContent="Camera requires HTTPS. Open V WORLD in Chrome.";return}
- try{stopCamera();cameraStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:cameraFacing},width:{ideal:1280},height:{ideal:720}}});video.srcObject=cameraStream;await video.play();photoBtn.disabled=false;switchBtn.disabled=false;applyFilter();message.textContent=cameraFacing==="user"?"Front camera active":"Back camera active"}
- catch(error){message.textContent="Camera error: "+error.message;stopCamera()}
- }
- async function switchCamera(){if(isRecording){message.textContent="Stop recording before switching camera.";return}cameraFacing=cameraFacing==="user"?"environment":"user";await startCamera()}
- function capturePhoto(){
- if(!cameraStream||!video.videoWidth){message.textContent="Please start camera first.";return}
- const canvas=$c("cameraCanvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;const ctx=canvas.getContext("2d");ctx.filter=filters[selectedFilter]||"none";
- if(cameraFacing==="user"){ctx.translate(canvas.width,0);ctx.scale(-1,1)}ctx.drawImage(video,0,0,canvas.width,canvas.height);ctx.filter="none";
- canvas.toBlob(blob=>{if(!blob){message.textContent="Photo capture failed.";return}const file=new File([blob],"v-world-camera-"+Date.now()+".jpg",{type:"image/jpeg"});const transfer=new DataTransfer();transfer.items.add(file);$("mediaInput").files=transfer.files;$("fileName").textContent="Camera photo selected: "+file.name;stopCamera();showView("home");$("postText").focus()},"image/jpeg",0.92);
- }
- function drawRecordingFrame(){
- if(!isRecording||!recordingCanvas||!recordingContext)return;
- if(video.readyState>=2&&video.videoWidth&&video.videoHeight){
- const width=video.videoWidth,height=video.videoHeight;if(recordingCanvas.width!==width||recordingCanvas.height!==height){recordingCanvas.width=width;recordingCanvas.height=height}
- recordingContext.save();recordingContext.clearRect(0,0,width,height);recordingContext.filter=filters[selectedFilter]||"none";
- if(cameraFacing==="user"){recordingContext.translate(width,0);recordingContext.scale(-1,1)}recordingContext.drawImage(video,0,0,width,height);recordingContext.restore();
- }
- recordingFrame=requestAnimationFrame(drawRecordingFrame);
- }
- function startRecording(){
- if(!cameraStream){message.textContent="Please start camera first.";return}
- if(!window.MediaRecorder){message.textContent="Video recording is not supported.";return}
- if(!HTMLCanvasElement.prototype.captureStream){message.textContent="Filtered video recording is not supported by this browser.";return}
- try{
- recordedChunks=[];recordingFailed=false;recordingCanvas=document.createElement("canvas");recordingCanvas.width=video.videoWidth||1280;recordingCanvas.height=video.videoHeight||720;
- recordingContext=recordingCanvas.getContext("2d");if(!recordingContext)throw new Error("Could not create recording canvas.");
- recordingStream=recordingCanvas.captureStream(24);cameraStream.getAudioTracks().forEach(track=>recordingStream.addTrack(track));
- const types=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"],mimeType=types.find(type=>MediaRecorder.isTypeSupported(type));
- mediaRecorder=new MediaRecorder(recordingStream,mimeType?{mimeType}:undefined);
- mediaRecorder.ondataavailable=e=>{if(e.data&&e.data.size>0)recordedChunks.push(e.data)};
- mediaRecorder.onerror=e=>{recordingFailed=true;message.textContent="Recording error: "+(e.error?.message||"Unknown error")};
- mediaRecorder.onstop=()=>{
- isRecording=false;stopRecordingAnimation();recordBtn.textContent="●";recordBtn.classList.add("camera-record");const type=mediaRecorder?.mimeType||"video/webm";
- if(recordingFailed||!recordedChunks.length){message.textContent="No video recorded. Please try again.";stopRecordingStream();stopCamera();return}
- const file=new File(recordedChunks,"v-world-camera-"+Date.now()+(type.includes("mp4")?".mp4":".webm"),{type});const transfer=new DataTransfer();transfer.items.add(file);
- $("reelInput").files=transfer.files;$("reelFileName").textContent="Camera video selected: "+file.name;recordedChunks=[];stopRecordingStream();stopCamera();showView("reels");$("reelCaption").focus();
- };
- isRecording=true;drawRecordingFrame();mediaRecorder.start(1000);recordBtn.textContent="■";recordBtn.classList.remove("camera-record");message.textContent="Recording with "+selectedFilter+" filter. Tap ■ to stop.";
- }catch(error){isRecording=false;stopRecordingStream();message.textContent="Recording error: "+error.message}
- }
- function stopRecording(){if(mediaRecorder&&mediaRecorder.state!=="inactive"){try{mediaRecorder.stop()}catch(error){message.textContent="Could not stop recording: "+error.message}}}
- const originalShowView=showView;
- showView=function(view){
- if(view==="camera"){document.body.classList.add("camera-open");cameraSection.classList.remove("hidden");document.querySelectorAll("nav button").forEach(btn=>btn.classList.toggle("active",btn.dataset.view==="camera"));window.scrollTo(0,0);if(!cameraStream)startCamera();return}
- document.body.classList.remove("camera-open");cameraSection.classList.add("hidden");if(isRecording){stopRecording();return}stopCamera();originalShowView(view);
- };
- $c("closeCameraBtn").addEventListener("click",()=>showView("home"));switchBtn.addEventListener("click",switchCamera);photoBtn.addEventListener("click",capturePhoto);
- recordBtn.addEventListener("click",()=>{if(isRecording)stopRecording();else startRecording()});
- $c("cameraGalleryBtn").addEventListener("click",()=>{if(isRecording){message.textContent="Stop recording before opening Gallery.";return}stopCamera();showView("home");$("mediaInput").click()});
- window.addEventListener("pagehide",()=>{if(isRecording)stopRecording();else{stopRecordingStream();stopCamera()}});
- photoBtn.disabled=true;switchBtn.disabled=true;
-})();
 </script>
 </body>
-</html> 
+</html>
